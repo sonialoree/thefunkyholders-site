@@ -80,6 +80,30 @@
       margin-top: var(--u);                          /* φ⁰ step */
       animation: fadein 1.4s .9s ease-out both;
     }
+    .ig {
+      display: inline-flex;
+      align-items: center;
+      gap: .6em;
+      margin-top: calc(var(--u) * 1.618);           /* φ¹ step */
+      padding: .85em 1.5em .85em 1.35em;
+      border: 1px solid rgba(244, 239, 232, .28);
+      border-radius: 999px;
+      color: var(--ink);
+      text-decoration: none;
+      font-size: calc(var(--u) / var(--phi));
+      font-weight: 600;
+      letter-spacing: .2em;
+      text-transform: uppercase;
+      transition: border-color .3s, box-shadow .3s, transform .3s;
+      animation: fadein 1.4s 1.3s ease-out both;
+    }
+    .ig svg { width: 1.5em; height: 1.5em; flex: none; }
+    .ig:hover, .ig:focus-visible {
+      border-color: rgba(200, 120, 255, .8);
+      box-shadow: 0 0 14px rgba(190, 110, 255, .45), inset 0 0 10px rgba(255, 100, 190, .15);
+      transform: translateY(-1px);
+      outline: none;
+    }
     @keyframes pulse {
       0%, 100% {
         transform: scale(1);
@@ -93,7 +117,7 @@
     @keyframes halo { 0%, 100% { opacity: .7; } 50% { opacity: 1; } }
     @keyframes fadein { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
     @media (prefers-reduced-motion: reduce) {
-      .logo, body::before, .soon, .tagline { animation: none; }
+      .logo, body::before, .soon, .tagline, .ig { animation: none; }
       .logo { filter: drop-shadow(0 0 10px rgba(190, 110, 255, .5)); }
     }
   </style>
@@ -103,6 +127,10 @@
     <img class="logo" src="assets/logo.webp" width="800" height="727" alt="The Funky Holders">
     <p class="soon">Coming soon</p>
     <p class="tagline">Handmade candles &middot; Funky souls</p>
+    <a class="ig" href="https://www.instagram.com/thefunkyholders/" target="_blank" rel="noopener" aria-label="The Funky Holders pe Instagram">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.3" cy="6.7" r="1" fill="currentColor" stroke="none"/></svg>
+      @thefunkyholders
+    </a>
   </main>
 </body>
 </html>
