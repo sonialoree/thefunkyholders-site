@@ -19,7 +19,7 @@
     /* Golden-ratio layout (φ = 1.618):
        - logo height ≈ viewport height / φ² (38.2%), width ≤ viewport width / φ (61.8%)
        - text scale: tagline = COMING SOON / φ; gaps step by φ
-       - group's optical centre sits at the golden section (38.2% from the top) */
+       - group is centred vertically on the page */
     :root {
       --bg: #100e0c; --ink: #f4efe8; --muted: #b3a69a;
       --phi: 1.618;
@@ -34,8 +34,6 @@
       display: grid;
       place-items: center;
       overflow: hidden;
-      /* lift the centre from 50% to 38.2% of the height: pad the bottom by 2 × 11.8% */
-      padding-bottom: 23.6vh;
     }
     /* warm candle-light halo behind the logo */
     body::before {
@@ -43,8 +41,8 @@
       position: fixed;
       inset: 0;
       background:
-        radial-gradient(40vmax 40vmax at 50% 34%, rgba(180, 90, 255, .16), transparent 60%),
-        radial-gradient(30vmax 30vmax at 50% 42%, rgba(255, 110, 180, .10), transparent 65%);
+        radial-gradient(40vmax 40vmax at 50% 45%, rgba(180, 90, 255, .16), transparent 60%),
+        radial-gradient(30vmax 30vmax at 50% 55%, rgba(255, 110, 180, .10), transparent 65%);
       animation: halo 4s ease-in-out infinite;
       pointer-events: none;
     }
