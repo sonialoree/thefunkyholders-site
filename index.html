@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>The Funky Holders — Coming soon</title>
+  <meta name="description" content="Lumânări cozy și funky, făcute de mână în România. Candele cozy e funky, fatte a mano in Romania. Coming soon.">
+  <meta name="theme-color" content="#100e0c">
+  <link rel="icon" type="image/png" href="favicon.png">
+  <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="The Funky Holders — Coming soon">
+  <meta property="og:description" content="Lumânări cozy și funky, făcute de mână în România.">
+  <meta property="og:url" content="https://www.thefunkyholders.com/">
+  <meta property="og:image" content="https://www.thefunkyholders.com/assets/og.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="preload" as="image" href="assets/logo.webp">
+  <style>
+    :root { --bg: #100e0c; --ink: #f4efe8; --muted: #b3a69a; }
+    * { box-sizing: border-box; margin: 0; }
+    html, body { height: 100%; }
+    body {
+      background: var(--bg);
+      color: var(--ink);
+      font-family: ui-rounded, "SF Pro Rounded", "Nunito", system-ui, -apple-system, "Segoe UI", sans-serif;
+      display: grid;
+      place-items: center;
+      overflow: hidden;
+    }
+    /* warm candle-light halo behind the logo */
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      background:
+        radial-gradient(40vmax 40vmax at 50% 45%, rgba(180, 90, 255, .16), transparent 60%),
+        radial-gradient(30vmax 30vmax at 50% 55%, rgba(255, 110, 180, .10), transparent 65%);
+      animation: halo 4s ease-in-out infinite;
+      pointer-events: none;
+    }
+    main {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: clamp(20px, 4vh, 40px);
+      padding: 24px;
+      text-align: center;
+    }
+    .logo {
+      width: min(440px, 78vw);
+      max-height: 60vh;
+      height: auto;
+      object-fit: contain;
+      animation: pulse 4s ease-in-out infinite, fadein 1.4s ease-out both;
+      will-change: transform, filter;
+    }
+    .soon {
+      font-size: clamp(1rem, 2.6vw, 1.35rem);
+      font-weight: 600;
+      letter-spacing: .45em;
+      text-transform: uppercase;
+      padding-left: .45em; /* balance trailing letter-spacing */
+      animation: fadein 1.4s .5s ease-out both;
+    }
+    .tagline {
+      color: var(--muted);
+      font-size: clamp(.85rem, 2vw, 1rem);
+      line-height: 1.6;
+      margin-top: -8px;
+      animation: fadein 1.4s .9s ease-out both;
+    }
+    @keyframes pulse {
+      0%, 100% {
+        transform: scale(1);
+        filter: drop-shadow(0 0 6px rgba(190, 110, 255, .35)) drop-shadow(0 0 18px rgba(255, 100, 190, .18));
+      }
+      50% {
+        transform: scale(1.035);
+        filter: drop-shadow(0 0 12px rgba(190, 110, 255, .7)) drop-shadow(0 0 36px rgba(255, 100, 190, .4));
+      }
+    }
+    @keyframes halo { 0%, 100% { opacity: .7; } 50% { opacity: 1; } }
+    @keyframes fadein { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+    @media (prefers-reduced-motion: reduce) {
+      .logo, body::before, .soon, .tagline { animation: none; }
+      .logo { filter: drop-shadow(0 0 10px rgba(190, 110, 255, .5)); }
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <img class="logo" src="assets/logo.webp" width="800" height="727" alt="The Funky Holders">
+    <p class="soon">Coming soon</p>
+    <p class="tagline">Lumânări cozy &amp; funky, făcute de mână în România<br>
+      <span lang="it">Candele cozy &amp; funky, fatte a mano in Romania</span></p>
+  </main>
+</body>
+</html>
