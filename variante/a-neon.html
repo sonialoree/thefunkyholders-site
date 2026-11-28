@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Funky Holders — Handmade candles</title>
+<meta name="robots" content="noindex">
+<link rel="icon" type="image/png" href="../favicon.png">
+<style>
+  :root { --phi: 1.618; --bg:#100e0c; --ink:#f4efe8; --muted:#b3a69a; --line:rgba(244,239,232,.09); --header:rgba(16,14,12,.72); --chip:rgba(244,239,232,.1);
+  --accent:#c98bff; --accent-grad:linear-gradient(90deg,#8f5bff,#d660ff 55%,#ff6fb5); --on-accent:#fff; --btn-shadow:0 0 22px rgba(190,110,255,.45);
+  --ghost-border:rgba(180,120,240,.85); --ghost-glow:0 0 12px rgba(190,110,255,.4), inset 0 0 10px rgba(255,100,190,.12);
+  --card:#17130f; --photo-bg:radial-gradient(70% 60% at 50% 40%, rgba(180,90,255,.16), transparent 70%), #15110e; --card-hover:0 10px 40px rgba(190,110,255,.18);
+  --band:radial-gradient(60% 90% at 50% 0%, rgba(180,90,255,.2), transparent 70%), #15110e;
+  --hero-glow:radial-gradient(40% 50% at 50% 30%, rgba(180,90,255,.2), transparent 70%), radial-gradient(30% 40% at 50% 45%, rgba(255,110,180,.1), transparent 70%);
+  --logo-filter:drop-shadow(0 0 6px rgba(190,110,255,.4)); --hero-logo-filter:drop-shadow(0 0 10px rgba(190,110,255,.55)) drop-shadow(0 0 30px rgba(255,100,190,.25)); }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body { background: var(--bg); color: var(--ink); font-family: ui-rounded, "SF Pro Rounded", "Nunito", system-ui, -apple-system, "Segoe UI", sans-serif; line-height: 1.6; -webkit-font-smoothing: antialiased; }
+  a { color: inherit; }
+  .wrap { width: min(1120px, 100% - 40px); margin-inline: auto; }
+  .caps { text-transform: uppercase; letter-spacing: .3em; font-weight: 600; }
+
+  /* header */
+  header { position: sticky; top: 0; z-index: 10; background: var(--header); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); border-bottom: 1px solid var(--line); }
+  .bar { display: flex; align-items: center; justify-content: space-between; gap: 16px; height: 68px; }
+  .brand img { height: 46px; width: auto; display: block; filter: var(--logo-filter); }
+  nav ul { display: flex; gap: clamp(14px, 3vw, 34px); list-style: none; }
+  nav a { text-decoration: none; font-size: .74rem; color: var(--muted); transition: color .2s; }
+  nav a:hover, nav a[aria-current] { color: var(--ink); }
+  .lang { display: flex; gap: 2px; font-size: .7rem; }
+  .lang a { text-decoration: none; padding: 4px 7px; border-radius: 6px; color: var(--muted); }
+  .lang a[aria-current] { color: var(--ink); background: var(--chip); }
+  .menu-btn { display: none; background: none; border: 0; color: var(--ink); font: inherit; }
+  @media (max-width: 760px) {
+    nav { display: none; }
+    .menu-btn { display: block; font-size: .72rem; }
+  }
+
+  /* hero */
+  .hero { position: relative; text-align: center; padding: clamp(56px, 11vh, 120px) 0 clamp(64px, 12vh, 130px); overflow: hidden; }
+  .hero::before { content: ""; position: absolute; inset: -20% -10% auto; height: 120%; background: var(--hero-glow); pointer-events: none; }
+  .hero > * { position: relative; }
+  .hero .logo { width: min(61.8vw, 340px); height: auto; filter: var(--hero-logo-filter); animation: pulse 4s ease-in-out infinite; }
+  .hero h1 { font-size: clamp(1.6rem, 4.4vw, 2.6rem); line-height: 1.2; font-weight: 700; margin-top: 1.618em; letter-spacing: -.01em; }
+  .hero p { color: var(--muted); font-size: clamp(.95rem, 2vw, 1.1rem); max-width: 34em; margin: 1em auto 0; }
+  .btns { display: flex; gap: 14px; justify-content: center; flex-wrap: wrap; margin-top: 2.2em; }
+  .btn { display: inline-flex; align-items: center; gap: .6em; padding: .95em 1.6em; border-radius: 999px; font-size: .74rem; text-decoration: none; transition: transform .25s, box-shadow .25s, border-color .25s; }
+  .btn svg { width: 1.45em; height: 1.45em; }
+  .btn.primary { background: var(--accent-grad); color: var(--on-accent); box-shadow: var(--btn-shadow); }
+  .btn.ghost { border: 2px solid var(--ghost-border); box-shadow: var(--ghost-glow); }
+  .btn:hover { transform: translateY(-2px); }
+
+  /* sections */
+  section.block { padding: clamp(56px, 10vh, 110px) 0; }
+  .eyebrow { color: var(--accent); font-size: .7rem; }
+  h2 { font-size: clamp(1.5rem, 3.6vw, 2.2rem); line-height: 1.2; margin-top: .5em; font-weight: 700; }
+  .lead { color: var(--muted); margin-top: .8em; max-width: 36em; }
+  .head-row { display: flex; align-items: end; justify-content: space-between; gap: 20px; flex-wrap: wrap; }
+  .link-more { font-size: .72rem; text-decoration: none; border-bottom: 1px solid var(--accent); padding-bottom: 3px; }
+
+  /* candle cards */
+  .grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: clamp(14px, 2.4vw, 28px); margin-top: 2.6rem; }
+  @media (max-width: 860px) { .grid { grid-template-columns: repeat(2, 1fr); } }
+  .card { background: var(--card); border: 1px solid var(--line); border-radius: 22px; overflow: hidden; transition: transform .3s, box-shadow .3s; }
+  .card:hover { transform: translateY(-4px); box-shadow: var(--card-hover); }
+  .photo { aspect-ratio: 4 / 5; display: grid; place-items: center; position: relative; background: var(--photo-bg); }
+  .photo::after { content: attr(data-note); position: absolute; bottom: 12px; left: 0; right: 0; text-align: center; font-size: .6rem; letter-spacing: .25em; text-transform: uppercase; color: var(--muted); opacity: .7; }
+  .photo svg { width: 38%; height: auto; }
+  .card .meta { padding: 16px 18px 20px; }
+  .card h3 { font-size: 1.02rem; font-weight: 700; }
+  .card p { color: var(--muted); font-size: .86rem; margin-top: .25em; }
+
+  /* about teaser */
+  .about { display: grid; grid-template-columns: 1fr 1.618fr; gap: clamp(28px, 6vw, 80px); align-items: center; }
+  @media (max-width: 860px) { .about { grid-template-columns: 1fr; } }
+  .about .photo { border-radius: 22px; border: 1px solid var(--line); }
+  .points { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; margin-top: 2rem; }
+  @media (max-width: 560px) { .points { grid-template-columns: 1fr; } }
+  .point { border-top: 2px solid var(--accent); padding-top: 12px; }
+  .point b { display: block; font-size: .95rem; }
+  .point span { color: var(--muted); font-size: .84rem; }
+
+  /* instagram band */
+  .band { text-align: center; border-radius: 28px; padding: clamp(40px, 8vw, 80px) 24px; background: var(--band); border: 1px solid var(--line); }
+  .band h2 { margin-top: .3em; }
+
+  footer { border-top: 1px solid var(--line); padding: 36px 0 48px; color: var(--muted); font-size: .8rem; }
+  footer .wrap { display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
+
+  @keyframes pulse { 0%,100% { transform: scale(1); } 50% { transform: scale(1.03); } }
+  @media (prefers-reduced-motion: reduce) { .hero .logo { animation: none; } html { scroll-behavior: auto; } }
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap bar">
+    <a class="brand" href="#" aria-label="The Funky Holders — home"><img src="../assets/logo.webp" width="800" height="727" alt="The Funky Holders"></a>
+    <nav aria-label="Main">
+      <ul class="caps">
+        <li><a href="#" aria-current="page">Home</a></li>
+        <li><a href="#candles">Candles</a></li>
+        <li><a href="#about">About</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+    </nav>
+    <div class="lang caps" aria-label="Language">
+      <a href="#" aria-current="true">EN</a><a href="#">RO</a><a href="#">IT</a>
+    </div>
+    <button class="menu-btn caps" type="button">Menu</button>
+  </div>
+</header>
+
+<main>
+  <section class="hero">
+    <div class="wrap">
+      <img class="logo" src="../assets/logo.webp" width="800" height="727" alt="">
+      <h1>Cozy candles with a funky soul.</h1>
+      <p>Hand-poured in Romania, one small batch at a time — candles that look as good as they smell.</p>
+      <div class="btns">
+        <a class="btn primary caps" href="#candles">See the candles</a>
+        <a class="btn ghost caps" href="#contact"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.3" cy="6.7" r="1" fill="currentColor" stroke="none"/></svg> @thefunkyholders</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="block" id="candles">
+    <div class="wrap">
+      <div class="head-row">
+        <div>
+          <div class="eyebrow caps">The collection</div>
+          <h2>Our favourite holders</h2>
+        </div>
+        <a class="link-more caps" href="#">All candles →</a>
+      </div>
+      <div class="grid">
+        <article class="card"><div class="photo" data-note="Photo coming soon"><svg viewBox="0 0 100 140" aria-hidden="true"><defs><linearGradient id="gb46cff" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#b46cff"/><stop offset="1" stop-color="#ff6fb5"/></linearGradient><radialGradient id="fb46cff"><stop offset="0" stop-color="#ffd27a" stop-opacity=".9"/><stop offset="1" stop-color="#ffd27a" stop-opacity="0"/></radialGradient></defs><circle cx="50" cy="26" r="24" fill="url(#fb46cff)"/><path d="M50 10 C57 22 56 30 50 34 C44 30 43 22 50 10Z" fill="#ffcf6b"/><rect x="48.8" y="33" width="2.4" height="10" rx="1" fill="#3a2a22"/><rect x="18" y="42" width="64" height="86" rx="14" fill="url(#gb46cff)" opacity=".92"/><rect x="18" y="42" width="64" height="12" rx="6" fill="#fff" opacity=".18"/></svg></div><div class="meta"><h3>Neon Dream</h3><p>Lavender & vanilla</p></div></article>
+        <article class="card"><div class="photo" data-note="Photo coming soon"><svg viewBox="0 0 100 140" aria-hidden="true"><defs><linearGradient id="gff9a6b" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ff9a6b"/><stop offset="1" stop-color="#ff5fa2"/></linearGradient><radialGradient id="fff9a6b"><stop offset="0" stop-color="#ffd27a" stop-opacity=".9"/><stop offset="1" stop-color="#ffd27a" stop-opacity="0"/></radialGradient></defs><circle cx="50" cy="26" r="24" fill="url(#fff9a6b)"/><path d="M50 10 C57 22 56 30 50 34 C44 30 43 22 50 10Z" fill="#ffcf6b"/><rect x="48.8" y="33" width="2.4" height="10" rx="1" fill="#3a2a22"/><rect x="18" y="42" width="64" height="86" rx="14" fill="url(#gff9a6b)" opacity=".92"/><rect x="18" y="42" width="64" height="12" rx="6" fill="#fff" opacity=".18"/></svg></div><div class="meta"><h3>Funky Peach</h3><p>Peach & amber</p></div></article>
+        <article class="card"><div class="photo" data-note="Photo coming soon"><svg viewBox="0 0 100 140" aria-hidden="true"><defs><linearGradient id="g5b6cff" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#5b6cff"/><stop offset="1" stop-color="#b46cff"/></linearGradient><radialGradient id="f5b6cff"><stop offset="0" stop-color="#ffd27a" stop-opacity=".9"/><stop offset="1" stop-color="#ffd27a" stop-opacity="0"/></radialGradient></defs><circle cx="50" cy="26" r="24" fill="url(#f5b6cff)"/><path d="M50 10 C57 22 56 30 50 34 C44 30 43 22 50 10Z" fill="#ffcf6b"/><rect x="48.8" y="33" width="2.4" height="10" rx="1" fill="#3a2a22"/><rect x="18" y="42" width="64" height="86" rx="14" fill="url(#g5b6cff)" opacity=".92"/><rect x="18" y="42" width="64" height="12" rx="6" fill="#fff" opacity=".18"/></svg></div><div class="meta"><h3>Midnight Groove</h3><p>Oud & black cherry</p></div></article>
+        <article class="card"><div class="photo" data-note="Photo coming soon"><svg viewBox="0 0 100 140" aria-hidden="true"><defs><linearGradient id="g7fd3ff" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#7fd3ff"/><stop offset="1" stop-color="#b8a6ff"/></linearGradient><radialGradient id="f7fd3ff"><stop offset="0" stop-color="#ffd27a" stop-opacity=".9"/><stop offset="1" stop-color="#ffd27a" stop-opacity="0"/></radialGradient></defs><circle cx="50" cy="26" r="24" fill="url(#f7fd3ff)"/><path d="M50 10 C57 22 56 30 50 34 C44 30 43 22 50 10Z" fill="#ffcf6b"/><rect x="48.8" y="33" width="2.4" height="10" rx="1" fill="#3a2a22"/><rect x="18" y="42" width="64" height="86" rx="14" fill="url(#g7fd3ff)" opacity=".92"/><rect x="18" y="42" width="64" height="12" rx="6" fill="#fff" opacity=".18"/></svg></div><div class="meta"><h3>Cozy Cloud</h3><p>Cotton & musk</p></div></article>
+        <article class="card"><div class="photo" data-note="Photo coming soon"><svg viewBox="0 0 100 140" aria-hidden="true"><defs><linearGradient id="gffd25f" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffd25f"/><stop offset="1" stop-color="#ff8a5c"/></linearGradient><radialGradient id="fffd25f"><stop offset="0" stop-color="#ffd27a" stop-opacity=".9"/><stop offset="1" stop-color="#ffd27a" stop-opacity="0"/></radialGradient></defs><circle cx="50" cy="26" r="24" fill="url(#fffd25f)"/><path d="M50 10 C57 22 56 30 50 34 C44 30 43 22 50 10Z" fill="#ffcf6b"/><rect x="48.8" y="33" width="2.4" height="10" rx="1" fill="#3a2a22"/><rect x="18" y="42" width="64" height="86" rx="14" fill="url(#gffd25f)" opacity=".92"/><rect x="18" y="42" width="64" height="12" rx="6" fill="#fff" opacity=".18"/></svg></div><div class="meta"><h3>Disco Citrus</h3><p>Bergamot & lime</p></div></article>
+        <article class="card"><div class="photo" data-note="Photo coming soon"><svg viewBox="0 0 100 140" aria-hidden="true"><defs><linearGradient id="gff6f91" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ff6f91"/><stop offset="1" stop-color="#c45cff"/></linearGradient><radialGradient id="fff6f91"><stop offset="0" stop-color="#ffd27a" stop-opacity=".9"/><stop offset="1" stop-color="#ffd27a" stop-opacity="0"/></radialGradient></defs><circle cx="50" cy="26" r="24" fill="url(#fff6f91)"/><path d="M50 10 C57 22 56 30 50 34 C44 30 43 22 50 10Z" fill="#ffcf6b"/><rect x="48.8" y="33" width="2.4" height="10" rx="1" fill="#3a2a22"/><rect x="18" y="42" width="64" height="86" rx="14" fill="url(#gff6f91)" opacity=".92"/><rect x="18" y="42" width="64" height="12" rx="6" fill="#fff" opacity=".18"/></svg></div><div class="meta"><h3>Velvet Rose</h3><p>Rose & patchouli</p></div></article>
+      </div>
+    </div>
+  </section>
+
+  <section class="block" id="about">
+    <div class="wrap about">
+      <div class="photo" data-note="Photo coming soon"><svg viewBox="0 0 100 140" aria-hidden="true"><defs><linearGradient id="gb46cff" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#b46cff"/><stop offset="1" stop-color="#ff6fb5"/></linearGradient><radialGradient id="fb46cff"><stop offset="0" stop-color="#ffd27a" stop-opacity=".9"/><stop offset="1" stop-color="#ffd27a" stop-opacity="0"/></radialGradient></defs><circle cx="50" cy="26" r="24" fill="url(#fb46cff)"/><path d="M50 10 C57 22 56 30 50 34 C44 30 43 22 50 10Z" fill="#ffcf6b"/><rect x="48.8" y="33" width="2.4" height="10" rx="1" fill="#3a2a22"/><rect x="18" y="42" width="64" height="86" rx="14" fill="url(#gb46cff)" opacity=".92"/><rect x="18" y="42" width="64" height="12" rx="6" fill="#fff" opacity=".18"/></svg></div>
+      <div>
+        <div class="eyebrow caps">Our story</div>
+        <h2>Made by hand, made to glow.</h2>
+        <p class="lead">Every Funky Holder starts in a small workshop in Romania: wax melted by hand, scents blended in small batches, every jar finished with care. No factories — just cozy light with a bit of attitude.</p>
+        <div class="points">
+          <div class="point"><b>Handmade</b><span>Poured and finished by hand</span></div>
+          <div class="point"><b>Small batches</b><span>Few pieces, lots of care</span></div>
+          <div class="point"><b>Made in Romania</b><span>Shipped to Romania &amp; Italy</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="block" id="contact">
+    <div class="wrap">
+      <div class="band">
+        <div class="eyebrow caps">Say hi</div>
+        <h2>Found your favourite?</h2>
+        <p class="lead" style="margin-inline:auto">Send us a message on Instagram — we answer every one.</p>
+        <div class="btns"><a class="btn primary caps" href="https://www.instagram.com/thefunkyholders/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.3" cy="6.7" r="1" fill="currentColor" stroke="none"/></svg> Message us</a></div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>© 2026 The Funky Holders · Handmade in Romania</span>
+    <a href="https://www.instagram.com/thefunkyholders/" target="_blank" rel="noopener">Instagram</a>
+  </div>
+</footer>
+</body>
+</html>
