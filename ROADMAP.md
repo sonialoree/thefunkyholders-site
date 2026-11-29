@@ -33,6 +33,8 @@ Lucrăm pe ramura `site-nou`. Nimic nu se publică pe `main` până nu zice Soni
 - Varianta 4K verticală generată (f60ebab3) NU i-a plăcut: camera era fixă, fără mișcare
 - Plan agreat: 2 ciorne 480p (draft, ~48 credite) cu referință video-ul ORIGINAL (3d283974): camera pornește de departe și se apropie cât urcă inelul, după aprindere bradul se rotește și camera orbitează; apoi finalizare 4K din ciorna aleasă (~272 credite). Se pornește DOAR cu acordul Soniei.
 - Până atunci previzualizarea folosește intro-ul vechi (1080p orizontal)
+- Audio (de discutat mai târziu): sunetul intro-ului continuă până la „Tap to enter”, apoi pe site pornește altă piesă (muzică de fundal, cu buton de oprire)
+- Ciorna aleasă acum: 519792d6 (12 s, rotație lungă, noapte → lumină caldă); finalizare 4K după ce Sonia își ia credite, în 7 zile de la generare
 
 ## De făcut mai târziu (de reamintit Soniei)
 - **Intro cu video-ul bradului** (8 s, din Higgsfield) + logo strălucitor centrat, click intră pe site, Skip
