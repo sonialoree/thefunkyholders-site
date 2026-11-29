@@ -1,0 +1,138 @@
+/* The Funky Holders — small, dependency-free. Every effect is optional and respects reduced motion. */
+{
+  const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
+  const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const raf = requestAnimationFrame;
+
+  // header: solid after the top, hides while scrolling down
+  const hd = $('#hd');
+  let lastY = scrollY;
+  const onScroll = () => {
+    const y = scrollY;
+    hd.classList.toggle('solid', y > 24);
+    hd.classList.toggle('hide', y > lastY && y > 160 && !document.body.classList.contains('menu-open'));
+    lastY = y;
+  };
+  addEventListener('scroll', onScroll, { passive: true }); onScroll();
+
+  // mobile menu
+  const burger = $('.burger');
+  burger && burger.addEventListener('click', () => {
+    const o = document.body.classList.toggle('menu-open');
+    burger.setAttribute('aria-expanded', o); $('#menu').setAttribute('aria-hidden', !o);
+  });
+
+  // reveal on scroll
+  const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { threshold: .12 });
+  $$('.rv').forEach(el => io.observe(el));
+
+  // burning candle line
+  const stick = $('#stick');
+  const burn = () => { const p = scrollY / Math.max(1, document.documentElement.scrollHeight - innerHeight); stick.style.height = (100 - Math.min(1, p) * 90) + '%'; };
+  addEventListener('scroll', burn, { passive: true }); addEventListener('resize', burn); burn();
+
+  // calm neon wax in the background (metaballs on a tiny canvas) + candlelight that follows the pointer
+  const wax = $('#wax'), gx = wax.getContext('2d'), GW = 128, GH = 72;
+  wax.width = GW; wax.height = GH;
+  const fr = gx.createImageData(GW, GH), px = fr.data;
+  const COL = [[53, 208, 255], [139, 92, 255], [255, 79, 179], [255, 162, 94], [139, 92, 255], [255, 79, 179], [53, 208, 255]];
+  const BL = COL.map((c, i) => ({ c, r: .13 + (i % 3) * .03, ax: .28 + (i * .07) % .22, ay: .22 + (i * .05) % .18, sx: .5 + i * .13, sy: .4 + i * .11, px: i * 1.7, py: i * 2.3, cx: (i + .5) / COL.length }));
+  const m = { x: .7, y: .4, tx: .7, ty: .4, p: 0, tp: 0 };
+  let aspect = innerWidth / innerHeight, last = 0, idle;
+  const paint = t => {
+    const sc = scrollY / Math.max(1, document.documentElement.scrollHeight - innerHeight), tt = t * .0001 + scrollY * .0006, rs = Math.min(1, Math.max(.5, aspect * .95));
+    const Q = BL.map(b => ({ x: (b.cx + b.ax * Math.sin(tt * b.sx + b.px)) * aspect, y: .5 + b.ay * Math.sin(tt * b.sy + b.py) + (sc - .5) * .25 * Math.cos(b.px), r2: b.r * b.r * rs * rs, c: b.c }));
+    m.x += (m.tx - m.x) * .08; m.y += (m.ty - m.y) * .08; m.p += (m.tp - m.p) * .06;
+    if (m.p > .02) Q.push({ x: m.x * aspect, y: m.y, r2: ((.06 + .08 * m.p) * rs) ** 2, c: [255, 190, 110] });
+    let o = 0;
+    for (let j = 0; j < GH; j++) for (let i = 0; i < GW; i++, o += 4) {
+      const x = i / GW * aspect, y = j / GH;
+      let F = 0, r = 0, g = 0, b = 0;
+      for (let k = 0; k < Q.length; k++) { const q = Q[k], dx = x - q.x, dy = y - q.y, w = q.r2 / (dx * dx + dy * dy + .002); F += w; r += w * q.c[0]; g += w * q.c[1]; b += w * q.c[2]; }
+      const a = Math.min(1, Math.max(0, (F - .8) / .9)), inv = 1 / (F || 1), lift = 1 + Math.min(.3, (F - 1) * .16);
+      px[o] = Math.min(255, r * inv * lift); px[o + 1] = Math.min(255, g * inv * lift); px[o + 2] = Math.min(255, b * inv * lift);
+      px[o + 3] = a * a * (3 - 2 * a) * 78;
+    }
+    gx.putImageData(fr, 0, 0);
+  };
+  const loop = t => { if (t - last > 33) { last = t; paint(t); } raf(loop); };
+  addEventListener('resize', () => { aspect = innerWidth / innerHeight; if (calm) paint(5000); });
+  calm ? paint(5000) : raf(loop);
+  const glow = $('#glow');
+  const lit = (x, y) => {
+    m.tx = x / innerWidth; m.ty = y / innerHeight; m.tp = 1;
+    glow.style.transform = `translate3d(${x}px,${y}px,0)`; glow.classList.add('on');
+    clearTimeout(idle); idle = setTimeout(() => { m.tp = 0; glow.classList.remove('on'); }, 2200);
+  };
+  if (!calm) {
+    addEventListener('pointermove', e => lit(e.clientX, e.clientY), { passive: true });
+    addEventListener('touchmove', e => { const t = e.touches[0]; t && lit(t.clientX, t.clientY); }, { passive: true });
+  }
+
+  // hero slideshow
+  const slides = $$('.slides img');
+  if (slides.length) {
+    const cap = $('#cap-t'), num = $('#cap-n');
+    let i = 0;
+    const show = n => {
+      const prev = slides[i]; i = n % slides.length;
+      slides.forEach(s => s.classList.remove('on', 'prev')); prev.classList.add('prev'); slides[i].classList.add('on');
+      cap.textContent = slides[i].dataset.t; cap.href = slides[i].dataset.href; num.textContent = String(i + 1).padStart(2, '0') + ' / ' + String(slides.length).padStart(2, '0');
+    };
+    show(0);
+    if (!calm) setInterval(() => document.hidden || show(i + 1), 5200);
+  }
+
+  // statement: words light up as you scroll
+  const words = $('.words');
+  if (words) {
+    words.innerHTML = words.textContent.trim().split(/\s+/).map(w => `<span>${w}</span>`).join(' ');
+    const ws = $$('span', words);
+    const lightUp = () => {
+      const r = words.getBoundingClientRect(), p = Math.min(1, Math.max(0, (innerHeight * .8 - r.top) / (r.height + innerHeight * .25)));
+      ws.forEach((w, k) => w.classList.toggle('lit', calm || k / ws.length <= p));
+    };
+    addEventListener('scroll', lightUp, { passive: true }); lightUp();
+  }
+
+  // collections list: a photo follows the pointer
+  const peek = $('.peek');
+  if (peek && !calm) {
+    let tx = 0, ty = 0, cx = 0, cy = 0;
+    $$('.rows a').forEach(a => {
+      a.addEventListener('pointerenter', () => { peek.src = a.dataset.img; peek.classList.add('on'); });
+      a.addEventListener('pointerleave', () => peek.classList.remove('on'));
+    });
+    addEventListener('pointermove', e => { tx = e.clientX + 28; ty = e.clientY - 150; }, { passive: true });
+    const follow = () => { cx += (tx - cx) * .14; cy += (ty - cy) * .14; peek.style.transform = `translate3d(${cx}px,${cy}px,0) rotate(${(tx - cx) * .03}deg)`; raf(follow); };
+    follow();
+  }
+
+  // candles page: filters from the URL hash (#sweet, #lilac …)
+  const grid = $('#grid');
+  if (grid) {
+    const cards = $$('.card', grid), count = $('#count'), links = $$('.f-type a, .f-col a');
+    const apply = () => {
+      const f = location.hash.slice(1) || 'all';
+      links.forEach(a => a.toggleAttribute('aria-current', a.getAttribute('href') === '#' + f));
+      let n = 0;
+      cards.forEach(c => {
+        const ok = f === 'all' || c.dataset.t === f || c.dataset.c.split(' ').includes(f);
+        c.hidden = !ok; if (ok) { n++; c.classList.add('in'); }
+      });
+      count.textContent = n;
+    };
+    addEventListener('hashchange', apply); apply();
+  }
+
+  // candle page: gallery thumbnails
+  const gal = $('.pdp-gal');
+  if (gal) {
+    const main = $('#main'), photos = JSON.parse(gal.dataset.photos), btns = $$('.thumbs button', gal);
+    btns.forEach((b, k) => b.addEventListener('click', () => {
+      const p = photos[k]; main.style.opacity = 0;
+      setTimeout(() => { main.src = p.l; main.srcset = ''; main.width = p.w; main.height = p.h; main.onload = () => main.style.opacity = 1; }, 220);
+      btns.forEach((x, j) => x.setAttribute('aria-current', j === k));
+    }));
+  }
+}

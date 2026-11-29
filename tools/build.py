@@ -1,0 +1,182 @@
+"""Builds the static pages in nou/ from tools/candles.py.
+Run:  python3 tools/build.py      (photos live in photos/, which is not committed until launch)"""
+import json, html, os, sys
+HERE = os.path.dirname(os.path.abspath(__file__))
+ROOT = os.path.dirname(HERE)
+sys.path.insert(0, HERE)
+from candles import C, HEX
+dims = json.load(open(os.path.join(HERE, 'dims.json')))
+IG = 'https://www.instagram.com/thefunkyholders/'
+IGSVG = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.3" cy="6.7" r="1" fill="currentColor" stroke="none"/></svg>'
+esc = html.escape
+TYPES = [('sweet', 'Sweet tins'), ('winter', 'Winter'), ('shapes', 'Shapes'), ('vessels', 'Vessels')]
+COLS = [('lilac', 'Lilac', '#c7a5ff'), ('white', 'White', '#f3efe8'), ('orange', 'Orange', '#ff9a4d'), ('brown', 'Brown', '#7a4a3a'), ('red', 'Red', '#e0243a'), ('blue', 'Blue', '#2a6fd6'), ('black', 'Black', '#1b1b1d')]
+FAM = {'Lilac': 'lilac', 'Mauve': 'lilac', 'Purple': 'lilac', 'White': 'white', 'Cream': 'white', 'Blush': 'white', 'Orange': 'orange', 'Coral': 'orange', 'Chocolate': 'brown', 'Red': 'red', 'Blue': 'blue', 'Teal': 'blue', 'Black': 'black'}
+CAT = dict(TYPES)
+BY = {r[0]: r for r in C}
+
+def im(slug, alt, P, sizes, eager=False, extra=''):
+    ws, hs = dims[slug + '-s']; wl, _ = dims[slug + '-l']
+    load = 'fetchpriority="high"' if eager else 'loading="lazy"'
+    return (f'<img src="{P}photos/{slug}-s.webp" srcset="{P}photos/{slug}-s.webp {ws}w, {P}photos/{slug}-l.webp {wl}w" sizes="{sizes}" '
+            f'width="{ws}" height="{hs}" alt="{esc(alt)}" decoding="async" {load} {extra}>')
+
+def dots(cols): return ''.join(f'<i style="background:{HEX[n]}"></i>' for n in cols)
+
+def card(r, P, href, d=0):
+    i, t, cat, ty, tag, desc, cols, ph = r
+    fams = ' '.join(sorted({FAM[n] for n in cols}))
+    return (f'<a class="card rv" href="{href}{i}.html" data-t="{cat}" data-c="{fams}" style="--d:{d}"><figure style="view-transition-name:img-{i}">'
+            f'{im(ph[0], t, P, "(max-width:560px) 50vw, (max-width:900px) 33vw, 290px")}</figure><h3>{esc(t)}</h3><div class="dots" aria-hidden="true">{dots(cols)}</div></a>')
+
+def page(title, desc, body, depth, active):
+    R = '../' * depth; P = '../' * (depth + 1)
+    def nav(cls=''):
+        return ''.join(f'<a href="{R}{h}"{" aria-current=page" if k == active else ""}>{n}</a>' for k, h, n in
+                       [('candles', 'candles.html', 'Candles'), ('about', 'about.html', 'About'), ('contact', 'contact.html', 'Contact')])
+    return f'''<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{esc(title)}</title>
+<meta name="description" content="{esc(desc)}">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#0b0810">
+<link rel="icon" type="image/png" href="{P}favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="{R}assets/site.css">
+<script>document.documentElement.classList.add('js')</script>
+<script src="{R}assets/site.js" defer></script>
+</head>
+<body>
+<canvas id="wax" aria-hidden="true"></canvas>
+<div class="glow" id="glow" aria-hidden="true"></div>
+<div class="burn" aria-hidden="true"><div class="stick" id="stick"><i class="flame"></i></div></div>
+<header class="hd" id="hd"><div class="wrap">
+  <a class="brand" href="{R}index.html" aria-label="The Funky Holders — home"><img src="{P}assets/logo.webp" width="800" height="727" alt="The Funky Holders"></a>
+  <nav class="nav" aria-label="Main">{nav()}</nav>
+  <div class="hd-r"><div class="lang" aria-label="Language"><a href="#" aria-current="true">EN</a><a href="#" title="Coming soon">RO</a><a href="#" title="Coming soon">IT</a></div>
+  <button class="burger" type="button" aria-label="Menu" aria-controls="menu" aria-expanded="false"><i></i><i></i></button></div>
+</div></header>
+<div class="menu" id="menu" aria-hidden="true">
+  <a class="big" href="{R}candles.html">Candles</a><a class="big" href="{R}about.html">About</a><a class="big" href="{R}contact.html">Contact</a>
+  <small><a href="{IG}" target="_blank" rel="noopener">@thefunkyholders</a></small>
+</div>
+<main>
+{body}
+</main>
+<footer><div class="wrap">
+  <div class="foot">
+    <div><img src="{P}assets/logo.webp" width="800" height="727" alt="The Funky Holders"><p>Cozy candles with a funky soul. Handmade in Romania.</p></div>
+    <nav aria-label="Footer"><h4>Explore</h4><ul><li><a href="{R}candles.html">Candles</a></li><li><a href="{R}about.html">About</a></li><li><a href="{R}contact.html">Contact</a></li></ul></nav>
+    <div><h4>Follow</h4><a class="btn" href="{IG}" target="_blank" rel="noopener">{IGSVG}@thefunkyholders</a></div>
+  </div>
+  <div class="foot-bottom"><span>© 2026 The Funky Holders</span><span>Handmade in Romania</span></div>
+</div></footer>
+</body>
+</html>
+'''
+
+def write(path, content):
+    full = os.path.join(ROOT, 'nou', path)
+    os.makedirs(os.path.dirname(full), exist_ok=True)
+    open(full, 'w').write(content)
+
+# ---------- home
+slides = [('bell-night', 'bell'), ('bowl-lit-1', 'stone-bowl'), ('dessert-duo-angle', 'sweet-duo')]
+sl = ''.join(im(s, BY[i][1], '../', '(max-width:860px) 90vw, 500px', eager=(k == 0), extra=f'data-t="{esc(BY[i][1])}" data-href="candle/{i}.html"') for k, (s, i) in enumerate(slides))
+counts = {k: sum(1 for r in C if r[2] == k) for k, _ in TYPES}
+peek = {'sweet': 'dessert-duo-angle', 'winter': 'bell-lilac', 'shapes': 'origami-sphere', 'vessels': 'shell-lit'}
+rows = ''.join(f'<li><a href="candles.html#{k}" data-img="../photos/{peek[k]}-s.webp"><span class="n">0{n + 1}</span><span class="t">{name}</span><span class="c">{counts[k]} candles →</span></a></li>' for n, (k, name) in enumerate(TYPES))
+feat = ''.join(card(BY[i], '../', 'candle/', d) for d, i in enumerate(['sweet-duo', 'bell', 'shell', 'mittens']))
+home = f'''<section class="hero"><div class="wrap hero-grid">
+  <div>
+    <p class="eyebrow rv">Handmade in Romania</p>
+    <h1 class="mask"><span style="--d:0"><i>Candles with</i></span><span style="--d:1"><i>a <em class="grad">funky soul.</em></i></span></h1>
+    <p class="sub rv" style="--d:3">Sculpted, sweet and a little bit extra.</p>
+    <div class="btns rv" style="--d:4"><a class="btn solid" href="candles.html">Explore the candles</a><a class="link-arrow" href="{IG}" target="_blank" rel="noopener">@thefunkyholders <span>↗</span></a></div>
+  </div>
+  <div class="fig rv" style="--d:2"><div class="slides">{sl}</div><div class="cap"><a id="cap-t" href="#"></a><span id="cap-n"></span></div></div>
+</div></section>
+<section><div class="wrap">
+  <div class="sec-hd rv"><div><p class="eyebrow">Featured</p><h2 style="margin-top:1rem">A few favourites</h2></div><a class="link-arrow" href="candles.html">All candles <span>→</span></a></div>
+  <div class="grid four">{feat}</div>
+</div></section>
+<section><div class="wrap"><p class="eyebrow rv" style="margin-bottom:2rem">Our story</p><p class="words">Every Funky Holder is shaped, coloured and finished by hand in Romania. No two are exactly alike — and that is the whole point.</p>
+  <div class="btns rv"><a class="link-arrow" href="about.html">Read more <span>→</span></a></div></div></section>
+<section><div class="wrap"><div class="sec-hd rv"><div><p class="eyebrow">Collections</p><h2 style="margin-top:1rem">Find your kind of funky</h2></div></div>
+  <ul class="rows rv">{rows}</ul></div></section>
+<section><div class="wrap" style="text-align:center"><p class="eyebrow rv">Say hi</p><h2 class="rv" style="margin:1.2rem 0 0">Found your <em class="grad">favourite?</em></h2>
+  <p class="lead rv" style="margin:1.6rem auto 0">Send us a message on Instagram — we answer every one.</p>
+  <div class="btns rv" style="justify-content:center"><a class="btn solid" href="{IG}" target="_blank" rel="noopener">{IGSVG}Message us</a></div></div></section>
+<img class="peek" alt="" src="../photos/bell-lilac-s.webp">'''
+write('index.html', page('The Funky Holders — Handmade candles', 'Sculpted, sweet and a little bit extra. Handmade candles from Romania.', home, 0, 'home'))
+
+# ---------- candles
+filt = ('<div class="f-type" role="group" aria-label="Collection"><a href="#all">All</a>' + ''.join(f'<a href="#{k}">{n}</a>' for k, n in TYPES) + '</div>'
+        '<div class="f-col" role="group" aria-label="Colour"><span>Colour</span>' + ''.join(f'<a href="#{k}" aria-label="{n}" title="{n}"><i style="background:{h}"></i></a>' for k, n, h in COLS) + '</div>')
+cards = ''.join(card(r, '../', 'candle/', k % 4) for k, r in enumerate(C))
+candles = f'''<section class="page-hd" style="padding-bottom:0"><div class="wrap"><p class="eyebrow">The collection</p><h1 class="mask"><span><i>Candles</i></span></h1>
+  <p class="count rv"><span id="count">{len(C)}</span> candles · arranged by colour, from violet to black</p></div></section>
+<section style="padding-top:clamp(32px,5vw,56px)"><div class="wrap"><div class="filters rv">{filt}</div><div class="grid" id="grid">{cards}</div></div></section>'''
+write('candles.html', page('Candles — The Funky Holders', 'The Funky Holders collection: sweet tins, winter figures, shapes and vessels.', candles, 0, 'candles'))
+
+# ---------- about
+about = f'''<section class="page-hd"><div class="wrap"><p class="eyebrow">Our story</p><h1 class="mask"><span><i>Made by hand,</i></span><span style="--d:1"><i><em class="grad">made to glow.</em></i></span></h1></div></section>
+<section style="padding-top:0"><div class="wrap split">
+  <div class="pic rv">{im('bowl-lit-2', 'Lit candle in a stone-effect bowl', '../', '(max-width:860px) 100vw, 480px')}</div>
+  <div>
+    <p class="lead rv" style="font-size:1.25rem;color:var(--ink)">Every Funky Holder is shaped, coloured and finished by hand in Romania. No two are exactly alike — and that is the whole point.</p>
+    <ul class="values" style="margin-top:2.4rem">
+      <li class="rv"><span class="eyebrow">01</span><div><b>Handmade</b><span>Every candle made by hand.</span></div></li>
+      <li class="rv" style="--d:1"><span class="eyebrow">02</span><div><b>Made in Romania</b><span>Local craft, funky attitude.</span></div></li>
+      <li class="rv" style="--d:2"><span class="eyebrow">03</span><div><b>Full of shape</b><span>Sweets, snowmen, stones and more.</span></div></li>
+    </ul>
+    <div class="btns rv"><a class="btn solid" href="candles.html">See the candles</a></div>
+  </div>
+</div></section>'''
+write('about.html', page('About — The Funky Holders', 'Handmade candles from Romania with a funky soul.', about, 0, 'about'))
+
+# ---------- contact
+contact = f'''<section class="page-hd"><div class="wrap"><p class="eyebrow">Contact</p><h1 class="mask"><span><i>Say hi.</i></span></h1></div></section>
+<section style="padding-top:0"><div class="wrap">
+  <a class="ig-big rv" href="{IG}" target="_blank" rel="noopener">{IGSVG}<span>@thefunkyholders</span><span class="ar">↗</span></a>
+  <p class="lead rv" style="margin-top:2.4rem">Questions about a candle, collaborations, or just to say hello — send us a message on Instagram. We answer every one, in English, Romanian or Italian.</p>
+</div></section>'''
+write('contact.html', page('Contact — The Funky Holders', 'Message The Funky Holders on Instagram.', contact, 0, 'contact'))
+
+# ---------- one page per candle
+for n, r in enumerate(C):
+    i, t, cat, ty, tag, desc, cols, ph = r
+    P = '../../'
+    photos = [{'l': f'{P}photos/{p}-l.webp', 'w': dims[p + '-l'][0], 'h': dims[p + '-l'][1]} for p in ph]
+    thumbs = ''.join(f'<button type="button" aria-label="Photo {k + 1}" aria-current="{str(k == 0).lower()}"><img src="{P}photos/{p}-s.webp" alt="" width="{dims[p + "-s"][0]}" height="{dims[p + "-s"][1]}"></button>' for k, p in enumerate(ph)) if len(ph) > 1 else ''
+    prev, nxt = C[(n - 1) % len(C)], C[(n + 1) % len(C)]
+    more = ''.join(card(C[(n + k) % len(C)], P, '', k - 1) for k in range(1, 5))
+    facts = (f'<div><dt>Colours</dt><dd>{"".join(f"<span><i style=background:{HEX[c]}></i>{c}</span>" for c in cols)}</dd></div>'
+             f'<div><dt>Type</dt><dd>{esc(ty)}</dd></div><div><dt>Collection</dt><dd><a class="link-arrow" style="padding:0" href="../candles.html#{cat}">{CAT[cat]} <span>→</span></a></dd></div>')
+    body = f'''<div class="wrap pdp">
+  <div class="crumbs"><a href="../candles.html#{cat}">← All candles</a><a class="x" href="../candles.html#{cat}" aria-label="Close">×</a></div>
+  <div class="pdp-grid">
+    <div class="pdp-gal" data-photos='{json.dumps(photos)}'>
+      <figure class="pdp-main" style="view-transition-name:img-{i}">{im(ph[0], t, P, "(max-width:860px) 100vw, 560px", eager=True, extra='id="main"')}</figure>
+      <div class="thumbs">{thumbs}</div>
+    </div>
+    <div class="pdp-info">
+      <p class="eyebrow">{esc(ty)}</p>
+      <h1 class="mask"><span><i>{esc(t)}</i></span></h1>
+      <p class="tag rv">{esc(tag)}</p>
+      <p class="lead rv">{esc(desc)}</p>
+      <dl class="facts rv">{facts}</dl>
+      <p class="draft">Scent, size and burn time — coming soon. Texts are drafts.</p>
+      <div class="btns rv"><a class="btn solid" href="{IG}" target="_blank" rel="noopener">{IGSVG}Ask on Instagram</a></div>
+      <nav class="pn" aria-label="More candles"><a href="{prev[0]}.html">← {esc(prev[1])}</a><a href="{nxt[0]}.html">{esc(nxt[1])} →</a></nav>
+    </div>
+  </div>
+</div>
+<section><div class="wrap"><div class="sec-hd rv"><div><p class="eyebrow">Keep exploring</p><h2 style="margin-top:1rem">Next in the colour flow</h2></div><a class="link-arrow" href="../candles.html">All candles <span>→</span></a></div><div class="grid four">{more}</div></div></section>'''
+    write(f'candle/{i}.html', page(f'{t} — The Funky Holders', desc, body, 1, 'candles'))
+print('built', 4 + len(C), 'pages')
