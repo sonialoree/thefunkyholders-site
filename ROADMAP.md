@@ -27,6 +27,13 @@ Lucrăm pe ramura `site-nou`. Nimic nu se publică pe `main` până nu zice Soni
 4. Google Search Console: verificare domeniu cu un TXT în Cloudflare, trimis sitemap.xml
 5. Ștergere fonts.html
 
+
+## Intro video (în așteptare, „altădată”)
+- Codul nou e gata: Tap to light (cu sunet) -> film -> logo -> buclă + sunet ambiental -> Tap to enter. Script: `sh tools/prepare_intro.sh video.mp4`
+- Varianta 4K verticală generată (f60ebab3) NU i-a plăcut: camera era fixă, fără mișcare
+- Plan agreat: 2 ciorne 480p (draft, ~48 credite) cu referință video-ul ORIGINAL (3d283974): camera pornește de departe și se apropie cât urcă inelul, după aprindere bradul se rotește și camera orbitează; apoi finalizare 4K din ciorna aleasă (~272 credite). Se pornește DOAR cu acordul Soniei.
+- Până atunci previzualizarea folosește intro-ul vechi (1080p orizontal)
+
 ## De făcut mai târziu (de reamintit Soniei)
 - **Intro cu video-ul bradului** (8 s, din Higgsfield) + logo strălucitor centrat, click intră pe site, Skip
 - **Quiz „Găsește-ți lumânarea”** (4-5 întrebări → recomandare), bun pentru marketing și distribuire
