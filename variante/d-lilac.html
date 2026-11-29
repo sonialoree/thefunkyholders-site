@@ -77,7 +77,7 @@
   .hero { position: relative; overflow: hidden; background:
       radial-gradient(40% 55% at 72% 40%, rgba(199,165,255,.22), transparent 70%),
       radial-gradient(32% 40% at 92% 85%, rgba(255,162,94,.18), transparent 70%),
-      radial-gradient(35% 45% at 5% 5%, rgba(139,92,255,.2), transparent 70%), var(--bg); }
+      radial-gradient(35% 45% at 5% 5%, rgba(139,92,255,.2), transparent 70%); }
   .bokeh { position: absolute; inset: 0; pointer-events: none; }
   .bokeh i { position: absolute; border-radius: 50%; background: radial-gradient(circle, rgba(255,224,170,.85), rgba(255,190,120,.25) 55%, transparent 70%); opacity: .42; animation: drift var(--d) ease-in-out infinite; }
   @keyframes drift { 0%,100% { translate: 0 0; opacity: .25; } 50% { translate: var(--dx) var(--dy); opacity: .55; } }
@@ -99,7 +99,7 @@
   }
 
   /* marquee */
-  .marquee { border-block: 1px solid var(--line); background: var(--bg2); overflow: hidden; }
+  .marquee { border-block: 1px solid var(--line); background: rgba(21,14,27,.5); overflow: hidden; }
   .track { display: flex; width: max-content; animation: slide 32s linear infinite; }
   .track span { padding: 18px 28px; white-space: nowrap; }
   .track span::after { content: "✦"; margin-left: 56px; color: var(--pink); }
@@ -163,7 +163,7 @@
   @media (max-width: 820px) { .d-wrap { grid-template-columns: 1fr; padding-top: 80px; } }
 
   /* spotlight */
-  .spot { background: var(--bg2); border-block: 1px solid var(--line); overflow: hidden; }
+  .spot { background: rgba(21,14,27,.55); border-block: 1px solid var(--line); overflow: hidden; }
   .spot .wrap { display: grid; grid-template-columns: 1fr 1.05fr; gap: clamp(28px, 6vw, 80px); align-items: center; }
   .pair { position: relative; aspect-ratio: 1 / 1.05; }
   .pair .a { position: absolute; left: 0; top: 0; width: 72%; aspect-ratio: 4 / 5; border-radius: 999px 999px 22px 22px; overflow: hidden; box-shadow: 0 24px 60px rgba(0,0,0,.55); }
@@ -182,10 +182,10 @@
   @media (max-width: 560px) { .points { grid-template-columns: 1fr; } }
 
   /* instagram + footer */
-  .ig-band { text-align: center; background: radial-gradient(50% 80% at 50% 0%, rgba(139,92,255,.28), transparent 70%), radial-gradient(40% 60% at 50% 100%, rgba(255,162,94,.14), transparent 70%), var(--bg2); border-top: 1px solid var(--line); }
+  .ig-band { text-align: center; background: radial-gradient(50% 80% at 50% 0%, rgba(139,92,255,.28), transparent 70%), radial-gradient(40% 60% at 50% 100%, rgba(255,162,94,.14), transparent 70%), rgba(21,14,27,.5); border-top: 1px solid var(--line); }
   .ig-band .btns { justify-content: center; }
   footer { padding: clamp(48px, 8vw, 84px) 0 26px; border-top: 1px solid var(--line);
-    background: radial-gradient(60% 120% at 50% 0%, rgba(139,92,255,.16), transparent 70%), radial-gradient(40% 80% at 100% 100%, rgba(255,162,94,.08), transparent 70%), var(--bg); }
+    background: radial-gradient(60% 120% at 50% 0%, rgba(139,92,255,.16), transparent 70%), radial-gradient(40% 80% at 100% 100%, rgba(255,162,94,.08), transparent 70%), rgba(14,9,18,.55); }
   .foot { display: grid; grid-template-columns: 1.4fr 1fr auto; gap: 40px clamp(24px, 4vw, 56px); align-items: start; }
   .foot-brand img { width: 150px; filter: drop-shadow(0 0 10px rgba(139,92,255,.55)); }
   .foot-brand p { color: var(--muted); max-width: 20em; margin-top: 16px; font-size: .95rem; }
@@ -203,6 +203,24 @@
     .foot-bottom { justify-content: center; text-align: center; }
   }
 
+  /* living background: molten neon wax + candlelight cursor + a candle that burns as you scroll */
+  #wax { position: fixed; inset: 0; width: 100%; height: 100%; z-index: 0; pointer-events: none; }
+  body::after { content: ""; position: fixed; inset: 0; z-index: 0; pointer-events: none; opacity: .08; mix-blend-mode: overlay;
+    background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>"); }
+  main, footer { position: relative; z-index: 1; }
+  .lead, .sub, .label, .note { text-shadow: 0 1px 12px rgba(14,9,18,.7); }
+  .glow { position: fixed; left: 0; top: 0; width: 460px; height: 460px; margin: -230px 0 0 -230px; z-index: 2; pointer-events: none; border-radius: 50%; opacity: 0; transition: opacity .6s; mix-blend-mode: screen; will-change: transform;
+    background: radial-gradient(circle, rgba(255,200,130,.2), rgba(255,140,90,.07) 45%, transparent 70%); }
+  .glow.on { opacity: 1; animation: flick 2.8s ease-in-out infinite alternate; }
+  @keyframes flick { from { scale: .93; } to { scale: 1.06; } }
+  .burn { position: fixed; right: 14px; bottom: 28px; height: min(46vh, 380px); width: 12px; z-index: 40; pointer-events: none; display: flex; flex-direction: column; justify-content: flex-end; }
+  .stick { position: relative; height: 100%; border-radius: 3px 3px 5px 5px; background: linear-gradient(90deg, #ffd9c2, #fff2e6 40%, #ffb9a0); box-shadow: 0 0 14px rgba(255,120,170,.4); transition: height .12s linear; }
+  .stick::before { content: ""; position: absolute; left: 50%; top: -4px; width: 2px; height: 6px; margin-left: -1px; background: #3a2a22; border-radius: 1px; }
+  .flame { position: absolute; left: 50%; bottom: calc(100% + 2px); width: 11px; height: 19px; margin-left: -5.5px; border-radius: 50% 50% 50% 50% / 62% 62% 38% 38%;
+    background: linear-gradient(to top, #ff8a3d, #ffd27a 55%, #fff6d8); transform-origin: 50% 100%; animation: flame 1.7s ease-in-out infinite; filter: drop-shadow(0 0 8px rgba(255,170,90,.85)); }
+  @keyframes flame { 0%,100% { transform: scale(1,1) rotate(-1deg); } 35% { transform: scale(.94,1.08) rotate(2deg); } 70% { transform: scale(1.04,.95) rotate(-2deg); } }
+  @media (max-width: 520px) { .burn { right: 6px; width: 9px; height: 34vh; } .flame { width: 9px; height: 16px; margin-left: -4.5px; } }
+
   @media (prefers-reduced-motion: reduce) {
     *, *::before, *::after { animation: none !important; transition: none !important; }
     html { scroll-behavior: auto; }
@@ -212,6 +230,9 @@
 <script>document.documentElement.classList.add('js')</script>
 </head>
 <body>
+<canvas id="wax" aria-hidden="true"></canvas>
+<div class="glow" id="glow" aria-hidden="true"></div>
+<div class="burn" aria-hidden="true"><div class="stick" id="stick"><i class="flame"></i></div></div>
 <header id="top">
   <div class="wrap bar">
     <a class="brand" href="#top" aria-label="The Funky Holders — home"><img src="../assets/logo.webp" width="800" height="727" alt="The Funky Holders"></a>
@@ -373,6 +394,51 @@
 <script>{
   const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
   const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  // living background: molten neon wax (metaballs) that melts into your cursor / finger and drifts as you scroll
+  const wax = $('#wax'), gx = wax.getContext('2d'), GW = 144, GH = 81;
+  wax.width = GW; wax.height = GH;
+  const fr = gx.createImageData(GW, GH), px8 = fr.data;
+  const COL = [[53, 208, 255], [139, 92, 255], [255, 79, 179], [255, 162, 94], [139, 92, 255], [255, 79, 179], [53, 208, 255]];
+  const BL = COL.map((c, i) => ({ c, r: .15 + (i % 3) * .035, ax: .28 + (i * .07) % .22, ay: .22 + (i * .05) % .18, sx: .5 + i * .13, sy: .4 + i * .11, px: i * 1.7, py: i * 2.3, cx: (i + .5) / COL.length }));
+  const mouse = { x: .7, y: .4, tx: .7, ty: .4, p: 0, tp: 0 };
+  let aspect = innerWidth / innerHeight, lastT = 0, idle;
+  const paint = t => {
+    const sc = scrollY / Math.max(1, document.documentElement.scrollHeight - innerHeight), tt = t * .00011 + scrollY * .0007, rs = Math.min(1, Math.max(.5, aspect * .95));
+    const Q = BL.map(b => ({ x: (b.cx + b.ax * Math.sin(tt * b.sx + b.px)) * aspect, y: .5 + b.ay * Math.sin(tt * b.sy + b.py) + (sc - .5) * .25 * Math.cos(b.px), r2: b.r * b.r * rs * rs, c: b.c }));
+    mouse.x += (mouse.tx - mouse.x) * .08; mouse.y += (mouse.ty - mouse.y) * .08; mouse.p += (mouse.tp - mouse.p) * .06;
+    if (mouse.p > .02) Q.push({ x: mouse.x * aspect, y: mouse.y, r2: ((.07 + .09 * mouse.p) * rs) ** 2, c: [255, 190, 110] });
+    let o = 0;
+    for (let j = 0; j < GH; j++) for (let i = 0; i < GW; i++, o += 4) {
+      const x = i / GW * aspect, y = j / GH;
+      let F = 0, r = 0, g = 0, b = 0;
+      for (let k = 0; k < Q.length; k++) { const q = Q[k], dx = x - q.x, dy = y - q.y, w = q.r2 / (dx * dx + dy * dy + .002); F += w; r += w * q.c[0]; g += w * q.c[1]; b += w * q.c[2]; }
+      const a = Math.min(1, Math.max(0, (F - .75) / .9)), inv = 1 / (F || 1), lift = 1 + Math.min(.35, (F - 1) * .18);
+      px8[o] = Math.min(255, r * inv * lift); px8[o + 1] = Math.min(255, g * inv * lift); px8[o + 2] = Math.min(255, b * inv * lift);
+      px8[o + 3] = a * a * (3 - 2 * a) * 108;
+    }
+    gx.putImageData(fr, 0, 0);
+  };
+  const loop = t => { if (t - lastT > 33) { lastT = t; paint(t); } requestAnimationFrame(loop); };
+  addEventListener('resize', () => { aspect = innerWidth / innerHeight; if (calm) paint(5000); });
+  if (calm) paint(5000); else requestAnimationFrame(loop);
+
+  // candlelight that follows the cursor / finger
+  const glow = $('#glow');
+  const lit = (x, y) => {
+    mouse.tx = x / innerWidth; mouse.ty = y / innerHeight; mouse.tp = 1;
+    glow.style.transform = `translate3d(${x}px,${y}px,0)`; glow.classList.add('on');
+    clearTimeout(idle); idle = setTimeout(() => { mouse.tp = 0; glow.classList.remove('on'); }, 2200);
+  };
+  if (!calm) {
+    addEventListener('pointermove', e => lit(e.clientX, e.clientY), { passive: true });
+    addEventListener('touchmove', e => { const t = e.touches[0]; if (t) lit(t.clientX, t.clientY); }, { passive: true });
+  }
+
+  // the candle on the edge burns down as you scroll
+  const stick = $('#stick');
+  const burn = () => { const p = scrollY / Math.max(1, document.documentElement.scrollHeight - innerHeight); stick.style.height = (100 - Math.min(1, p) * 90) + '%'; };
+  addEventListener('scroll', burn, { passive: true }); addEventListener('resize', burn); burn();
 
   // menu
   const burger = $('.burger');
