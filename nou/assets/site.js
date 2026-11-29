@@ -28,9 +28,9 @@
         if (intro.classList.contains('ready')) return;
         intro.classList.add('ready');
         // the logo arrives with music: the piece fades in, the candle crackle stays softly underneath
-        if (lit && !v.muted && mus.src && !musicOn) {
-          musicOn = true; mus.volume = 0;
-          const pm = mus.play(); if (pm && pm.then) pm.then(() => fade(mus, .75, 1800)).catch(() => {});
+        if (lit && !v.muted && mus.src) {
+          mus.volume = 0;
+          const pm = mus.play(); if (pm && pm.then) pm.then(() => { musicOn = true; fade(mus, .75, 1800); if (!amb.paused) fade(amb, .3, 1500); }).catch(() => {});
           if (!v.paused) fade(v, .45, 1500);
         }
       };
@@ -61,7 +61,7 @@
       };
       if (calm) { v.removeAttribute('src'); v.poster = D.end; lit = true; intro.classList.add('lit'); ready(); }
       else {
-        v.addEventListener('timeupdate', () => { if (v.currentTime > 5.7) ready(); if (v.duration && v.duration - v.currentTime < 0.1) startLoop(); });
+        v.addEventListener('timeupdate', () => { if (v.duration && v.currentTime > v.duration - 2.6) ready(); if (v.duration && v.duration - v.currentTime < 0.1) startLoop(); });
         v.addEventListener('ended', startLoop);
       }
       $('.intro-light').addEventListener('click', e => { e.stopPropagation(); light(); });
