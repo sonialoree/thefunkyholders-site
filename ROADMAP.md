@@ -108,6 +108,7 @@ Se folosește identic în fiecare prompt cu casa. Fără nume/logo de pe pozele 
 - **Bucătăria (aici a locuit Sonia și aici a turnat TOATE lumânările din pozele/video-urile de la Brașov):** fereastra dinspre masa de lucru dă spre terasă: balustrada neagră cu globuri albe și pădurea în ceață; la geam e o banchetă/scaun din piele vișinie, iar ghivecele se toarnă pe o tăblie de bambus în dungi. pereți galben-floarea-soarelui, dulapuri lucioase roșu-vișiniu închis, grindă de lemn pe tavan, aceeași gresie în romburi, fereastră mică cu ramă roșie spre verdeață, masă neagră.
 - **Etaj:** dormitoare albe cu tavan înclinat de mansardă, parchet maro închis, ferestre cu rame roșii.
 - **Pod (cameră mansardă):** totul îmbrăcat în lemn de pin lăcuit miere (tavan înclinat, pereți, podea), ușă-fereastră de lemn cu geamuri spre un balconaș de lemn cu vedere în pădure.
-- **Câinii din video nu sunt ai Soniei: NU apar în poveste.**
+- **Câinele alb cu pete maro e al Soniei** (a stat cu ea în casă) → poate apărea în scenele de la Brașov. Labradorul auriu NU e al ei → nu apare.
+- **Casa e DOAR a Soniei.** Clienta din Italia NU a stat niciodată acolo: amintirea ei (cap. 5) e o altă cabană, oarecare, din pădurea Brașovului.
 - Referințe pregătite: `casa-referinte.zip` (12 imagini: exterior toamnă/iarnă, terasă, intrare, hol, bucătărie, dormitor, pod, balcon, vale). Se urcă prin fereastra Higgsfield.
-- **De refăcut după casa reală:** cadrele 1.2, 1.3, 1.5, 2.1–2.5 (bucătăria era imaginată greșit, din lemn) și 5.5 (cabana din amintire = casa asta).
+- **De refăcut după casa reală:** cadrele 1.2, 1.3, 1.5, 2.1–2.5 (bucătăria era imaginată greșit, din lemn) și 5.5 (cabana din amintirea clientei = o cabană de lemn oarecare, NU casa Soniei).
