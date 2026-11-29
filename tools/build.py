@@ -114,7 +114,16 @@ counts = {k: sum(1 for r in C if r[2] == k) for k, _ in TYPES}
 peek = {'sweet': 'dessert-duo-angle', 'winter': 'bell-lilac', 'shapes': 'origami-sphere', 'vessels': 'shell-lit'}
 rows = ''.join(f'<li><a href="candles.html#{k}" data-img="../photos/{peek[k]}-s.webp"><span class="n">0{n + 1}</span><span class="t">{name}</span><span class="c">{counts[k]} candles →</span></a></li>' for n, (k, name) in enumerate(TYPES))
 feat = ''.join(card(BY[i], '../', 'candle/', d) for d, i in enumerate(['sweet-duo', 'bell', 'shell', 'mittens']))
-home = f'''<section class="hero"><div class="wrap hero-grid">
+home = f'''<div class="intro" id="intro" role="dialog" aria-modal="true" aria-label="Welcome to The Funky Holders"
+  data-wide="../media/intro-wide.mp4" data-tall="../media/intro-tall.mp4" data-pw="../media/intro-end-wide.jpg" data-pt="../media/intro-end-tall.jpg">
+  <video id="intro-v" muted playsinline preload="auto" aria-hidden="true"></video>
+  <button class="intro-skip" type="button">Skip</button>
+  <button class="intro-enter" type="button" aria-label="Enter the site">
+    <img src="../assets/logo.webp" width="800" height="727" alt="The Funky Holders">
+    <span>Tap to enter</span>
+  </button>
+</div>
+<section class="hero"><div class="wrap hero-grid">
   <div>
     <p class="eyebrow rv">Handmade in Romania</p>
     <h1 class="mask"><span style="--d:0"><i>Candles with</i></span><span style="--d:1"><i>a <em class="grad">funky soul.</em></i></span></h1>

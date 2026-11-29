@@ -8,6 +8,42 @@
   const sy = () => SC.scrollTop, smax = () => Math.max(1, SC.scrollHeight - SC.clientHeight);
   const onScrollEv = (fn) => SC.addEventListener('scroll', fn, { passive: true });
 
+  // intro: plays once per visit (add #intro to the address to see it again)
+  const intro = $('#intro');
+  if (intro) {
+    let seen = false;
+    try { seen = sessionStorage.getItem('tfh-intro') === '1'; } catch (e) {}
+    if (location.hash === '#intro') seen = false;
+    if (seen) intro.remove();
+    else {
+      document.body.appendChild(intro); // above the header and the candle
+      const v = $('#intro-v'), tall = innerHeight > innerWidth * 1.05;
+      v.classList.toggle('tall', tall);
+      v.poster = intro.dataset[tall ? 'pt' : 'pw'];
+      SC.style.overflow = 'hidden';
+      let done = false;
+      const ready = () => intro.classList.add('ready');
+      const leave = () => {
+        if (done) return; done = true;
+        try { sessionStorage.setItem('tfh-intro', '1'); } catch (e) {}
+        intro.classList.add('out'); SC.style.overflow = '';
+        setTimeout(() => intro.remove(), 1100);
+      };
+      if (calm) ready();
+      else {
+        v.src = intro.dataset[tall ? 'tall' : 'wide'];
+        v.addEventListener('timeupdate', () => { if (v.currentTime > 5.7) ready(); });
+        v.addEventListener('ended', ready);
+        const p = v.play(); if (p && p.catch) p.catch(ready);
+        setTimeout(ready, 10000);
+      }
+      $('.intro-enter').addEventListener('click', leave);
+      $('.intro-skip').addEventListener('click', leave);
+      intro.addEventListener('click', () => { if (intro.classList.contains('ready')) leave(); });
+      addEventListener('keydown', e => { if (e.key === 'Escape' || e.key === 'Enter') leave(); });
+    }
+  }
+
   // header: solid after the top, hides while scrolling down
   const hd = $('#hd');
   let lastY = sy();
