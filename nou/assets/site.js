@@ -19,6 +19,7 @@
       document.body.appendChild(intro); // above the header and the candle
       const v = $('#intro-v'), tall = innerHeight > innerWidth * 1.05;
       v.classList.toggle('tall', tall);
+      const lp = $('#intro-loop'); lp.classList.toggle('tall', tall);
       v.poster = intro.dataset[tall ? 'pt' : 'pw'];
       SC.style.overflow = 'hidden';
       let done = false;
@@ -32,8 +33,18 @@
       if (calm) ready();
       else {
         v.src = intro.dataset[tall ? 'tall' : 'wide'];
-        v.addEventListener('timeupdate', () => { if (v.currentTime > 5.7) ready(); });
-        v.addEventListener('ended', ready);
+        lp.src = intro.dataset[tall ? 'ltall' : 'lwide'];
+        // after the 8 s film, a seamless loop of the calm ending keeps the tree alive until someone taps
+        let looping = false;
+        const startLoop = () => {
+          if (looping) return; looping = true; ready();
+          lp.currentTime = 0;
+          const pl = lp.play();
+          const swap = () => { lp.classList.add('on'); v.pause(); };
+          pl && pl.then ? pl.then(() => lp.requestVideoFrameCallback ? lp.requestVideoFrameCallback(swap) : swap()).catch(() => {}) : swap();
+        };
+        v.addEventListener('timeupdate', () => { if (v.currentTime > 5.7) ready(); if (v.duration && v.duration - v.currentTime < 0.1) startLoop(); });
+        v.addEventListener('ended', startLoop);
         const p = v.play(); if (p && p.catch) p.catch(ready);
         setTimeout(ready, 10000);
       }

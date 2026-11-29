@@ -115,8 +115,9 @@ peek = {'sweet': 'dessert-duo-angle', 'winter': 'bell-lilac', 'shapes': 'origami
 rows = ''.join(f'<li><a href="candles.html#{k}" data-img="../photos/{peek[k]}-s.webp"><span class="n">0{n + 1}</span><span class="t">{name}</span><span class="c">{counts[k]} candles →</span></a></li>' for n, (k, name) in enumerate(TYPES))
 feat = ''.join(card(BY[i], '../', 'candle/', d) for d, i in enumerate(['sweet-duo', 'bell', 'shell', 'mittens']))
 home = f'''<div class="intro" id="intro" role="dialog" aria-modal="true" aria-label="Welcome to The Funky Holders"
-  data-wide="../media/intro-wide.mp4" data-tall="../media/intro-tall.mp4" data-pw="../media/intro-end-wide.jpg" data-pt="../media/intro-end-tall.jpg">
+  data-wide="../media/intro-wide.mp4" data-tall="../media/intro-tall.mp4" data-lwide="../media/intro-loop-wide.mp4" data-ltall="../media/intro-loop-tall.mp4" data-pw="../media/intro-end-wide.jpg" data-pt="../media/intro-end-tall.jpg">
   <video id="intro-v" muted playsinline preload="auto" aria-hidden="true"></video>
+  <video id="intro-loop" muted playsinline loop preload="auto" aria-hidden="true"></video>
   <button class="intro-skip" type="button">Skip</button>
   <button class="intro-enter" type="button" aria-label="Enter the site">
     <img src="../assets/logo.webp" width="800" height="727" alt="The Funky Holders">
