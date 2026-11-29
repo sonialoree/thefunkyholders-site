@@ -98,3 +98,16 @@ Lucrăm pe ramura `site-nou`. Nimic nu se publică pe `main` până nu zice Soni
 64 8ad07cb1-74d1-48dd-9ff0-2fa89d1b7fd8 Ea, din spate, geamul-oglindă
 65 da7fb9da-98e4-4c9f-b696-bead5e982e4a Finalul: rândul tău
 ```
+
+## Casa de la Brașov — descriere fixă pentru toate cadrele (din video + poze, 29 nov)
+Se folosește identic în fiecare prompt cu casa. Fără nume/logo de pe pozele sursă.
+- **Exterior:** casă pe 2 niveluri + mansardă, pe o pantă abruptă împădurită. Fațadă galben-unt cald, cu o bandă lată roșu-cărămiziu pe partea de jos și ancadramente groase roșii la ferestre; streașini, burlane și lemnărie maro închis; mai multe lucarne/frontoane mici pe acoperiș (acoperiș maro închis); o copertină mică maro deasupra ușii; felinare de perete negre cu lumină caldă; ghirlande de luminițe tip țurțuri pe streașini (iarna); balcon de lemn maro sus, în dreapta; prispă acoperită cu stâlpi de lemn maro închis și ghivece suspendate cu flori.
+- **Terasa:** punte mare de lemn vopsită roșu-cărămiziu, lucioasă după ploaie, cu frunze galbene; balustradă neagră de metal cu globuri albe rotunde pe stâlpi; o treaptă de piatră semicirculară la intrare.
+- **Împrejur:** brazi și copaci înalți foioși (galben-auriu toamna), pantă cu pădure deasă; jos, în vale, satul cu case albe și acoperișuri roșii/maro; în față, muntele împădurit (brazi + fagi aurii toamna); ceață între copaci după ploaie; iarna totul sub zăpadă.
+- **Interior parter:** hol cu gresie în romburi (crem, terracotta, ocru, aspect de marmură); scară cu trepte de gresie terracotta și pereți albi.
+- **Bucătăria (locul unde s-a născut prima lumânare):** pereți galben-floarea-soarelui, dulapuri lucioase roșu-vișiniu închis, grindă de lemn pe tavan, aceeași gresie în romburi, fereastră mică cu ramă roșie spre verdeață, masă neagră.
+- **Etaj:** dormitoare albe cu tavan înclinat de mansardă, parchet maro închis, ferestre cu rame roșii.
+- **Pod (cameră mansardă):** totul îmbrăcat în lemn de pin lăcuit miere (tavan înclinat, pereți, podea), ușă-fereastră de lemn cu geamuri spre un balconaș de lemn cu vedere în pădure.
+- **Câini:** un labrador crem/auriu și un câine alb cu pete maro (de confirmat cu Sonia dacă intră în poveste).
+- Referințe pregătite: `casa-referinte.zip` (12 imagini: exterior toamnă/iarnă, terasă, intrare, hol, bucătărie, dormitor, pod, balcon, vale). Se urcă prin fereastra Higgsfield.
+- **De refăcut după casa reală:** cadrele 1.2, 1.3, 1.5, 2.1–2.5 (bucătăria era imaginată greșit, din lemn) și 5.5 (cabana din amintire = casa asta).
