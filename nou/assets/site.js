@@ -42,6 +42,8 @@
       const light = () => {
         if (lit) return; lit = true; intro.classList.add('lit');
         lp.src = hi ? D.loopHi : D.loop; lp.load();
+        // unlock the ambient sound inside the tap, so it may start later when the loop begins
+        amb.volume = 0; const ua = amb.play(); if (ua && ua.then) ua.then(() => { amb.pause(); amb.currentTime = 0; }).catch(() => {});
         v.muted = false; v.volume = 1;
         const p = v.play();
         if (p && p.catch) p.catch(() => { v.muted = true; v.play().catch(() => { v.poster = D.end; ready(); }); });
