@@ -72,9 +72,9 @@ def page(title, desc, body, depth, active):
   <div class="foot">
     <div><img src="{P}assets/logo.webp" width="800" height="727" alt="The Funky Holders"><p>Cozy candles with a funky soul. Handmade in Romania.</p></div>
     <nav aria-label="Footer"><h4>Explore</h4><ul><li><a href="{R}candles.html">Candles</a></li><li><a href="{R}about.html">About</a></li><li><a href="{R}contact.html">Contact</a></li></ul></nav>
-    <div><h4>Follow</h4><a class="btn" href="{IG}" target="_blank" rel="noopener">{IGSVG}@thefunkyholders</a></div>
+    <div><h4>Follow</h4><a class="btn ig-foot" href="{IG}" target="_blank" rel="noopener">{IGSVG}@thefunkyholders</a></div>
   </div>
-  <div class="foot-bottom"><span>© 2026 The Funky Holders</span><span>Handmade in Romania</span></div>
+  <div class="foot-bottom"><span>© 2026 The Funky Holders</span></div>
 </div></footer>
 </body>
 </html>

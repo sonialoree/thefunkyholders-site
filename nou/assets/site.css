@@ -182,7 +182,16 @@ footer { border-top: 1px solid var(--line); padding: clamp(56px, 8vw, 96px) 0 28
 .foot h4 { font-family: var(--sans); font-weight: 600; font-size: .72rem; letter-spacing: .26em; text-transform: uppercase; color: var(--muted); margin-bottom: 14px; }
 .foot li a { display: inline-block; padding: 6px 0; transition: color .3s, translate .4s var(--ease); } .foot li a:hover { color: var(--lilac); translate: 4px 0; }
 .foot-bottom { display: flex; justify-content: space-between; gap: 8px 24px; flex-wrap: wrap; margin-top: clamp(40px, 6vw, 64px); padding-top: 20px; border-top: 1px solid var(--line); color: var(--muted); font-size: .85rem; }
-@media (max-width: 760px) { .foot { grid-template-columns: 1fr; justify-items: center; text-align: center; } .foot p { margin-inline: auto; } .foot-bottom { justify-content: center; text-align: center; } }
+.ig-foot { text-transform: none; letter-spacing: .01em; font-size: .95rem; min-height: 46px; padding: .7em 1.3em; }
+@media (max-width: 760px) {
+  footer { padding-top: 56px; }
+  .foot { grid-template-columns: 1fr; justify-items: center; text-align: center; gap: 30px; }
+  .foot img { width: 116px; margin-inline: auto; }
+  .foot p { margin-inline: auto; margin-top: 12px; }
+  .foot h4 { margin-bottom: 8px; }
+  .foot ul { display: flex; gap: 22px; justify-content: center; }
+  .foot-bottom { justify-content: center; text-align: center; margin-top: 36px; }
+}
 
 
 /* ---- type system (Fredoka): 600 headings with a soft offset shadow · 500 names & UI · 400 reading · 300 statements ---- */
