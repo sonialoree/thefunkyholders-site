@@ -45,9 +45,9 @@
   header { position: sticky; top: 0; z-index: 30; background: rgba(14,9,18,.78); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); border-bottom: 1px solid var(--line); }
   .bar { height: 68px; display: flex; align-items: center; justify-content: space-between; gap: 16px; }
   .brand img { height: 44px; width: auto; filter: drop-shadow(0 0 6px rgba(139,92,255,.55)); }
-  nav ul { list-style: none; display: flex; gap: clamp(16px, 3vw, 36px); }
-  nav a { text-decoration: none; color: var(--muted); transition: color .2s; }
-  nav a:hover, nav a[aria-current] { color: var(--ink); }
+  header nav ul { list-style: none; display: flex; gap: clamp(16px, 3vw, 36px); }
+  header nav a { text-decoration: none; color: var(--muted); transition: color .2s; }
+  header nav a:hover, header nav a[aria-current] { color: var(--ink); }
   .right { display: flex; align-items: center; gap: 6px; }
   .lang { display: flex; gap: 2px; }
   .lang a { text-decoration: none; padding: 5px 8px; border-radius: 6px; color: var(--muted); opacity: .55; }
@@ -59,10 +59,10 @@
   .menu-open .burger span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
   @media (max-width: 780px) {
     .burger { display: block; }
-    nav { position: absolute; inset: 68px 0 auto; background: rgba(14,9,18,.96); border-bottom: 1px solid var(--line); max-height: 0; overflow: hidden; transition: max-height .35s ease; }
-    .menu-open nav { max-height: 320px; }
-    nav ul { flex-direction: column; gap: 0; padding: 8px 20px 18px; }
-    nav a { display: block; padding: 14px 0; }
+    header nav { position: absolute; inset: 68px 0 auto; background: rgba(14,9,18,.96); border-bottom: 1px solid var(--line); max-height: 0; overflow: hidden; transition: max-height .35s ease; }
+    .menu-open header nav { max-height: 320px; }
+    header nav ul { flex-direction: column; gap: 0; padding: 8px 20px 18px; }
+    header nav a { display: block; padding: 14px 0; }
   }
 
   /* buttons */
@@ -125,13 +125,42 @@
   .card b { display: block; margin-top: .8rem; font-family: var(--serif); font-weight: 600; font-size: 1.25rem; }
   .note { color: var(--muted); font-size: .8rem; text-align: center; margin-top: 2.4rem; opacity: .8; }
 
-  /* lightbox */
-  dialog { margin: auto; background: transparent; border: 0; max-width: 100vw; max-height: 100vh; overflow: visible; color: var(--ink); }
-  dialog::backdrop { background: rgba(8,4,12,.86); backdrop-filter: blur(8px); }
-  dialog figure { display: grid; gap: 12px; justify-items: center; padding: 16px; }
-  dialog img { max-height: 82vh; width: auto; max-width: min(92vw, 760px); border-radius: 22px; box-shadow: 0 0 60px rgba(139,92,255,.4); }
-  dialog figcaption { font-family: var(--serif); font-size: 1.5rem; }
-  .close { position: absolute; top: 4px; right: 4px; width: 44px; height: 44px; border-radius: 50%; background: rgba(247,239,233,.12); font-size: 1.4rem; line-height: 1; }
+  /* photo treatment: one colour story for every photo (tone wash + violet vignette + caption fade) */
+  .ph::before { content: ""; position: absolute; inset: 0; z-index: 1; pointer-events: none; mix-blend-mode: soft-light;
+    background: linear-gradient(160deg, rgba(139,92,255,.34), rgba(255,79,179,.14) 55%, rgba(255,162,94,.22)); }
+  .ph::after { content: ""; position: absolute; inset: 0; z-index: 2; pointer-events: none;
+    background: radial-gradient(125% 95% at 50% 42%, transparent 58%, rgba(44,18,86,.42) 100%), linear-gradient(to top, rgba(20,9,36,.55), transparent 26%); }
+  .about .pic.ph { position: relative; }
+  .card { text-decoration: none; }
+  .dots { display: flex; gap: 5px; margin-top: .5rem; }
+  .dots i { width: 11px; height: 11px; border-radius: 50%; box-shadow: 0 0 0 1px rgba(255,255,255,.25); }
+
+  /* candle page */
+  #detail { position: fixed; inset: 0; z-index: 60; overflow: auto; overscroll-behavior: contain; visibility: hidden; opacity: 0; transition: opacity .35s ease, visibility 0s .35s;
+    background: radial-gradient(45% 55% at 25% 20%, rgba(199,165,255,.2), transparent 70%), radial-gradient(40% 50% at 90% 90%, rgba(255,162,94,.14), transparent 70%), var(--bg); }
+  #detail.open { visibility: visible; opacity: 1; transition: opacity .35s ease; }
+  .d-close { position: fixed; top: 14px; right: 14px; z-index: 5; width: 52px; height: 52px; border-radius: 50%; font-size: 1.7rem; line-height: 1; background: rgba(14,9,18,.7); border: 2px solid rgba(180,120,240,.85); box-shadow: 0 0 16px rgba(139,92,255,.4); transition: transform .25s; }
+  .d-close:hover { transform: rotate(90deg); }
+  .d-wrap { width: min(1080px, 100% - 40px); margin: 0 auto; min-height: 100%; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(28px, 6vw, 80px); align-items: center; padding: 84px 0 56px; }
+  .d-gal { display: grid; gap: 14px; justify-items: center; }
+  .d-main { position: relative; overflow: hidden; width: min(100%, 440px); aspect-ratio: 4 / 5; border-radius: 999px 999px 24px 24px; box-shadow: 0 24px 70px rgba(0,0,0,.6), 0 0 60px rgba(139,92,255,.3); background: var(--panel); }
+  .d-main img { width: 100%; height: 100%; object-fit: cover; transition: opacity .3s; }
+  .d-thumbs { display: flex; gap: 10px; flex-wrap: wrap; justify-content: center; }
+  .d-thumbs button { width: 58px; height: 58px; border-radius: 14px; overflow: hidden; border: 2px solid transparent; opacity: .65; transition: all .25s; }
+  .d-thumbs button[aria-current=true] { border-color: var(--lilac); opacity: 1; box-shadow: 0 0 14px rgba(199,165,255,.5); }
+  .d-thumbs img { width: 100%; height: 100%; object-fit: cover; }
+  .d-info h2 { font-size: clamp(2.2rem, 5.5vw, 3.8rem); margin-top: .7rem; }
+  .d-tag { font-family: var(--serif); font-style: italic; font-size: 1.5rem; margin-top: .5rem; }
+  .facts { margin-top: 1.6rem; display: grid; gap: 10px; }
+  .facts div { display: flex; gap: 16px; align-items: center; border-top: 1px solid var(--line); padding-top: 10px; }
+  .facts dt { width: 6.5rem; flex: none; color: var(--muted); font-size: .72rem; letter-spacing: .22em; text-transform: uppercase; font-weight: 600; }
+  .facts dd { display: flex; flex-wrap: wrap; gap: 6px 14px; align-items: center; }
+  .facts dd span { display: inline-flex; align-items: center; gap: 7px; }
+  .facts dd i { width: 14px; height: 14px; border-radius: 50%; box-shadow: 0 0 0 1px rgba(255,255,255,.3); }
+  .draft { color: var(--muted); font-size: .82rem; margin-top: 1rem; opacity: .75; }
+  .d-nav { display: flex; justify-content: space-between; gap: 16px; margin-top: 2.2rem; padding-top: 1.2rem; border-top: 1px solid var(--line); }
+  .d-nav a { text-decoration: none; color: var(--muted); font-family: var(--serif); font-size: 1.25rem; transition: color .2s; } .d-nav a:hover { color: var(--ink); }
+  @media (max-width: 820px) { .d-wrap { grid-template-columns: 1fr; padding-top: 80px; } }
 
   /* spotlight */
   .spot { background: var(--bg2); border-block: 1px solid var(--line); overflow: hidden; }
@@ -198,9 +227,9 @@
         </div>
       </div>
       <div class="collage">
-        <div class="f f1" data-s=".07"><img src="../photos/bell-night-l.webp" width="832" height="1248" alt="Bell candle in front of golden fairy lights" decoding="async" fetchpriority="high"></div>
-        <div class="f f2" data-s=".16"><img src="../photos/dessert-duo-angle-s.webp" width="560" height="840" alt="Candle tin with wax treats" decoding="async" fetchpriority="high"></div>
-        <div class="f f3" data-s="-.05"><img src="../photos/bowl-lit-1-s.webp" width="560" height="747" alt="Lit candle in a stone-effect bowl" decoding="async" fetchpriority="high"></div>
+        <div class="f f1 ph" data-s=".07"><img src="../photos/bell-night-l.webp" width="832" height="1248" alt="Bell candle in front of golden fairy lights" decoding="async" fetchpriority="high"></div>
+        <div class="f f2 ph" data-s=".16"><img src="../photos/dessert-duo-angle-s.webp" width="560" height="840" alt="Candle tin with wax treats" decoding="async" fetchpriority="high"></div>
+        <div class="f f3 ph" data-s="-.05"><img src="../photos/bowl-lit-1-s.webp" width="560" height="747" alt="Lit candle in a stone-effect bowl" decoding="async" fetchpriority="high"></div>
       </div>
     </div>
   </section>
@@ -224,35 +253,35 @@
         </div>
       </div>
       <div class="grid" id="grid">
-        <button class="card rv" type="button" data-cat="sweet" data-l="../photos/dessert-lilac-angle-l.webp" data-w="832" data-h="1248" data-t="Sweet tin · Lilac" aria-label="Open photo: Sweet tin · Lilac"><span class="frame"><img src="../photos/dessert-lilac-angle-s.webp" width="560" height="840" alt="Black tin candle topped with lilac wax treats" decoding="async" loading="lazy"></span><b>Sweet tin · Lilac</b></button>
-        <button class="card rv" type="button" data-cat="sweet" data-l="../photos/dessert-duo-angle-l.webp" data-w="832" data-h="1248" data-t="Sweet tin · Lilac & orange" aria-label="Open photo: Sweet tin · Lilac & orange"><span class="frame"><img src="../photos/dessert-duo-angle-s.webp" width="560" height="840" alt="Black tin candle topped with lilac and orange wax treats" decoding="async" loading="lazy"></span><b>Sweet tin · Lilac & orange</b></button>
-        <button class="card rv" type="button" data-cat="sweet" data-l="../photos/dessert-choco-l.webp" data-w="832" data-h="1248" data-t="Sweet tin · Chocolate" aria-label="Open photo: Sweet tin · Chocolate"><span class="frame"><img src="../photos/dessert-choco-s.webp" width="560" height="840" alt="Black tin candle topped with chocolate-coloured wax treats" decoding="async" loading="lazy"></span><b>Sweet tin · Chocolate</b></button>
-        <button class="card rv" type="button" data-cat="winter" data-l="../photos/bell-lilac-l.webp" data-w="832" data-h="1248" data-t="Merry Christmas bell" aria-label="Open photo: Merry Christmas bell"><span class="frame"><img src="../photos/bell-lilac-s.webp" width="560" height="840" alt="Lilac and cream bell-shaped candle" decoding="async" loading="lazy"></span><b>Merry Christmas bell</b></button>
-        <button class="card rv" type="button" data-cat="winter" data-l="../photos/snowman-lilac-l.webp" data-w="832" data-h="1248" data-t="Knit snowman" aria-label="Open photo: Knit snowman"><span class="frame"><img src="../photos/snowman-lilac-s.webp" width="560" height="840" alt="Lilac knitted snowman candle" decoding="async" loading="lazy"></span><b>Knit snowman</b></button>
-        <button class="card rv" type="button" data-cat="winter" data-l="../photos/mittens-pair-l.webp" data-w="832" data-h="1248" data-t="Knit mittens" aria-label="Open photo: Knit mittens"><span class="frame"><img src="../photos/mittens-pair-s.webp" width="560" height="840" alt="Lilac and white knitted mitten candles" decoding="async" loading="lazy"></span><b>Knit mittens</b></button>
-        <button class="card rv" type="button" data-cat="winter" data-l="../photos/snowflake-lilac-l.webp" data-w="832" data-h="1248" data-t="Snowflake" aria-label="Open photo: Snowflake"><span class="frame"><img src="../photos/snowflake-lilac-s.webp" width="560" height="840" alt="Lilac snowflake candle" decoding="async" loading="lazy"></span><b>Snowflake</b></button>
-        <button class="card rv" type="button" data-cat="winter" data-l="../photos/tree-white-l.webp" data-w="832" data-h="1248" data-t="Bubble tree" aria-label="Open photo: Bubble tree"><span class="frame"><img src="../photos/tree-white-s.webp" width="560" height="840" alt="White Christmas tree candle made of bubbles" decoding="async" loading="lazy"></span><b>Bubble tree</b></button>
-        <button class="card rv" type="button" data-cat="winter" data-l="../photos/gingerbread-l.webp" data-w="832" data-h="1248" data-t="Gingerbread" aria-label="Open photo: Gingerbread"><span class="frame"><img src="../photos/gingerbread-s.webp" width="560" height="840" alt="Gingerbread man candle" decoding="async" loading="lazy"></span><b>Gingerbread</b></button>
-        <button class="card rv" type="button" data-cat="winter" data-l="../photos/mandarins-l.webp" data-w="832" data-h="1248" data-t="Mandarins" aria-label="Open photo: Mandarins"><span class="frame"><img src="../photos/mandarins-s.webp" width="560" height="840" alt="Two mandarin-shaped candles with pine and berries" decoding="async" loading="lazy"></span><b>Mandarins</b></button>
-        <button class="card rv" type="button" data-cat="winter" data-l="../photos/snowman-melting-l.webp" data-w="832" data-h="1248" data-t="Melting snowman" aria-label="Open photo: Melting snowman"><span class="frame"><img src="../photos/snowman-melting-s.webp" width="560" height="840" alt="Melting snowman candle on marble" decoding="async" loading="lazy"></span><b>Melting snowman</b></button>
-        <button class="card rv" type="button" data-cat="shapes" data-l="../photos/pillar-tray-l.webp" data-w="832" data-h="1248" data-t="Bubble pillar" aria-label="Open photo: Bubble pillar"><span class="frame"><img src="../photos/pillar-tray-s.webp" width="560" height="840" alt="White bubble pillar candle on a tray" decoding="async" loading="lazy"></span><b>Bubble pillar</b></button>
-        <button class="card rv" type="button" data-cat="shapes" data-l="../photos/cubes-pastel-l.webp" data-w="832" data-h="1248" data-t="Bubble cubes" aria-label="Open photo: Bubble cubes"><span class="frame"><img src="../photos/cubes-pastel-s.webp" width="560" height="840" alt="Teal and lilac bubble cube candles" decoding="async" loading="lazy"></span><b>Bubble cubes</b></button>
-        <button class="card rv" type="button" data-cat="shapes" data-l="../photos/origami-sphere-l.webp" data-w="832" data-h="1248" data-t="Origami sphere" aria-label="Open photo: Origami sphere"><span class="frame"><img src="../photos/origami-sphere-s.webp" width="560" height="840" alt="Purple origami-style sphere candle" decoding="async" loading="lazy"></span><b>Origami sphere</b></button>
-        <button class="card rv" type="button" data-cat="shapes" data-l="../photos/basketball-l.webp" data-w="1000" data-h="1778" data-t="Basketball" aria-label="Open photo: Basketball"><span class="frame"><img src="../photos/basketball-s.webp" width="560" height="996" alt="Orange basketball candle" decoding="async" loading="lazy"></span><b>Basketball</b></button>
-        <button class="card rv" type="button" data-cat="vessels" data-l="../photos/bowl-lit-2-l.webp" data-w="864" data-h="1152" data-t="Stone bowl" aria-label="Open photo: Stone bowl"><span class="frame"><img src="../photos/bowl-lit-2-s.webp" width="560" height="747" alt="Lit candle in a black and white stone-effect bowl" decoding="async" loading="lazy"></span><b>Stone bowl</b></button>
-        <button class="card rv" type="button" data-cat="vessels" data-l="../photos/sphere-closed-l.webp" data-w="864" data-h="1152" data-t="Stone sphere" aria-label="Open photo: Stone sphere"><span class="frame"><img src="../photos/sphere-closed-s.webp" width="560" height="747" alt="Black and white stone-effect sphere with lid" decoding="async" loading="lazy"></span><b>Stone sphere</b></button>
-        <button class="card rv" type="button" data-cat="vessels" data-l="../photos/shell-lit-l.webp" data-w="864" data-h="1152" data-t="Sea shell" aria-label="Open photo: Sea shell"><span class="frame"><img src="../photos/shell-lit-s.webp" width="560" height="747" alt="Lit candle in a white shell with blue wax and mini shells" decoding="async" loading="lazy"></span><b>Sea shell</b></button>
-        <button class="card rv" type="button" data-cat="vessels" data-l="../photos/hearts-boat-l.webp" data-w="864" data-h="1152" data-t="Hearts in a boat" aria-label="Open photo: Hearts in a boat"><span class="frame"><img src="../photos/hearts-boat-s.webp" width="560" height="747" alt="Three red heart candles in a marble boat" decoding="async" loading="lazy"></span><b>Hearts in a boat</b></button>
+        <a class="card rv" href="#candle-sweet-lilac" data-cat="sweet"><span class="frame ph"><img src="../photos/dessert-lilac-angle-s.webp" width="560" height="840" alt="Sweet tin · Lilac" decoding="async" loading="lazy"></span><b>Sweet tin · Lilac</b><span class="dots" aria-hidden="true"><i style="background:#c7a5ff"></i><i style="background:#a98aa0"></i><i style="background:#1b1b1d"></i></span></a>
+        <a class="card rv" href="#candle-bell" data-cat="winter"><span class="frame ph"><img src="../photos/bell-lilac-s.webp" width="560" height="840" alt="Christmas bell" decoding="async" loading="lazy"></span><b>Christmas bell</b><span class="dots" aria-hidden="true"><i style="background:#c7a5ff"></i><i style="background:#f3ead8"></i></span></a>
+        <a class="card rv" href="#candle-shell" data-cat="vessels"><span class="frame ph"><img src="../photos/shell-lit-s.webp" width="560" height="747" alt="Sea shell" decoding="async" loading="lazy"></span><b>Sea shell</b><span class="dots" aria-hidden="true"><i style="background:#f3efe8"></i><i style="background:#2a6fd6"></i></span></a>
+        <a class="card rv" href="#candle-sweet-duo" data-cat="sweet"><span class="frame ph"><img src="../photos/dessert-duo-angle-s.webp" width="560" height="840" alt="Sweet tin · Lilac & orange" decoding="async" loading="lazy"></span><b>Sweet tin · Lilac & orange</b><span class="dots" aria-hidden="true"><i style="background:#c7a5ff"></i><i style="background:#ff9a4d"></i><i style="background:#a98aa0"></i><i style="background:#1b1b1d"></i></span></a>
+        <a class="card rv" href="#candle-snowman" data-cat="winter"><span class="frame ph"><img src="../photos/snowman-lilac-s.webp" width="560" height="840" alt="Knit snowman" decoding="async" loading="lazy"></span><b>Knit snowman</b><span class="dots" aria-hidden="true"><i style="background:#c7a5ff"></i><i style="background:#f3efe8"></i></span></a>
+        <a class="card rv" href="#candle-origami" data-cat="shapes"><span class="frame ph"><img src="../photos/origami-sphere-s.webp" width="560" height="840" alt="Origami sphere" decoding="async" loading="lazy"></span><b>Origami sphere</b><span class="dots" aria-hidden="true"><i style="background:#6f55a8"></i></span></a>
+        <a class="card rv" href="#candle-stone-bowl" data-cat="vessels"><span class="frame ph"><img src="../photos/bowl-lit-2-s.webp" width="560" height="747" alt="Stone bowl" decoding="async" loading="lazy"></span><b>Stone bowl</b><span class="dots" aria-hidden="true"><i style="background:#1b1b1d"></i><i style="background:#f3efe8"></i></span></a>
+        <a class="card rv" href="#candle-mittens" data-cat="winter"><span class="frame ph"><img src="../photos/mittens-pair-s.webp" width="560" height="840" alt="Knit mittens" decoding="async" loading="lazy"></span><b>Knit mittens</b><span class="dots" aria-hidden="true"><i style="background:#c7a5ff"></i><i style="background:#f3efe8"></i></span></a>
+        <a class="card rv" href="#candle-cubes" data-cat="shapes"><span class="frame ph"><img src="../photos/cubes-pastel-s.webp" width="560" height="840" alt="Bubble cubes" decoding="async" loading="lazy"></span><b>Bubble cubes</b><span class="dots" aria-hidden="true"><i style="background:#7fcdc8"></i><i style="background:#c7a5ff"></i></span></a>
+        <a class="card rv" href="#candle-sweet-choco" data-cat="sweet"><span class="frame ph"><img src="../photos/dessert-choco-s.webp" width="560" height="840" alt="Sweet tin · Chocolate" decoding="async" loading="lazy"></span><b>Sweet tin · Chocolate</b><span class="dots" aria-hidden="true"><i style="background:#7a4a3a"></i><i style="background:#c7a5ff"></i><i style="background:#ff9a4d"></i><i style="background:#1b1b1d"></i></span></a>
+        <a class="card rv" href="#candle-tree" data-cat="winter"><span class="frame ph"><img src="../photos/tree-white-s.webp" width="560" height="840" alt="Bubble tree" decoding="async" loading="lazy"></span><b>Bubble tree</b><span class="dots" aria-hidden="true"><i style="background:#f3efe8"></i></span></a>
+        <a class="card rv" href="#candle-hearts" data-cat="vessels"><span class="frame ph"><img src="../photos/hearts-boat-s.webp" width="560" height="747" alt="Hearts in a boat" decoding="async" loading="lazy"></span><b>Hearts in a boat</b><span class="dots" aria-hidden="true"><i style="background:#e0243a"></i><i style="background:#1b1b1d"></i><i style="background:#f3efe8"></i></span></a>
+        <a class="card rv" href="#candle-mandarins" data-cat="winter"><span class="frame ph"><img src="../photos/mandarins-s.webp" width="560" height="840" alt="Mandarins" decoding="async" loading="lazy"></span><b>Mandarins</b><span class="dots" aria-hidden="true"><i style="background:#ff9a4d"></i></span></a>
+        <a class="card rv" href="#candle-pillar" data-cat="shapes"><span class="frame ph"><img src="../photos/pillar-tray-s.webp" width="560" height="840" alt="Bubble pillar" decoding="async" loading="lazy"></span><b>Bubble pillar</b><span class="dots" aria-hidden="true"><i style="background:#f3efe8"></i><i style="background:#ee7b6a"></i></span></a>
+        <a class="card rv" href="#candle-gingerbread" data-cat="winter"><span class="frame ph"><img src="../photos/gingerbread-s.webp" width="560" height="840" alt="Gingerbread" decoding="async" loading="lazy"></span><b>Gingerbread</b><span class="dots" aria-hidden="true"><i style="background:#7a4a3a"></i></span></a>
+        <a class="card rv" href="#candle-basketball" data-cat="shapes"><span class="frame ph"><img src="../photos/basketball-s.webp" width="560" height="996" alt="Basketball" decoding="async" loading="lazy"></span><b>Basketball</b><span class="dots" aria-hidden="true"><i style="background:#ff9a4d"></i></span></a>
+        <a class="card rv" href="#candle-snowflake" data-cat="winter"><span class="frame ph"><img src="../photos/snowflake-lilac-s.webp" width="560" height="840" alt="Snowflake" decoding="async" loading="lazy"></span><b>Snowflake</b><span class="dots" aria-hidden="true"><i style="background:#c7a5ff"></i><i style="background:#f3efe8"></i><i style="background:#f2a7b0"></i></span></a>
+        <a class="card rv" href="#candle-melting" data-cat="winter"><span class="frame ph"><img src="../photos/snowman-melting-s.webp" width="560" height="840" alt="Melting snowman" decoding="async" loading="lazy"></span><b>Melting snowman</b><span class="dots" aria-hidden="true"><i style="background:#f3efe8"></i><i style="background:#ff9a4d"></i></span></a>
+        <a class="card rv" href="#candle-winter-set" data-cat="winter"><span class="frame ph"><img src="../photos/lilac-group-s.webp" width="560" height="840" alt="Lilac winter set" decoding="async" loading="lazy"></span><b>Lilac winter set</b><span class="dots" aria-hidden="true"><i style="background:#c7a5ff"></i></span></a>
       </div>
-      <p class="note">Tap a candle to see it bigger. Names are working titles until we pick the real ones.</p>
+      <p class="note">Tap a candle to see its page. Names and texts are drafts until we pick the real ones.</p>
     </div>
   </section>
 
   <section class="band spot">
     <div class="wrap">
       <div class="pair rv">
-        <div class="a" data-s=".05"><img src="../photos/dessert-duo-sun-l.webp" width="832" height="1248" alt="Top view of a candle tin with lilac and orange wax treats" decoding="async" loading="lazy"></div>
-        <div class="b" data-s="-.07"><img src="../photos/dessert-lilac-top-s.webp" width="560" height="840" alt="Top view of a candle tin with lilac wax treats" decoding="async" loading="lazy"></div>
+        <div class="a ph" data-s=".05"><img src="../photos/dessert-duo-sun-l.webp" width="832" height="1248" alt="Top view of a candle tin with lilac and orange wax treats" decoding="async" loading="lazy"></div>
+        <div class="b ph" data-s="-.07"><img src="../photos/dessert-lilac-top-s.webp" width="560" height="840" alt="Top view of a candle tin with lilac wax treats" decoding="async" loading="lazy"></div>
       </div>
       <div class="rv">
         <div class="caps label">The sweet ones</div>
@@ -265,7 +294,7 @@
 
   <section class="band" id="story">
     <div class="wrap about">
-      <div class="pic rv"><img src="../photos/bowl-lit-2-l.webp" width="864" height="1152" alt="Lit candle in a stone-effect bowl" decoding="async" loading="lazy"></div>
+      <div class="pic ph rv"><img src="../photos/bowl-lit-2-l.webp" width="864" height="1152" alt="Lit candle in a stone-effect bowl" decoding="async" loading="lazy"></div>
       <div class="rv">
         <div class="caps label">Our story</div>
         <h2 style="margin-top:.8rem">Made by hand, <em class="glow-text">made to glow.</em></h2>
@@ -296,10 +325,22 @@
   </div>
 </footer>
 
-<dialog id="lb" aria-label="Candle photo">
-  <figure><img id="lb-img" alt=""><figcaption id="lb-cap"></figcaption></figure>
-  <button class="close" type="button" aria-label="Close">×</button>
-</dialog>
+<section id="detail" role="dialog" aria-modal="true" aria-labelledby="d-title" aria-hidden="true">
+  <button class="d-close" type="button" aria-label="Close">×</button>
+  <div class="d-wrap">
+    <div class="d-gal"><div class="d-main ph"><img id="d-img" alt=""></div><div class="d-thumbs" id="d-thumbs"></div></div>
+    <div class="d-info">
+      <div class="caps label" id="d-type"></div>
+      <h2 id="d-title"></h2>
+      <p class="d-tag" id="d-tag"></p>
+      <p class="lead" id="d-desc"></p>
+      <dl class="facts" id="d-facts"></dl>
+      <p class="draft">Scent, size and burn time — coming soon. Texts are drafts.</p>
+      <div class="btns"><a class="btn neon caps" href="https://www.instagram.com/thefunkyholders/" target="_blank" rel="noopener">Ask on Instagram</a><button class="btn line caps" type="button" id="d-back">Back to candles</button></div>
+      <nav class="d-nav" aria-label="More candles"><a id="d-prev" href="#"></a><a id="d-next" href="#"></a></nav>
+    </div>
+  </div>
+</section>
 
 <script>{
   const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
@@ -308,7 +349,7 @@
   // menu
   const burger = $('.burger');
   burger.addEventListener('click', () => { const o = document.body.classList.toggle('menu-open'); burger.setAttribute('aria-expanded', o); });
-  $$('nav a').forEach(a => a.addEventListener('click', () => { document.body.classList.remove('menu-open'); burger.setAttribute('aria-expanded', false); }));
+  $$('header nav a').forEach(a => a.addEventListener('click', () => { document.body.classList.remove('menu-open'); burger.setAttribute('aria-expanded', false); }));
 
   // bokeh lights
   const bk = $('#bokeh');
@@ -344,13 +385,31 @@
   chips.forEach(c => c.addEventListener('click', () => filter(c.dataset.f)));
   $$('[data-go]').forEach(a => a.addEventListener('click', () => filter(a.dataset.go)));
 
-  // lightbox
-  const lb = $('#lb'), li = $('#lb-img'), lc = $('#lb-cap');
-  cards.forEach(c => c.addEventListener('click', () => {
-    li.src = c.dataset.l; li.width = c.dataset.w; li.height = c.dataset.h; li.alt = c.dataset.t; lc.textContent = c.dataset.t; lb.showModal();
-  }));
-  $('.close').addEventListener('click', () => lb.close());
-  lb.addEventListener('click', e => { if (e.target === lb || e.target.tagName === 'FIGURE') lb.close(); });
+  // candle pages (#candle-name)
+  const DATA = [{"id": "sweet-lilac", "title": "Sweet tin · Lilac", "cat": "sweet", "type": "Sweet tin", "tag": "A tiny bakery window in a tin.", "desc": "A matte black tin topped with a little sweet shop made of wax: a swirled ring, whipped swirls, a waffle, a heart and a wrapped sweet — all in soft lilac and mauve.", "colors": [["Lilac", "#c7a5ff"], ["Mauve", "#a98aa0"], ["Black", "#1b1b1d"]], "photos": [["dessert-lilac-angle", 832, 1248], ["dessert-lilac-top", 832, 1248]]}, {"id": "bell", "title": "Christmas bell", "cat": "winter", "type": "Figure", "tag": "Ring in the season.", "desc": "A lilac bell with a snowy cream top, holly leaves and berries, and a swirly “Merry Christmas” on the front.", "colors": [["Lilac", "#c7a5ff"], ["Cream", "#f3ead8"]], "photos": [["bell-lilac", 832, 1248], ["bell-night", 832, 1248]]}, {"id": "shell", "title": "Sea shell", "cat": "vessels", "type": "Vessel", "tag": "A little ocean on the table.", "desc": "A white sea shell holding ocean-blue wax, blue glitter and tiny shells.", "colors": [["White", "#f3efe8"], ["Blue", "#2a6fd6"]], "photos": [["shell-lit", 864, 1152], ["shell-blue", 864, 1152]]}, {"id": "sweet-duo", "title": "Sweet tin · Lilac & orange", "cat": "sweet", "type": "Sweet tin", "tag": "Lilac swirls, sunny orange.", "desc": "The same sweet-shop idea with a sunnier twist: a waffle-patterned heart, whipped swirls and a drizzled treat in lilac, plus an orange ring and waffle for a pop of colour.", "colors": [["Lilac", "#c7a5ff"], ["Orange", "#ff9a4d"], ["Mauve", "#a98aa0"], ["Black", "#1b1b1d"]], "photos": [["dessert-duo-angle", 832, 1248], ["dessert-duo-top", 832, 1248], ["dessert-duo-sun", 832, 1248]]}, {"id": "snowman", "title": "Knit snowman", "cat": "winter", "type": "Figure", "tag": "Too cosy to melt.", "desc": "A snowman in a cable-knit sweater, bobble hat and a scarf dotted with tiny snowflakes. Shown in lilac and white.", "colors": [["Lilac", "#c7a5ff"], ["White", "#f3efe8"]], "photos": [["snowman-lilac", 832, 1248], ["snow-set-grey", 832, 1248], ["snow-set-glow", 832, 1248]]}, {"id": "origami", "title": "Origami sphere", "cat": "shapes", "type": "Shape", "tag": "Sharp folds, soft glow.", "desc": "A sphere of sharp triangular facets, like folded paper. In deep purple.", "colors": [["Purple", "#6f55a8"]], "photos": [["origami-sphere", 832, 1248]]}, {"id": "stone-bowl", "title": "Stone bowl", "cat": "vessels", "type": "Vessel", "tag": "Quiet, rugged, warm.", "desc": "A black-and-white, stone-effect bowl with a matching lid — the flame glows warm inside.", "colors": [["Black", "#1b1b1d"], ["White", "#f3efe8"]], "photos": [["bowl-lit-2", 864, 1152], ["bowl-lit-1", 864, 1152], ["sphere-closed", 864, 1152]]}, {"id": "mittens", "title": "Knit mittens", "cat": "winter", "type": "Figure", "tag": "Warm hands, warm glow.", "desc": "Chunky cable-knit mittens with a braided centre line and a ribbed cuff. In lilac and white.", "colors": [["Lilac", "#c7a5ff"], ["White", "#f3efe8"]], "photos": [["mittens-pair", 832, 1248], ["mitten-white", 832, 1248]]}, {"id": "cubes", "title": "Bubble cubes", "cat": "shapes", "type": "Shape", "tag": "Pop art for your shelf.", "desc": "Cubes made of round bubbles, in two sizes. In teal and lilac.", "colors": [["Teal", "#7fcdc8"], ["Lilac", "#c7a5ff"]], "photos": [["cubes-pastel", 832, 1248]]}, {"id": "sweet-choco", "title": "Sweet tin · Chocolate", "cat": "sweet", "type": "Sweet tin", "tag": "Chocolate lovers, this one is yours.", "desc": "A chocolate bar, a waffle heart, tiny biscuits and a few pastel treats scattered over creamy white wax in a matte black tin.", "colors": [["Chocolate", "#7a4a3a"], ["Lilac", "#c7a5ff"], ["Orange", "#ff9a4d"], ["Black", "#1b1b1d"]], "photos": [["dessert-choco", 832, 1248]]}, {"id": "tree", "title": "Bubble tree", "cat": "winter", "type": "Figure", "tag": "A forest of one.", "desc": "A Christmas tree built from wax bubbles of every size, finished with a little star.", "colors": [["White", "#f3efe8"]], "photos": [["tree-white", 832, 1248]]}, {"id": "hearts", "title": "Hearts in a boat", "cat": "vessels", "type": "Set", "tag": "Love, set afloat.", "desc": "Three red textured hearts resting in a marble-effect boat.", "colors": [["Red", "#e0243a"], ["Black", "#1b1b1d"], ["White", "#f3efe8"]], "photos": [["hearts-boat", 864, 1152]]}, {"id": "mandarins", "title": "Mandarins", "cat": "winter", "type": "Figure", "tag": "Christmas in a peel.", "desc": "Whole and half-peeled mandarins in bright orange — one open to show its segments.", "colors": [["Orange", "#ff9a4d"]], "photos": [["mandarins", 832, 1248]]}, {"id": "pillar", "title": "Bubble pillar", "cat": "shapes", "type": "Shape", "tag": "Hundreds of tiny bubbles.", "desc": "A pillar wrapped in rows of small wax bubbles. In white and coral.", "colors": [["White", "#f3efe8"], ["Coral", "#ee7b6a"]], "photos": [["pillar-tray", 832, 1248], ["pillars-trio", 832, 1248]]}, {"id": "gingerbread", "title": "Gingerbread", "cat": "winter", "type": "Figure", "tag": "Freshly baked, never eaten.", "desc": "A smiling gingerbread man with a bow tie and buttons.", "colors": [["Chocolate", "#7a4a3a"]], "photos": [["gingerbread", 832, 1248]]}, {"id": "basketball", "title": "Basketball", "cat": "shapes", "type": "Shape", "tag": "Game on.", "desc": "A bright orange basketball, seams and all. For players, fans and anyone who likes things a little different.", "colors": [["Orange", "#ff9a4d"]], "photos": [["basketball", 1000, 1778]]}, {"id": "snowflake", "title": "Snowflake", "cat": "winter", "type": "Shape", "tag": "No two alike.", "desc": "Fine leafy arms and a ridged edge, sculpted like a frosted snowflake. In lilac and white, some with a blush of pink.", "colors": [["Lilac", "#c7a5ff"], ["White", "#f3efe8"], ["Blush", "#f2a7b0"]], "photos": [["snowflake-lilac", 832, 1248], ["snow-set-glow", 832, 1248], ["snow-set-grey", 832, 1248]]}, {"id": "melting", "title": "Melting snowman", "cat": "winter", "type": "Figure", "tag": "Had enough of winter.", "desc": "A snowman with a carrot nose and coal buttons, melting into a puddle.", "colors": [["White", "#f3efe8"], ["Orange", "#ff9a4d"]], "photos": [["snowman-melting", 832, 1248]]}, {"id": "winter-set", "title": "Lilac winter set", "cat": "winter", "type": "Set", "tag": "The whole family.", "desc": "A snowman, a bubble tree, a mitten, a bubble pillar and a snowflake — all in one soft lilac shade.", "colors": [["Lilac", "#c7a5ff"]], "photos": [["lilac-group", 832, 1248]]}];
+  const det = $('#detail'), dimg = $('#d-img'), thumbs = $('#d-thumbs');
+  const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+  let lastCard = null;
+  const photo = (p, i, c) => { dimg.style.opacity = 0; dimg.onload = () => dimg.style.opacity = 1; dimg.src = `../photos/${p[0]}-l.webp`; dimg.width = p[1]; dimg.height = p[2]; dimg.alt = `${c.title} — photo ${i + 1}`; $$('button', thumbs).forEach((b, k) => b.setAttribute('aria-current', k === i)); };
+  const openC = c => {
+    const i = DATA.indexOf(c), pv = DATA[(i + DATA.length - 1) % DATA.length], nx = DATA[(i + 1) % DATA.length];
+    $('#d-type').textContent = c.type; $('#d-title').textContent = c.title; $('#d-tag').textContent = c.tag; $('#d-desc').textContent = c.desc;
+    $('#d-facts').innerHTML = `<div><dt>Colours</dt><dd>${c.colors.map(k => `<span><i style="background:${esc(k[1])}"></i>${esc(k[0])}</span>`).join('')}</dd></div><div><dt>Type</dt><dd>${esc(c.type)}</dd></div>`;
+    thumbs.innerHTML = c.photos.length > 1 ? c.photos.map((p, k) => `<button type="button" aria-label="Photo ${k + 1}"><img src="../photos/${esc(p[0])}-s.webp" alt=""></button>`).join('') : '';
+    $$('button', thumbs).forEach((b, k) => b.addEventListener('click', () => photo(c.photos[k], k, c)));
+    photo(c.photos[0], 0, c);
+    $('#d-prev').href = '#candle-' + pv.id; $('#d-prev').textContent = '← ' + pv.title;
+    $('#d-next').href = '#candle-' + nx.id; $('#d-next').textContent = nx.title + ' →';
+    det.classList.add('open'); det.setAttribute('aria-hidden', 'false'); det.scrollTop = 0;
+    document.documentElement.style.overflow = 'hidden'; $('.d-close').focus({ preventScroll: true });
+  };
+  const closeC = () => { det.classList.remove('open'); det.setAttribute('aria-hidden', 'true'); document.documentElement.style.overflow = ''; if (lastCard) lastCard.focus({ preventScroll: true }); };
+  const route = () => { const m = location.hash.match(/^#candle-([\w-]+)$/), c = m && DATA.find(d => d.id === m[1]); c ? openC(c) : closeC(); };
+  const leave = () => { try { history.replaceState(null, '', location.pathname + location.search); route(); } catch (e) { location.hash = 'collection'; } };
+  cards.forEach(c => c.addEventListener('click', () => { lastCard = c; }));
+  $('.d-close').addEventListener('click', leave); $('#d-back').addEventListener('click', leave);
+  addEventListener('keydown', e => { if (e.key === 'Escape' && det.classList.contains('open')) leave(); });
+  addEventListener('hashchange', route); route();
 }</script>
 </body>
 </html>
