@@ -3,17 +3,21 @@
   const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
   const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
   const raf = requestAnimationFrame;
+  // the page scrolls inside <body> (hides the phone's scroll bar); these read and follow that scroll
+  const SC = document.body;
+  const sy = () => SC.scrollTop, smax = () => Math.max(1, SC.scrollHeight - SC.clientHeight);
+  const onScrollEv = (fn) => SC.addEventListener('scroll', fn, { passive: true });
 
   // header: solid after the top, hides while scrolling down
   const hd = $('#hd');
-  let lastY = scrollY;
+  let lastY = sy();
   const onScroll = () => {
-    const y = scrollY;
+    const y = sy();
     hd.classList.toggle('solid', y > 24);
     hd.classList.toggle('hide', y > lastY && y > 160 && !document.body.classList.contains('menu-open'));
     lastY = y;
   };
-  addEventListener('scroll', onScroll, { passive: true }); onScroll();
+  onScrollEv(onScroll); onScroll();
 
   // mobile menu
   const burger = $('.burger');
@@ -28,8 +32,8 @@
 
   // burning candle line
   const stick = $('#stick');
-  const burn = () => { const p = scrollY / Math.max(1, document.documentElement.scrollHeight - innerHeight); stick.style.height = (100 - Math.min(1, p) * 90) + '%'; };
-  addEventListener('scroll', burn, { passive: true }); addEventListener('resize', burn); burn();
+  const burn = () => { const p = sy() / smax(); stick.style.height = (100 - Math.min(1, p) * 90) + '%'; };
+  onScrollEv(burn); addEventListener('resize', burn); burn();
 
   // calm neon wax in the background (metaballs on a tiny canvas) + candlelight that follows the pointer
   const wax = $('#wax'), gx = wax.getContext('2d'), GW = 128, GH = 72;
@@ -40,7 +44,7 @@
   const m = { x: .7, y: .4, tx: .7, ty: .4, p: 0, tp: 0 };
   let aspect = innerWidth / innerHeight, last = 0, idle;
   const paint = t => {
-    const sc = scrollY / Math.max(1, document.documentElement.scrollHeight - innerHeight), tt = t * .0001 + scrollY * .0006, rs = Math.min(1, Math.max(.5, aspect * .95));
+    const sc = sy() / smax(), tt = t * .0001 + sy() * .0006, rs = Math.min(1, Math.max(.5, aspect * .95));
     const Q = BL.map(b => ({ x: (b.cx + b.ax * Math.sin(tt * b.sx + b.px)) * aspect, y: .5 + b.ay * Math.sin(tt * b.sy + b.py) + (sc - .5) * .25 * Math.cos(b.px), r2: b.r * b.r * rs * rs, c: b.c }));
     m.x += (m.tx - m.x) * .08; m.y += (m.ty - m.y) * .08; m.p += (m.tp - m.p) * .06;
     if (m.p > .02) Q.push({ x: m.x * aspect, y: m.y, r2: ((.06 + .08 * m.p) * rs) ** 2, c: [255, 190, 110] });
@@ -91,7 +95,7 @@
       const r = words.getBoundingClientRect(), p = Math.min(1, Math.max(0, (innerHeight * .8 - r.top) / (r.height + innerHeight * .25)));
       ws.forEach((w, k) => w.classList.toggle('lit', calm || k / ws.length <= p));
     };
-    addEventListener('scroll', lightUp, { passive: true }); lightUp();
+    onScrollEv(lightUp); lightUp();
   });
 
   // collections list: a photo follows the pointer

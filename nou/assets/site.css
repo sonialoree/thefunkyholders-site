@@ -11,8 +11,10 @@
   --ease: cubic-bezier(.2, .7, .2, 1); --pad: clamp(20px, 5vw, 64px); --hd: 76px;
 }
 *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; min-width: 0; }
-html { background: var(--bg); scroll-behavior: smooth; scroll-padding-top: 96px; }
-body { color: var(--ink); font: 16px/1.65 var(--sans); overflow-x: clip; -webkit-font-smoothing: antialiased; min-height: 100vh; }
+html { background: var(--bg); height: 100%; overflow: hidden; scrollbar-width: none; }
+body { height: 100%; overflow-x: hidden; overflow-y: auto; overscroll-behavior-y: none; scroll-behavior: smooth; scroll-padding-top: 96px; scrollbar-width: none; -ms-overflow-style: none; }
+html::-webkit-scrollbar, body::-webkit-scrollbar { display: none; width: 0; height: 0; background: transparent; }
+body { color: var(--ink); font: 16px/1.65 var(--sans); -webkit-font-smoothing: antialiased; }
 a { color: inherit; text-decoration: none; }
 img { display: block; max-width: 100%; height: auto; }
 button { font: inherit; color: inherit; background: none; border: 0; cursor: pointer; }
