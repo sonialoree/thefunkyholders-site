@@ -137,4 +137,5 @@ Se folosește identic în fiecare prompt cu casa. Fără nume/logo de pe pozele 
 19 26f11972-156e-46e7-a31b-d07e3b06eebc Podul din lemn, noaptea
 20 3fd9bad7-a628-45a8-9a7b-c2a0ba25a1ab Balconul podului, finalul Brașovului
 ```
-  Cadrele 05, 15, 17 au câinele descris greșit (subțire) → de refăcut cu descrierea de mai sus.
+  Cadrele 05, 15, 17 refăcute cu pozele reale ale câinelui ca referință (Higgsfield media `98e80044…`, `955432f8…`): 05 `60ebdecb-8b2a-40b0-ba2d-f1c2bb305fc3`, 15 `85ceca54-28ca-4779-a9e7-45e4b5e60922`, 17 `c3e2ba15-0097-4887-9b13-76c651f42344`.
+  **Atenție:** video-ul casei (media `5346eac8…`, 72 s) ca referință face ca Nano Banana 2.1 să eșueze („Something went wrong”). De încercat cu clipuri scurte (≤10 s) sau cu poze.
