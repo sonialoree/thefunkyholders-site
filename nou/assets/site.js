@@ -83,9 +83,8 @@
     if (!calm) setInterval(() => document.hidden || show(i + 1), 5200);
   }
 
-  // statement: words light up as you scroll
-  const words = $('.words');
-  if (words) {
+  // statements: words light up as you scroll
+  $$('.words').forEach(words => {
     words.innerHTML = words.textContent.trim().split(/\s+/).map(w => `<span>${w}</span>`).join(' ');
     const ws = $$('span', words);
     const lightUp = () => {
@@ -93,7 +92,7 @@
       ws.forEach((w, k) => w.classList.toggle('lit', calm || k / ws.length <= p));
     };
     addEventListener('scroll', lightUp, { passive: true }); lightUp();
-  }
+  });
 
   // collections list: a photo follows the pointer
   const peek = $('.peek');

@@ -179,4 +179,23 @@ for n, r in enumerate(C):
 </div>
 <section><div class="wrap"><div class="sec-hd rv"><div><p class="eyebrow">Keep exploring</p><h2 style="margin-top:1rem">Next in the colour flow</h2></div><a class="link-arrow" href="../candles.html">All candles <span>→</span></a></div><div class="grid four">{more}</div></div></section>'''
     write(f'candle/{i}.html', page(f'{t} — The Funky Holders', desc, body, 1, 'candles'))
+# ---------- font comparison (not linked from the menu)
+FONTS = [
+  ('1', 'Fraunces', 'soft, warm serif with a little wobble', "'Fraunces', Georgia, serif", "font-variation-settings:'SOFT' 100,'WONK' 1;font-weight:400", 'font-size:1em', 'italic'),
+  ('2', 'Unbounded', 'round and bold, like the logo letters', "'Unbounded', system-ui, sans-serif", 'font-weight:500;letter-spacing:-.02em', 'font-size:.76em', 'normal'),
+  ('3', 'Syne', 'artsy and a bit quirky', "'Syne', system-ui, sans-serif", 'font-weight:600;letter-spacing:-.01em', 'font-size:.9em', 'normal'),
+  ('4', 'Space Grotesk', 'clean and modern', "'Space Grotesk', system-ui, sans-serif", 'font-weight:500;letter-spacing:-.02em', 'font-size:.88em', 'normal'),
+]
+FL = '<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght,SOFT,WONK@0,9..144,300..600,0..100,0..1;1,9..144,300..600,0..100,0..1&family=Unbounded:wght@400;500;600&family=Syne:wght@500;600;700&family=Space+Grotesk:wght@400;500;600&display=swap" rel="stylesheet">'
+blocks = ''
+for n, name, note, fam, var, size, ital in FONTS:
+    blocks += (f'<section style="padding:clamp(64px,10vw,120px) 0;border-top:1px solid var(--line)"><div class="wrap" style="--serif:{fam}">'
+               f'<p class="eyebrow">Font {n} · {name} — {note}</p>'
+               f'<h2 style="margin-top:1.4rem;{var}"><span style="display:block;{size}">Candles with a <em class="grad" style="font-style:{ital}">funky soul.</em></span></h2>'
+               f'<p class="words" style="margin-top:2.4rem;{var};{size}">Every Funky Holder is shaped, coloured and finished by hand in Romania. No two are exactly alike — and that is the whole point.</p>'
+               f'<p style="margin-top:2rem;font-family:{fam};{var};font-size:1.5rem">Knit snowman · Sweet tin · Sea shell</p></div></section>')
+fonts = (FL + '<section class="page-hd" style="padding-bottom:clamp(40px,6vw,72px)"><div class="wrap"><p class="eyebrow">Choose a font</p>'
+         '<h1 style="font-family:system-ui,sans-serif;font-weight:600;font-size:clamp(2.2rem,7vw,4.4rem);margin-top:1.2rem">Which one feels like The Funky Holders?</h1>'
+         '<p class="lead" style="margin-top:1.4rem">Same text, four fonts. Scroll slowly — the words fade in, like on the home page.</p></div></section>' + blocks)
+write('fonts.html', page('Fonts — The Funky Holders', 'Font comparison', fonts, 0, ''))
 print('built', 4 + len(C), 'pages')
