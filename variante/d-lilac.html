@@ -184,9 +184,24 @@
   /* instagram + footer */
   .ig-band { text-align: center; background: radial-gradient(50% 80% at 50% 0%, rgba(139,92,255,.28), transparent 70%), radial-gradient(40% 60% at 50% 100%, rgba(255,162,94,.14), transparent 70%), var(--bg2); border-top: 1px solid var(--line); }
   .ig-band .btns { justify-content: center; }
-  footer { padding: 54px 0 40px; border-top: 1px solid var(--line); }
-  .foot { display: flex; justify-content: space-between; align-items: end; gap: 24px; flex-wrap: wrap; }
-  .foot img { width: 120px; opacity: .9; } .foot small { color: var(--muted); display: block; margin-top: .6rem; }
+  footer { padding: clamp(48px, 8vw, 84px) 0 26px; border-top: 1px solid var(--line);
+    background: radial-gradient(60% 120% at 50% 0%, rgba(139,92,255,.16), transparent 70%), radial-gradient(40% 80% at 100% 100%, rgba(255,162,94,.08), transparent 70%), var(--bg); }
+  .foot { display: grid; grid-template-columns: 1.4fr 1fr auto; gap: 40px clamp(24px, 4vw, 56px); align-items: start; }
+  .foot-brand img { width: 150px; filter: drop-shadow(0 0 10px rgba(139,92,255,.55)); }
+  .foot-brand p { color: var(--muted); max-width: 20em; margin-top: 16px; font-size: .95rem; }
+  .foot h4 { font-family: var(--sans); font-weight: 600; font-size: .72rem; letter-spacing: .28em; text-transform: uppercase; color: var(--muted); margin-bottom: 16px; }
+  .foot ul { list-style: none; display: grid; gap: 4px; }
+  .foot ul a { display: inline-block; padding: 6px 0; text-decoration: none; transition: color .2s, translate .2s; }
+  .foot ul a:hover { color: var(--lilac); translate: 4px 0; }
+  .ig-link { display: inline-flex; align-items: center; gap: .6em; min-height: 46px; padding: .7em 1.3em; border-radius: 999px; text-decoration: none; font-size: .9rem;
+    border: 2px solid rgba(180,120,240,.85); box-shadow: 0 0 12px rgba(139,92,255,.35), inset 0 0 10px rgba(255,79,179,.12); transition: transform .25s, box-shadow .25s; }
+  .ig-link svg { width: 1.4em; height: 1.4em; } .ig-link:hover { transform: translateY(-2px); box-shadow: 0 0 20px rgba(139,92,255,.55), inset 0 0 12px rgba(255,79,179,.2); }
+  .foot-bottom { margin-top: clamp(36px, 6vw, 56px); padding-top: 20px; border-top: 1px solid var(--line); display: flex; justify-content: space-between; gap: 8px 24px; flex-wrap: wrap; color: var(--muted); font-size: .85rem; }
+  @media (max-width: 760px) {
+    .foot { grid-template-columns: 1fr; justify-items: center; text-align: center; gap: 32px; }
+    .foot-brand img, .foot-brand p { margin-inline: auto; } .foot ul { justify-items: center; }
+    .foot-bottom { justify-content: center; text-align: center; }
+  }
 
   @media (prefers-reduced-motion: reduce) {
     *, *::before, *::after { animation: none !important; transition: none !important; }
@@ -319,9 +334,22 @@
 </main>
 
 <footer>
-  <div class="wrap foot">
-    <img src="../assets/logo.webp" width="800" height="727" alt="The Funky Holders">
-    <div style="text-align:right"><a class="caps" href="https://www.instagram.com/thefunkyholders/" target="_blank" rel="noopener">Instagram</a><small>© 2026 The Funky Holders · Handmade in Romania</small></div>
+  <div class="wrap">
+    <div class="foot">
+      <div class="foot-brand">
+        <img src="../assets/logo.webp" width="800" height="727" alt="The Funky Holders">
+        <p>Cozy candles with a funky soul. Handmade in Romania.</p>
+      </div>
+      <nav aria-label="Footer">
+        <h4>Explore</h4>
+        <ul><li><a href="#collection">Candles</a></li><li><a href="#story">About</a></li><li><a href="#contact">Contact</a></li></ul>
+      </nav>
+      <div>
+        <h4>Follow</h4>
+        <a class="ig-link" href="https://www.instagram.com/thefunkyholders/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.3" cy="6.7" r="1" fill="currentColor" stroke="none"/></svg>@thefunkyholders</a>
+      </div>
+    </div>
+    <div class="foot-bottom"><span>© 2026 The Funky Holders</span><span>Handmade in Romania</span></div>
   </div>
 </footer>
 
