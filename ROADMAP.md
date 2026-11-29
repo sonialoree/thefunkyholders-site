@@ -59,3 +59,42 @@ Lucrăm pe ramura `site-nou`. Nimic nu se publică pe `main` până nu zice Soni
 - SEO rămâne pe la final.
 - **Personaj, varianta A (aprobată de Sonia, 29 nov):** pictat/gouache, zveltă, pulover albastru intens (atelier) + ținută de oraș (cămașă albă, fustă neagră cu bretele, ciorapi cu model, ghete). Job Higgsfield `41ed5fa5-55dc-4faa-8560-e32047254b50` (Nano Banana 2, 2K, 16:9). Prima versiune (`e9e877c5-…`) respinsă: prea plinuță. Cadrul-ancoră bucătărie Brașov: `d8ba5c59-4879-4146-8a41-1eadb12623e6` (încă neevaluat).
 - **Personaj, varianta B (generată 29 nov, în evaluare):** portret ilustrație digitală semi-realistă, moody, cald (referință trimisă de Sonia). Job Higgsfield `674d4320-d389-4597-854d-ec2f6b75bedd` (Nano Banana 2, 2K, 3:4).
+
+- **Storyboard (29 nov):** fața personajului NU apare (decizia Soniei). Stil B. 35 de cadre, 5 pe capitol (Nano Banana 2, 2K, 16:9), joburi Higgsfield (index = capitol·10 + cadru):
+```
+ 1 4df93f62-5c27-4ccc-aa2e-a6de80de61c3 Chibritul în întuneric
+ 2 48579e10-de2d-47f6-8fd6-0e41024c95a4 Mâna aprinde chibritul
+ 3 c8a4ab94-79ea-4126-af0d-dcc6983354f7 Flacăra și fumul
+ 4 735dc56b-3ae5-4b7f-a7fb-c52eb577319e Flacăra atinge fitilul
+ 5 e23a60e6-5aec-4009-90cf-7104443a7e19 Prima lumină, pădurea apare în geam
+11 664dd747-65bc-4432-900d-8e6ea177eb95 Zori peste munte, cer violet
+12 9bc3b168-239c-4bbc-8c32-7422dcb6a79d Casa ascunsă între brazi
+13 2a9385dd-5ae8-406a-bc9b-042671b15ac5 Balconul cu frunze
+14 1545f0a0-890c-4808-a17c-b0a59f8b43c1 Ea, din spate, la balustradă
+15 bd6ba3a7-8cbf-4eea-a835-47f690cbba21 Bucătăria cu ceara pe aragaz
+21 1aa2d37e-a778-4d7c-b993-e9ff08a3da2a Raftul cu epoxi
+22 58b7b600-c531-4e9d-8fe9-c6c27a8bfe7c Pictează ghiveciul cu buline
+23 8b68de09-b665-4099-9410-7d79b5790ab5 Turnarea cerii
+24 81b66c42-4ff7-43cd-a62a-eff68d0782c7 Ghivecele pe tăblie
+25 48e853a9-d966-4d81-a6c7-f1b2344fe9d8 Prima lumânare aprinsă
+31 641870f5-1ac1-45c2-8c8b-072f3910219e Bucureștiul noaptea, în ploaie
+32 ef31687c-e62e-4559-8c8a-d8c5f746173a Intersecția, umbrele
+33 d02dfcb7-6abc-4e24-8c17-cf1a40353e88 Atelierul din apartament
+34 801a4bd6-ae5a-4552-8594-3bd7f452a4d8 Ea, din spate, la lucru
+35 ef23f71c-4751-4b3f-919e-74fa23116ab9 Flacăra vs. orașul
+41 b508b5b5-fb65-446c-85c9-ca95eed1bbae Tava la răcit
+42 d49fb7f1-2291-471b-b52c-df13cb9d831d Ziua trece în seară
+43 7d13ebb3-3e06-419e-a8e7-a24c22b2aa1e Tăierea fitilului
+44 bad4ad49-f15f-45b4-880a-d917a948ec11 Eticheta și sfoara
+45 b31cc1fb-6395-4b7a-8d99-c05d13365376 Raftul cu lumânări gata
+51 841a241a-8c77-40db-84b3-6b596965ae3a Coletul
+52 cb406a13-4d4b-452b-b5eb-142ded03f82b Deschiderea coletului în Italia
+53 8569c6da-e300-4b46-be90-c3850695baf9 Clienta aprinde lumânarea
+54 a2900548-a20a-4355-a485-db92f2b32797 Fumul devine pădure
+55 67048814-ff64-4e89-8d67-b9df843b86db Cabana din amintire
+61 f76ccb3e-3156-4f67-965e-506a56c0ed52 Ceara se topește în forme
+62 061c8cb3-bd93-48e2-a578-e5ed1b64b615 Greșelile frumoase
+63 7712fad6-0c92-4770-9966-a84a9c763af8 Masa plină de lumini
+64 8ad07cb1-74d1-48dd-9ff0-2fa89d1b7fd8 Ea, din spate, geamul-oglindă
+65 da7fb9da-98e4-4c9f-b696-bead5e982e4a Finalul: rândul tău
+```
