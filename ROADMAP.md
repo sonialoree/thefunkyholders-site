@@ -112,3 +112,29 @@ Se folosește identic în fiecare prompt cu casa. Fără nume/logo de pe pozele 
 - **Casa e DOAR a Soniei.** Clienta din Italia NU a stat niciodată acolo: amintirea ei (cap. 5) e o altă cabană, oarecare, din pădurea Brașovului.
 - Referințe pregătite: `casa-referinte.zip` (12 imagini: exterior toamnă/iarnă, terasă, intrare, hol, bucătărie, dormitor, pod, balcon, vale). Se urcă prin fereastra Higgsfield.
 - **De refăcut după casa reală:** cadrele 1.2, 1.3, 1.5, 2.1–2.5 (bucătăria era imaginată greșit, din lemn) și 5.5 (cabana din amintirea clientei = o cabană de lemn oarecare, NU casa Soniei).
+
+- **Câinele Soniei (din poza ei, 29 nov):** mare, solid, păr scurt, cap lat; capul și urechile lungi, moi, castanii, cu o dungă albă pe frunte; corpul alb plin de pistrui/picățele castanii mărunte; bot lat pistruiat, nas negru, ochi căprui calzi, privire blândă. (Fără zgarda cu țepi din poză.)
+- **20 de cadre ale casei (29 nov), Nano Banana 2.1, 2K, 16:9, stil din cadrul 1.4 (`1545f0a0`), casa descrisă în text (pozele/video-ul nu se pot urca din container):**
+```
+01 09c14fa9-5a57-458a-804b-6cb4bd2ff824 Zori peste vale, de pe terasă
+02 0656c237-92e5-4011-9e7b-cba990916ab4 Casa, de la capătul terasei
+03 ca7f7e69-3d1c-4625-8d5c-b18e5194c38d Terasa lungă, după ploaie
+04 38e4a307-2429-45b3-a48e-34b231cbe519 Ușa de la intrare
+05 892bab54-0696-4523-a865-26a09c42ea98 Tu și câinele pe terasă
+06 12237acf-0286-46ac-91de-0068ce3a17b4 Holul cu romburi și scara
+07 d891409f-15d0-4a2d-af2b-e85e7bbd1d5b Bucătăria, dimineața
+08 33c000aa-bc17-4cbd-a5ee-6780aa410aad Fereastra de lucru din bucătărie
+09 734d03da-8364-46d0-bfb5-2da2cf679fb9 Ceara se topește pe aragaz
+10 7dfe736c-92d2-46e5-9ea0-fdcf4acf294f Pictezi ghiveciul cu buline
+11 64e29329-f812-43e6-aa9b-fd50b9dedf16 Turnarea în ghiveciul cu buline
+12 549558b8-96b3-4b42-a6e6-631af38f5dc1 Macro: ceara în ghiveciul albastru
+13 28003f00-084c-43d9-aa19-fb32db27959f Ghiveciul pepene
+14 95d82abf-5beb-457c-a2b5-048b8018f501 Ghivecele la răcit pe geam
+15 9ed91dd1-a97f-43d4-8422-b8f6f78c6aaf Câinele doarme pe gresie
+16 6a5a26ab-4068-4da0-beb5-d214eaf0b51d Lumina trece prin bucătărie
+17 eb7e45a7-5c1e-47ba-a09e-36c147b5975d Prima lumânare aprinsă
+18 1d6b5dad-21c0-4f63-a4c7-6181931d4ea1 Lumânarea urcă scara
+19 26f11972-156e-46e7-a31b-d07e3b06eebc Podul din lemn, noaptea
+20 3fd9bad7-a628-45a8-9a7b-c2a0ba25a1ab Balconul podului, finalul Brașovului
+```
+  Cadrele 05, 15, 17 au câinele descris greșit (subțire) → de refăcut cu descrierea de mai sus.
