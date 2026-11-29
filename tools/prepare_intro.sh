@@ -23,9 +23,9 @@ loop "scale=2160:3840:flags=lanczos" 21 "$OUT/intro-loop-2160.mp4"
 
 # 3) ambient sound loop from the calm ending (forward + reversed, soft cross-fade so it never clicks)
 ffmpeg -v error -y -ss 6.6 -t 1.44 -i "$IN" -vn -filter_complex \
-  "[0:a]asplit[a][b];[b]areverse[r];[a][r]acrossfade=d=0.12:c1=tri:c2=tri[o]" -map "[o]" -c:a aac -b:a 160k "$OUT/intro-ambient.m4a"
+  "[0:a]asplit[a][b];[b]areverse[r];[a][r]acrossfade=d=0.12:c1=tri:c2=tri[o]" -map "[o]" -c:a libmp3lame -b:a 192k "$OUT/intro-ambient.mp3"
 
 # 4) still of the last frame (shown when the phone blocks video or the visitor prefers less motion)
 ffmpeg -v error -y -sseof -0.1 -i "$IN" -frames:v 1 -vf "scale=1440:2560:flags=lanczos" -q:v 3 "$OUT/intro-end.jpg"
 
-ls -la "$OUT"/intro-1440.mp4 "$OUT"/intro-2160.mp4 "$OUT"/intro-loop-1440.mp4 "$OUT"/intro-loop-2160.mp4 "$OUT"/intro-ambient.m4a "$OUT"/intro-end.jpg
+ls -la "$OUT"/intro-1440.mp4 "$OUT"/intro-2160.mp4 "$OUT"/intro-loop-1440.mp4 "$OUT"/intro-loop-2160.mp4 "$OUT"/intro-ambient.mp3 "$OUT"/intro-end.jpg
