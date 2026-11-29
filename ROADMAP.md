@@ -49,3 +49,11 @@ Lucrăm pe ramura `site-nou`. Nimic nu se publică pe `main` până nu zice Soni
 - Meniu pe telefon
 - Pozele reale ale lumânărilor, numele și parfumurile lor, textul pentru „Despre"
 - Prețuri și comandă, după PFA/SRL
+
+## Povestea interactivă (film în 7 scene) — direcție artistică (decis 29 nov)
+- Stil: ilustrație animată caldă, **pictată**, ca desenele animate vechi, artistice (fundaluri gouache cu textură de pensulă, personaje cu contur moale, hârtie și grăunte fin), plină de culoare. Nu 3D.
+- Personaj: fată **inspirată** de Sonia, nu portret: păr foarte lung, drept, auriu-miere; ochi mari albaștri-gri; eyeliner colorat (accentul „funky"); față stilizată. Pozele ei NU se urcă în Higgsfield, doar descriere text.
+- Referințe reale (Brașov, ghivece pictate, turnarea cerii) = ancora locurilor; pădurea fidelă locului real.
+- Teorie (Block / Wells): culoare asociativă pe loc (pădure = verde + violet de furtună; oraș = albastru-magenta rece; ea/flacăra = chihlimbar); București = intensitate maximă (diagonale, spațiu adânc, contrast), final = afinitate (cald, rotund, liniștit). Obiectul pe care se apasă stă mereu în zona centrală (pentru telefon/tabletă/laptop dintr-un singur 4K).
+- Fără credite fără „da" explicit. Referințele se urcă doar prin fereastra media_upload_widget (containerul nu ajunge la serverul de upload).
+- SEO rămâne pe la final.
