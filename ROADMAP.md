@@ -58,4 +58,4 @@ Lucrăm pe ramura `site-nou`. Nimic nu se publică pe `main` până nu zice Soni
 - Fără credite fără „da" explicit. Referințele se urcă doar prin fereastra media_upload_widget (containerul nu ajunge la serverul de upload).
 - SEO rămâne pe la final.
 - **Personaj, varianta A (aprobată de Sonia, 29 nov):** pictat/gouache, zveltă, pulover albastru intens (atelier) + ținută de oraș (cămașă albă, fustă neagră cu bretele, ciorapi cu model, ghete). Job Higgsfield `41ed5fa5-55dc-4faa-8560-e32047254b50` (Nano Banana 2, 2K, 16:9). Prima versiune (`e9e877c5-…`) respinsă: prea plinuță. Cadrul-ancoră bucătărie Brașov: `d8ba5c59-4879-4146-8a41-1eadb12623e6` (încă neevaluat).
-- Variantă B în lucru: același personaj în stil ilustrație digitală semi-realistă, moody (referință trimisă de Sonia).
+- **Personaj, varianta B (generată 29 nov, în evaluare):** portret ilustrație digitală semi-realistă, moody, cald (referință trimisă de Sonia). Job Higgsfield `674d4320-d389-4597-854d-ec2f6b75bedd` (Nano Banana 2, 2K, 3:4).
