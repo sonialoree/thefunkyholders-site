@@ -8,7 +8,7 @@
   const sy = () => SC.scrollTop, smax = () => Math.max(1, SC.scrollHeight - SC.clientHeight);
   const onScrollEv = (fn) => SC.addEventListener('scroll', fn, { passive: true });
 
-  // intro: plays once per visit (add #intro to the address to see it again)
+  // intro: tap to light the candle (with sound) -> logo -> calm loop until Enter. Once per visit; #intro replays it.
   const intro = $('#intro');
   if (intro) {
     let seen = false;
@@ -17,41 +17,45 @@
     if (seen) intro.remove();
     else {
       document.body.appendChild(intro); // above the header and the candle
-      const v = $('#intro-v'), tall = innerHeight > innerWidth * 1.05;
-      v.classList.toggle('tall', tall);
-      const lp = $('#intro-loop'); lp.classList.toggle('tall', tall);
-      v.poster = intro.dataset[tall ? 'pt' : 'pw'];
+      const v = $('#intro-v'), lp = $('#intro-loop'), amb = $('#intro-amb'), D = intro.dataset;
+      const hi = Math.max(screen.width, screen.height) * (devicePixelRatio || 1) > 2900; // 4K-class screens get the 2160p file
+      v.src = hi ? D.srcHi : D.src;
       SC.style.overflow = 'hidden';
-      let done = false;
+      let done = false, lit = false, looping = false;
       const ready = () => intro.classList.add('ready');
+      const fade = (m, to, ms) => { const from = m.volume, t0 = performance.now(); const step = t => { const k = Math.min(1, (t - t0) / ms); m.volume = from + (to - from) * k; if (k < 1) raf(step); else if (!to) m.pause(); }; raf(step); };
       const leave = () => {
         if (done) return; done = true;
         try { sessionStorage.setItem('tfh-intro', '1'); } catch (e) {}
         intro.classList.add('out'); SC.style.overflow = '';
-        setTimeout(() => intro.remove(), 1100);
+        [v, amb].forEach(m => { if (!m.paused && !m.muted) fade(m, 0, 900); });
+        setTimeout(() => { v.pause(); lp.pause(); amb.pause(); intro.remove(); }, 1100);
       };
-      if (calm) ready();
+      const startLoop = () => {
+        if (looping) return; looping = true; ready();
+        lp.currentTime = 0;
+        const swap = () => { lp.classList.add('on'); v.pause(); };
+        const pl = lp.play();
+        pl && pl.then ? pl.then(() => lp.requestVideoFrameCallback ? lp.requestVideoFrameCallback(swap) : swap()).catch(() => {}) : swap();
+        if (!v.muted) { amb.volume = 0; const pa = amb.play(); pa && pa.then && pa.then(() => fade(amb, .8, 1200)).catch(() => {}); }
+      };
+      const light = () => {
+        if (lit) return; lit = true; intro.classList.add('lit');
+        lp.src = hi ? D.loopHi : D.loop; lp.load();
+        v.muted = false; v.volume = 1;
+        const p = v.play();
+        if (p && p.catch) p.catch(() => { v.muted = true; v.play().catch(() => { v.poster = D.end; ready(); }); });
+      };
+      if (calm) { v.removeAttribute('src'); v.poster = D.end; lit = true; intro.classList.add('lit'); ready(); }
       else {
-        v.src = intro.dataset[tall ? 'tall' : 'wide'];
-        lp.src = intro.dataset[tall ? 'ltall' : 'lwide'];
-        // after the 8 s film, a seamless loop of the calm ending keeps the tree alive until someone taps
-        let looping = false;
-        const startLoop = () => {
-          if (looping) return; looping = true; ready();
-          lp.currentTime = 0;
-          const pl = lp.play();
-          const swap = () => { lp.classList.add('on'); v.pause(); };
-          pl && pl.then ? pl.then(() => lp.requestVideoFrameCallback ? lp.requestVideoFrameCallback(swap) : swap()).catch(() => {}) : swap();
-        };
         v.addEventListener('timeupdate', () => { if (v.currentTime > 5.7) ready(); if (v.duration && v.duration - v.currentTime < 0.1) startLoop(); });
         v.addEventListener('ended', startLoop);
-        const p = v.play(); if (p && p.catch) p.catch(ready);
-        setTimeout(ready, 10000);
       }
-      $('.intro-enter').addEventListener('click', leave);
-      $('.intro-skip').addEventListener('click', leave);
-      intro.addEventListener('click', () => { if (intro.classList.contains('ready')) leave(); });
-      addEventListener('keydown', e => { if (e.key === 'Escape' || e.key === 'Enter') leave(); });
+      $('.intro-light').addEventListener('click', e => { e.stopPropagation(); light(); });
+      $('.intro-enter').addEventListener('click', e => { e.stopPropagation(); leave(); });
+      $('.intro-skip').addEventListener('click', e => { e.stopPropagation(); leave(); });
+      intro.addEventListener('click', () => { if (!lit) light(); else if (intro.classList.contains('ready')) leave(); });
+      addEventListener('keydown', e => { if (e.key === 'Escape') leave(); else if (e.key === 'Enter') (lit ? (intro.classList.contains('ready') && leave()) : light()); });
     }
   }
 

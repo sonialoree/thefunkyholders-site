@@ -220,10 +220,18 @@ em { font-style: normal; }
 
 /* ---- intro: candle video, then the glowing logo; tap to enter ---- */
 .intro { position: fixed; inset: 0; z-index: 100; background: #05030a; display: grid; place-items: center; overflow: hidden; transition: opacity 1s var(--ease), visibility 1s; }
-.intro video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transition: filter 1.8s var(--ease), scale 1.4s var(--ease); }
-#intro-loop { opacity: 0; }
-#intro-loop.on { opacity: 1; }
-.intro video.tall { inset: 50% 0 auto; translate: 0 -50%; height: auto; aspect-ratio: 4 / 5; -webkit-mask-image: radial-gradient(68% 56% at 50% 46%, #000 52%, transparent 100%); mask-image: radial-gradient(68% 56% at 50% 46%, #000 52%, transparent 100%); }
+.intro video { position: absolute; top: 0; left: 50%; height: 100%; width: auto; aspect-ratio: 9 / 16; translate: -50% 0; object-fit: cover; opacity: 0;
+  transition: opacity 1.2s var(--ease), filter 1.8s var(--ease), scale 1.4s var(--ease);
+  -webkit-mask-image: linear-gradient(to right, transparent, #000 16%, #000 84%, transparent); mask-image: linear-gradient(to right, transparent, #000 16%, #000 84%, transparent); }
+@media (max-aspect-ratio: 10 / 16) { .intro video { left: 0; width: 100%; translate: none; -webkit-mask-image: none; mask-image: none; } }
+.intro.lit #intro-v { opacity: 1; }
+#intro-loop { opacity: 0; transition: none; } .intro.lit #intro-loop.on { opacity: 1; }
+.intro-light { position: relative; z-index: 2; display: grid; justify-items: center; gap: 18px; color: #fff1d6; transition: opacity .8s var(--ease), scale 1s var(--ease); }
+.intro-light .flame { position: relative; left: auto; bottom: auto; margin: 0; width: 22px; height: 38px; filter: drop-shadow(0 0 18px rgba(255,170,90,.9)); }
+.intro-light span { font-size: .78rem; letter-spacing: .3em; text-transform: uppercase; font-weight: 500; animation: hint 2.4s ease-in-out infinite; }
+.intro-light small { font-size: .66rem; letter-spacing: .22em; text-transform: uppercase; color: var(--muted); opacity: .7; }
+.intro.lit .intro-light { opacity: 0; scale: 1.4; pointer-events: none; }
+.intro-light, .intro-enter { grid-area: 1 / 1; }
 .intro::after { content: ""; position: absolute; inset: 0; pointer-events: none; background: radial-gradient(80% 80% at 50% 50%, transparent 55%, rgba(5,3,10,.75) 100%); }
 .intro.ready video { filter: brightness(.42) saturate(1.1) blur(1.5px); }
 .intro-enter { position: relative; z-index: 2; display: grid; justify-items: center; gap: 26px; opacity: 0; scale: .86; transition: opacity 1.4s var(--ease), scale 1.8s var(--ease); pointer-events: none; }
