@@ -284,3 +284,21 @@ body::after { content: ""; position: fixed; inset: 0; z-index: 0; pointer-events
   .js .rv { opacity: 1; translate: 0 0; } .mask > span > i { transform: none; } .words span { opacity: 1; }
   .slides img:first-child { opacity: 1; filter: none; scale: 1; }
 }
+
+/* story page: one chapter per screen, words light up as you read; the scroll candle goes out at the end */
+.chap { min-height: 78svh; display: flex; align-items: center; padding: clamp(40px, 8vh, 90px) 0; }
+.chap .eyebrow { margin-bottom: 1.6rem; }
+.chap .words { max-width: 21em; }
+.chap-pic { padding: 0; }
+.chap-pic .pic { width: min(460px, 78vw); aspect-ratio: 4 / 5; overflow: hidden; border: 12px solid #f1eae2; box-shadow: 0 30px 80px rgba(0,0,0,.55); rotate: -2deg; }
+.chap-pic.r .pic { margin-left: auto; rotate: 2deg; }
+.chap-pic .pic img { width: 100%; height: 100%; object-fit: cover; }
+.story-end { min-height: 90svh; display: flex; align-items: center; }
+.story-end .wrap { width: 100%; }
+.flame { transition: opacity 1.2s, scale 1.2s; }
+.burn.out .flame { opacity: 0; scale: .2; }
+.burn .smoke { position: absolute; left: 50%; bottom: calc(100% + 4px); width: 6px; height: 40px; margin-left: -3px; border-radius: 50%; background: linear-gradient(to top, rgba(220,210,230,.55), transparent); filter: blur(3px); opacity: 0; transform-origin: 50% 100%; pointer-events: none; }
+.burn.out .smoke { animation: smoke 2.6s ease-out forwards; }
+@keyframes smoke { 0% { opacity: 0; translate: 0 0; scale: .4 .3; } 25% { opacity: .9; } 100% { opacity: 0; translate: 6px -46px; scale: 1.6 1.4; } }
+@media (max-width: 860px) { .chap { min-height: 70svh; } .chap-pic .pic, .chap-pic.r .pic { margin: 0 auto; } }
+@media (prefers-reduced-motion: reduce) { .chap-pic .pic { rotate: none; } .burn.out .smoke { animation: none; } }

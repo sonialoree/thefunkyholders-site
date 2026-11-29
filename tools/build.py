@@ -140,8 +140,8 @@ home = f'''<div class="intro" id="intro" role="dialog" aria-modal="true" aria-la
   <div class="sec-hd rv"><div><p class="eyebrow">Featured</p><h2 style="margin-top:1rem">A few favourites</h2></div><a class="link-arrow" href="candles.html">All candles <span>→</span></a></div>
   <div class="grid four">{feat}</div>
 </div></section>
-<section><div class="wrap"><p class="eyebrow rv" style="margin-bottom:2rem">Our story</p><p class="words">Every Funky Holder is shaped, coloured and finished by hand in Romania. No two are exactly alike — and that is the whole point.</p>
-  <div class="btns rv"><a class="link-arrow" href="about.html">Read more <span>→</span></a></div></div></section>
+<section><div class="wrap"><p class="eyebrow rv" style="margin-bottom:2rem">Our story</p><h2 class="rv" style="margin-bottom:1.6rem">The only art you're <em class="grad">allowed to burn.</em></h2><p class="words">Born on a quiet morning in a house in the forest near Brașov. Poured by hand in Bucharest. Made to bring a little of that silence into your evening.</p>
+  <div class="btns rv"><a class="link-arrow" href="about.html">Read the story <span>→</span></a></div></div></section>
 <section><div class="wrap"><div class="sec-hd rv"><div><p class="eyebrow">Collections</p><h2 style="margin-top:1rem">Find your kind of funky</h2></div></div>
   <ul class="rows rv">{rows}</ul></div></section>
 <section><div class="wrap" style="text-align:center"><p class="eyebrow rv">Say hi</p><h2 class="rv" style="margin:1.2rem 0 0">Found your <em class="grad">favourite?</em></h2>
@@ -159,21 +159,42 @@ candles = f'''<section class="page-hd" style="padding-bottom:0"><div class="wrap
 <section style="padding-top:clamp(32px,5vw,56px)"><div class="wrap"><div class="filters rv">{filt}</div><div class="grid" id="grid">{cards}</div></div></section>'''
 write('candles.html', page('Handmade Candles — The Collection | The Funky Holders', f'All {len(C)} handmade candles by The Funky Holders: sweet tins, winter figures, bubble shapes and stone vessels, arranged by colour. Made by hand in Romania.', candles, 0, 'candles', path='candles.html', graph=[{"@type": "CollectionPage", "name": "Candles", "url": SITE + "candles.html", "isPartOf": {"@id": SITE + "#site"}, "mainEntity": {"@type": "ItemList", "numberOfItems": len(C), "itemListElement": [{"@type": "ListItem", "position": k + 1, "url": f"{SITE}candle/{r[0]}.html", "name": r[1]} for k, r in enumerate(C)]}}, crumbs(('Home', ''), ('Candles', 'candles.html'))]))
 
-# ---------- about
-about = f'''<section class="page-hd"><div class="wrap"><p class="eyebrow">Our story</p><h1 class="mask"><span><i>Made by hand,</i></span><span style="--d:1"><i><em class="grad">made to glow.</em></i></span></h1></div></section>
-<section style="padding-top:0"><div class="wrap split">
-  <div class="pic rv">{im('bowl-lit-2', 'Lit candle in a stone-effect bowl', '../', '(max-width:860px) 100vw, 480px')}</div>
+# ---------- about: the story, told in chapters; the scroll candle burns down as you read and goes out at the end
+def chap(eyebrow, text):
+    return f'<section class="chap"><div class="wrap"><p class="eyebrow rv">{eyebrow}</p><p class="words">{text}</p></div></section>'
+def interlude(slug, alt, side='l'):
+    return f'<section class="chap-pic {side}"><div class="wrap"><div class="pic rv">{im(slug, alt, "../", "(max-width:860px) 80vw, 460px")}</div></div></section>'
+STORY_DESC = "Born in a quiet house in the forest near Brașov, poured by hand in Bucharest: 100% soy wax candles made to bring a little silence into your evening."
+about = ''.join([
+    '''<section class="page-hd story-hd"><div class="wrap"><p class="eyebrow">Our story</p><h1 class="mask"><span><i>The only art you're</i></span><span style="--d:1"><i><em class="grad">allowed to burn.</em></i></span></h1>
+  <p class="lead rv" style="--d:3;margin-top:1.6rem">A story in eight short chapters. Scroll slowly, the candle on the right burns while you read.</p></div></section>''',
+    chap('Brașov · October 2021', "It started on a quiet morning, in a house hidden among the trees near Brașov, in the heart of the Carpathians. A view that made you forget about time. No big plan, no brand. Just a need to make something with my hands, something warm that would bring me calm."),
+    chap('The first one', "I used to work with epoxy resin. But candles had something resin never had: light, scent, warmth. A presence. The evening I lit the first one I'd made, I felt a strange kind of joy, as if I had made something alive."),
+    interlude('shell-lit', 'A lit handmade shell candle glowing in the dark', 'r'),
+    chap('Bucharest · now', "Then life brought me to Bucharest, a city that never goes quiet. For two years I kept making candles there, slowly, with music on. That's when I understood what they really were: a way to carry the silence of the forest into the noise."),
+    chap('Slow by design', "Every candle is poured by hand in 100% soy wax and left to cool slowly, for a day or two. Then the wick is checked, the scent tested, the label tied. A few days, for one candle. I wouldn't make them any other way."),
+    chap('Then you light it', "And then I hand it to you and say: light it. Watch it soften, lean, melt. Every night it becomes a shape no one has ever seen. Not even me."),
+    interlude('bowl-lit-2', 'A handmade candle burning in a stone-effect bowl', 'l'),
+    chap('A letter from Italy', "A customer in Italy wrote to me after her candle arrived. The scent took her back to an evening in a cabin in the forest near Brașov. She lit it that night, and cried a little. That's when I knew a candle can carry a memory, not just a fragrance."),
+    chap('Beautifully imperfect', "Not every candle comes out perfect. Some cool unevenly, some turn out a little wild. A few of those mistakes became my favourites. Beauty isn't perfection. It's character."),
+    chap('This season', "This season the hobby became The Funky Holders. Same calm, same hands, a lot more colour. Funky souls don't do beige."),
+    '''<section><div class="wrap split">
+  <div class="pic rv">''' + im('snow-set-glow', 'A set of handmade winter candles glowing', '../', '(max-width:860px) 100vw, 480px') + '''</div>
   <div>
-    <p class="lead rv" style="font-size:1.25rem;color:var(--ink)">Every Funky Holder is shaped, coloured and finished by hand in Romania. No two are exactly alike — and that is the whole point.</p>
-    <ul class="values" style="margin-top:2.4rem">
-      <li class="rv"><span class="eyebrow">01</span><div><b>Handmade</b><span>Every candle made by hand.</span></div></li>
-      <li class="rv" style="--d:1"><span class="eyebrow">02</span><div><b>Made in Romania</b><span>Local craft, funky attitude.</span></div></li>
-      <li class="rv" style="--d:2"><span class="eyebrow">03</span><div><b>Full of shape</b><span>Sweets, snowmen, stones and more.</span></div></li>
+    <p class="eyebrow rv">What goes into every candle</p>
+    <ul class="values" style="margin-top:1.6rem">
+      <li class="rv"><span class="eyebrow">01</span><div><b>100% soy wax</b><span>No paraffin. A cleaner, slower, softer burn.</span></div></li>
+      <li class="rv" style="--d:1"><span class="eyebrow">02</span><div><b>100% cotton wick</b><span>Checked by hand on every candle.</span></div></li>
+      <li class="rv" style="--d:2"><span class="eyebrow">03</span><div><b>IFRA-certified fragrance</b><span>Safe, tested scents, or no scent at all, just the warm light.</span></div></li>
+      <li class="rv" style="--d:3"><span class="eyebrow">04</span><div><b>Days, not minutes</b><span>Poured, cooled slowly, tested and finished by hand.</span></div></li>
     </ul>
-    <div class="btns rv"><a class="btn solid" href="candles.html">See the candles</a></div>
   </div>
-</div></section>'''
-write('about.html', page('Our Story — Handmade in Romania | The Funky Holders', 'Every Funky Holder is shaped, coloured and finished by hand in Romania. No two are exactly alike — and that is the whole point.', about, 0, 'about', path='about.html', graph=[{"@type": "AboutPage", "name": "Our story", "url": SITE + "about.html", "about": {"@id": SITE + "#org"}}, crumbs(('Home', ''), ('About', 'about.html'))]))
+</div></section>''',
+    f'''<section class="story-end"><div class="wrap" style="text-align:center"><p class="eyebrow rv">No two candles are alike. No two evenings are either.</p><h2 class="rv" style="margin:1.2rem 0 0;font-size:clamp(2.6rem,9vw,5.5rem)">Your <em class="grad">turn.</em></h2>
+  <p class="lead rv" style="margin:1.4rem auto 0">One match, ten quiet minutes, the room finally still.</p>
+  <div class="btns rv" style="justify-content:center"><a class="btn solid" href="candles.html">Find yours</a><a class="link-arrow" href="{IG}" target="_blank" rel="noopener">@thefunkyholders <span>↗</span></a></div></div></section>''',
+])
+write('about.html', page('Our Story — From a Forest near Brașov to Your Evening | The Funky Holders', STORY_DESC, about, 0, 'about', path='about.html', graph=[{"@type": "AboutPage", "name": "Our story", "url": SITE + "about.html", "description": STORY_DESC, "about": {"@id": SITE + "#org"}}, crumbs(('Home', ''), ('About', 'about.html'))]))
 
 # ---------- contact
 contact = f'''<section class="page-hd"><div class="wrap"><p class="eyebrow">Contact</p><h1 class="mask"><span><i>Say hi.</i></span></h1></div></section>

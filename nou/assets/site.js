@@ -96,7 +96,9 @@
 
   // burning candle line
   const stick = $('#stick');
-  const burn = () => { const p = sy() / smax(); stick.style.height = (100 - Math.min(1, p) * 90) + '%'; };
+  const burnBox = stick.parentNode, story = !!$('.story-end');
+  if (story) stick.insertAdjacentHTML('beforeend', '<i class="smoke"></i>');
+  const burn = () => { const p = sy() / smax(); stick.style.height = (100 - Math.min(1, p) * 90) + '%'; if (story) burnBox.classList.toggle('out', p > .985); };
   onScrollEv(burn); addEventListener('resize', burn); burn();
 
   // calm neon wax in the background (metaballs on a tiny canvas) + candlelight that follows the pointer
