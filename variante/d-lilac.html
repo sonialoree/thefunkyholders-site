@@ -1,0 +1,356 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Funky Holders — Handmade candles</title>
+<meta name="robots" content="noindex">
+<link rel="icon" type="image/png" href="../favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&display=swap" rel="stylesheet">
+<style>
+  /* VOICE: playful, glowing, a little cinematic
+     IDEA: a night shelf where the pastel candles glow like jewels against the dark
+     PICTURE: floating arch-framed photos over drifting golden bokeh
+     COLOUR and TYPE: aubergine-black ground, lilac and orange from the candles, logo neon as accent; Cormorant + rounded sans
+     LAYOUT: hero collage, marquee, filterable collection, sweet spotlight, about, Instagram */
+  :root {
+    --bg: #0e0912; --bg2: #150e1b; --panel: #1c1324; --ink: #f7efe9; --muted: #bcaec8; --line: rgba(247,239,233,.12);
+    --cyan: #35d0ff; --violet: #8b5cff; --lilac: #c7a5ff; --pink: #ff4fb3; --peach: #ffa25e;
+    --neon: linear-gradient(90deg, var(--cyan), var(--violet) 35%, var(--pink) 70%, var(--peach));
+    --serif: "Cormorant Garamond", "Iowan Old Style", Georgia, serif;
+    --sans: ui-rounded, "SF Pro Rounded", "Nunito", system-ui, -apple-system, "Segoe UI", sans-serif;
+  }
+  * { box-sizing: border-box; min-width: 0; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; scroll-padding-top: 72px; }
+  body { background: var(--bg); color: var(--ink); font: 16px/1.6 var(--sans); overflow-x: clip; -webkit-font-smoothing: antialiased; }
+  a { color: inherit; } img { display: block; max-width: 100%; height: auto; }
+  button { font: inherit; color: inherit; background: none; border: 0; cursor: pointer; }
+  .wrap { width: min(1180px, 100% - 40px); margin-inline: auto; }
+  .caps { text-transform: uppercase; letter-spacing: .28em; font-weight: 600; font-size: .72rem; }
+  .label { color: var(--muted); }
+  h1, h2, h3 { font-family: var(--serif); font-weight: 500; line-height: 1.04; text-wrap: balance; }
+  h2 { font-size: clamp(2rem, 5vw, 3.2rem); }
+  em { font-style: italic; }
+  .glow-text { background: var(--neon); -webkit-background-clip: text; background-clip: text; color: transparent; }
+  .lead { color: var(--muted); max-width: 36em; margin-top: 1rem; }
+  :focus-visible { outline: 2px solid var(--cyan); outline-offset: 3px; }
+
+  /* reveal on scroll */
+  .js .rv { opacity: 0; translate: 0 26px; transition: opacity .8s ease, translate .8s ease; }
+  .js .rv.in { opacity: 1; translate: 0 0; }
+
+  /* header */
+  header { position: sticky; top: 0; z-index: 30; background: rgba(14,9,18,.78); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); border-bottom: 1px solid var(--line); }
+  .bar { height: 68px; display: flex; align-items: center; justify-content: space-between; gap: 16px; }
+  .brand img { height: 44px; width: auto; filter: drop-shadow(0 0 6px rgba(139,92,255,.55)); }
+  nav ul { list-style: none; display: flex; gap: clamp(16px, 3vw, 36px); }
+  nav a { text-decoration: none; color: var(--muted); transition: color .2s; }
+  nav a:hover, nav a[aria-current] { color: var(--ink); }
+  .right { display: flex; align-items: center; gap: 6px; }
+  .lang { display: flex; gap: 2px; }
+  .lang a { text-decoration: none; padding: 5px 8px; border-radius: 6px; color: var(--muted); opacity: .55; }
+  .lang a[aria-current] { color: var(--ink); background: rgba(247,239,233,.08); opacity: 1; }
+  .burger { display: none; width: 44px; height: 44px; border-radius: 12px; }
+  .burger span { display: block; width: 22px; height: 2px; background: var(--ink); margin: 5px auto; transition: transform .25s, opacity .25s; }
+  .menu-open .burger span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+  .menu-open .burger span:nth-child(2) { opacity: 0; }
+  .menu-open .burger span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
+  @media (max-width: 780px) {
+    .burger { display: block; }
+    nav { position: absolute; inset: 68px 0 auto; background: rgba(14,9,18,.96); border-bottom: 1px solid var(--line); max-height: 0; overflow: hidden; transition: max-height .35s ease; }
+    .menu-open nav { max-height: 320px; }
+    nav ul { flex-direction: column; gap: 0; padding: 8px 20px 18px; }
+    nav a { display: block; padding: 14px 0; }
+  }
+
+  /* buttons */
+  .btns { display: flex; flex-wrap: wrap; gap: 14px; margin-top: 2rem; }
+  .btn { display: inline-flex; align-items: center; gap: .6em; min-height: 46px; padding: .9em 1.6em; border-radius: 999px; text-decoration: none; transition: transform .25s, box-shadow .25s; }
+  .btn svg { width: 1.4em; height: 1.4em; }
+  .btn.neon { background: var(--neon); color: #160f0c; box-shadow: 0 0 24px rgba(139,92,255,.45); }
+  .btn.line { border: 2px solid rgba(180,120,240,.85); box-shadow: 0 0 12px rgba(139,92,255,.35), inset 0 0 10px rgba(255,79,179,.12); }
+  .btn:hover { transform: translateY(-2px); }
+
+  /* hero */
+  .hero { position: relative; overflow: hidden; background:
+      radial-gradient(40% 55% at 72% 40%, rgba(199,165,255,.22), transparent 70%),
+      radial-gradient(32% 40% at 92% 85%, rgba(255,162,94,.18), transparent 70%),
+      radial-gradient(35% 45% at 5% 5%, rgba(139,92,255,.2), transparent 70%), var(--bg); }
+  .bokeh { position: absolute; inset: 0; pointer-events: none; }
+  .bokeh i { position: absolute; border-radius: 50%; background: radial-gradient(circle, rgba(255,224,170,.85), rgba(255,190,120,.25) 55%, transparent 70%); opacity: .42; animation: drift var(--d) ease-in-out infinite; }
+  @keyframes drift { 0%,100% { translate: 0 0; opacity: .25; } 50% { translate: var(--dx) var(--dy); opacity: .55; } }
+  .hero .wrap { position: relative; display: grid; grid-template-columns: 1fr 1fr; align-items: center; gap: 28px; min-height: min(88vh, 780px); padding-block: 48px; }
+  .hero h1 { font-size: clamp(2.8rem, 7.4vw, 5.6rem); margin-top: .9rem; }
+  .hero p.sub { color: var(--muted); font-size: 1.06rem; max-width: 29em; margin-top: 1.2rem; }
+  .collage { position: relative; width: 100%; max-width: 540px; aspect-ratio: 1 / 1; justify-self: center; }
+  .f { position: absolute; border-radius: 999px 999px 22px 22px; overflow: hidden; box-shadow: 0 24px 60px rgba(0,0,0,.55), 0 0 0 1px rgba(255,255,255,.08); animation: bob 7s ease-in-out infinite; }
+  .f img { width: 100%; height: 100%; object-fit: cover; }
+  .f1 { left: 24%; top: 0; width: 52%; aspect-ratio: 2 / 3; z-index: 2; box-shadow: 0 24px 70px rgba(0,0,0,.6), 0 0 50px rgba(139,92,255,.35); }
+  .f2 { left: 0; top: 40%; width: 36%; aspect-ratio: 3 / 4; z-index: 3; animation-delay: -2s; }
+  .f3 { right: 0; top: 14%; width: 36%; aspect-ratio: 3 / 4; z-index: 3; animation-delay: -4s; }
+  @keyframes bob { 0%,100% { translate: 0 0; } 50% { translate: 0 -12px; } }
+  @media (max-width: 820px) {
+    .hero .wrap { grid-template-columns: 1fr; text-align: center; min-height: 0; padding-block: 28px 56px; }
+    .hero .btns { justify-content: center; }
+    .hero p.sub { margin-inline: auto; }
+    .collage { max-width: 380px; order: -1; }
+  }
+
+  /* marquee */
+  .marquee { border-block: 1px solid var(--line); background: var(--bg2); overflow: hidden; }
+  .track { display: flex; width: max-content; animation: slide 32s linear infinite; }
+  .track span { padding: 18px 28px; white-space: nowrap; }
+  .track span::after { content: "✦"; margin-left: 56px; color: var(--pink); }
+  @keyframes slide { to { transform: translateX(-50%); } }
+
+  section.band { padding: clamp(64px, 10vw, 120px) 0; }
+  .center { text-align: center; }
+  .center .lead { margin-inline: auto; }
+
+  /* collection */
+  .chips { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; margin-top: 2rem; }
+  .chip { min-height: 44px; padding: .55em 1.3em; border-radius: 999px; border: 1.5px solid var(--line); color: var(--muted); transition: all .25s; }
+  .chip:hover { color: var(--ink); border-color: rgba(199,165,255,.6); }
+  .chip[aria-pressed=true] { color: #160f0c; background: var(--neon); border-color: transparent; box-shadow: 0 0 18px rgba(139,92,255,.4); }
+  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: clamp(14px, 2.2vw, 26px); margin-top: 2.6rem; }
+  @media (max-width: 520px) { .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; } }
+  .card { text-align: left; display: block; }
+  .card[hidden] { display: none; }
+  .frame { display: block; aspect-ratio: 3 / 4; border-radius: 999px 999px 20px 20px; overflow: hidden; background: var(--panel); position: relative; transition: box-shadow .35s, transform .35s; }
+  .frame img { width: 100%; height: 100%; object-fit: cover; transition: transform .8s cubic-bezier(.2,.7,.2,1); }
+  .card:hover .frame, .card:focus-visible .frame { box-shadow: 0 0 0 2px rgba(199,165,255,.7), 0 0 34px rgba(139,92,255,.45); transform: translateY(-4px); }
+  .card:hover img { transform: scale(1.07); }
+  .card b { display: block; margin-top: .8rem; font-family: var(--serif); font-weight: 600; font-size: 1.25rem; }
+  .note { color: var(--muted); font-size: .8rem; text-align: center; margin-top: 2.4rem; opacity: .8; }
+
+  /* lightbox */
+  dialog { margin: auto; background: transparent; border: 0; max-width: 100vw; max-height: 100vh; overflow: visible; color: var(--ink); }
+  dialog::backdrop { background: rgba(8,4,12,.86); backdrop-filter: blur(8px); }
+  dialog figure { display: grid; gap: 12px; justify-items: center; padding: 16px; }
+  dialog img { max-height: 82vh; width: auto; max-width: min(92vw, 760px); border-radius: 22px; box-shadow: 0 0 60px rgba(139,92,255,.4); }
+  dialog figcaption { font-family: var(--serif); font-size: 1.5rem; }
+  .close { position: absolute; top: 4px; right: 4px; width: 44px; height: 44px; border-radius: 50%; background: rgba(247,239,233,.12); font-size: 1.4rem; line-height: 1; }
+
+  /* spotlight */
+  .spot { background: var(--bg2); border-block: 1px solid var(--line); overflow: hidden; }
+  .spot .wrap { display: grid; grid-template-columns: 1fr 1.05fr; gap: clamp(28px, 6vw, 80px); align-items: center; }
+  .pair { position: relative; aspect-ratio: 1 / 1.05; }
+  .pair .a { position: absolute; left: 0; top: 0; width: 72%; aspect-ratio: 4 / 5; border-radius: 999px 999px 22px 22px; overflow: hidden; box-shadow: 0 24px 60px rgba(0,0,0,.55); }
+  .pair .b { position: absolute; right: 0; bottom: 0; width: 48%; aspect-ratio: 3 / 4; border-radius: 22px; overflow: hidden; box-shadow: 0 24px 60px rgba(0,0,0,.6), 0 0 0 5px var(--bg2); }
+  .pair img { width: 100%; height: 100%; object-fit: cover; }
+  @media (max-width: 820px) { .spot .wrap { grid-template-columns: 1fr; } .pair { max-width: 460px; margin-inline: auto; } }
+
+  /* about */
+  .about { display: grid; grid-template-columns: 1fr 1.2fr; gap: clamp(28px, 6vw, 80px); align-items: center; }
+  .about .pic { border-radius: 999px 999px 26px 26px; overflow: hidden; aspect-ratio: 3 / 4; max-width: 440px; box-shadow: 0 0 60px rgba(255,162,94,.18); }
+  .about .pic img { width: 100%; height: 100%; object-fit: cover; }
+  .points { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; margin-top: 2rem; }
+  .point { border-top: 2px solid var(--lilac); padding-top: 12px; }
+  .point b { display: block; } .point span { color: var(--muted); font-size: .9rem; }
+  @media (max-width: 820px) { .about { grid-template-columns: 1fr; } .about .pic { margin-inline: auto; } }
+  @media (max-width: 560px) { .points { grid-template-columns: 1fr; } }
+
+  /* instagram + footer */
+  .ig-band { text-align: center; background: radial-gradient(50% 80% at 50% 0%, rgba(139,92,255,.28), transparent 70%), radial-gradient(40% 60% at 50% 100%, rgba(255,162,94,.14), transparent 70%), var(--bg2); border-top: 1px solid var(--line); }
+  .ig-band .btns { justify-content: center; }
+  footer { padding: 54px 0 40px; border-top: 1px solid var(--line); }
+  .foot { display: flex; justify-content: space-between; align-items: end; gap: 24px; flex-wrap: wrap; }
+  .foot img { width: 120px; opacity: .9; } .foot small { color: var(--muted); display: block; margin-top: .6rem; }
+
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { animation: none !important; transition: none !important; }
+    html { scroll-behavior: auto; }
+    .js .rv { opacity: 1; translate: 0 0; }
+  }
+</style>
+<script>document.documentElement.classList.add('js')</script>
+</head>
+<body>
+<header id="top">
+  <div class="wrap bar">
+    <a class="brand" href="#top" aria-label="The Funky Holders — home"><img src="../assets/logo.webp" width="800" height="727" alt="The Funky Holders"></a>
+    <nav id="nav" aria-label="Main"><ul class="caps">
+      <li><a href="#top" aria-current="page">Home</a></li>
+      <li><a href="#collection">Candles</a></li>
+      <li><a href="#story">About</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul></nav>
+    <div class="right">
+      <div class="lang caps" aria-label="Language"><a href="#" aria-current="true">EN</a><a href="#" title="Coming soon">RO</a><a href="#" title="Coming soon">IT</a></div>
+      <button class="burger" type="button" aria-label="Menu" aria-controls="nav" aria-expanded="false"><span></span><span></span><span></span></button>
+    </div>
+  </div>
+</header>
+
+<main>
+  <section class="hero">
+    <div class="bokeh" id="bokeh" aria-hidden="true"></div>
+    <div class="wrap">
+      <div>
+        <div class="caps label">Handmade in Romania</div>
+        <h1>Candles with<br>a <em class="glow-text">funky soul.</em></h1>
+        <p class="sub">Sculpted, sweet and a little bit extra — candles that look as good unlit as they do glowing.</p>
+        <div class="btns">
+          <a class="btn neon caps" href="#collection">See the collection</a>
+          <a class="btn line caps" href="https://www.instagram.com/thefunkyholders/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.3" cy="6.7" r="1" fill="currentColor" stroke="none"/></svg>@thefunkyholders</a>
+        </div>
+      </div>
+      <div class="collage">
+        <div class="f f1" data-s=".07"><img src="../photos/bell-night-l.webp" width="832" height="1248" alt="Bell candle in front of golden fairy lights" decoding="async" fetchpriority="high"></div>
+        <div class="f f2" data-s=".16"><img src="../photos/dessert-duo-angle-s.webp" width="560" height="840" alt="Candle tin with wax treats" decoding="async" fetchpriority="high"></div>
+        <div class="f f3" data-s="-.05"><img src="../photos/bowl-lit-1-s.webp" width="560" height="747" alt="Lit candle in a stone-effect bowl" decoding="async" fetchpriority="high"></div>
+      </div>
+    </div>
+  </section>
+
+  <div class="marquee" aria-hidden="true"><div class="track caps label">
+    <span>Handmade</span><span>Funky</span><span>Cozy</span><span>Made in Romania</span><span>Handmade</span><span>Funky</span><span>Cozy</span><span>Made in Romania</span>
+    <span>Handmade</span><span>Funky</span><span>Cozy</span><span>Made in Romania</span><span>Handmade</span><span>Funky</span><span>Cozy</span><span>Made in Romania</span>
+  </div></div>
+
+  <section class="band" id="collection">
+    <div class="wrap">
+      <div class="center rv">
+        <div class="caps label">The collection</div>
+        <h2 style="margin-top:.8rem">Pick a <em class="glow-text">favourite</em></h2>
+        <div class="chips" role="group" aria-label="Filter candles">
+          <button class="chip caps" type="button" data-f="all" aria-pressed="true">All</button>
+          <button class="chip caps" type="button" data-f="sweet" aria-pressed="false">Sweet</button>
+          <button class="chip caps" type="button" data-f="winter" aria-pressed="false">Winter</button>
+          <button class="chip caps" type="button" data-f="shapes" aria-pressed="false">Shapes</button>
+          <button class="chip caps" type="button" data-f="vessels" aria-pressed="false">Vessels</button>
+        </div>
+      </div>
+      <div class="grid" id="grid">
+        <button class="card rv" type="button" data-cat="sweet" data-l="../photos/dessert-lilac-angle-l.webp" data-w="832" data-h="1248" data-t="Sweet tin · Lilac" aria-label="Open photo: Sweet tin · Lilac"><span class="frame"><img src="../photos/dessert-lilac-angle-s.webp" width="560" height="840" alt="Black tin candle topped with lilac wax treats" decoding="async" loading="lazy"></span><b>Sweet tin · Lilac</b></button>
+        <button class="card rv" type="button" data-cat="sweet" data-l="../photos/dessert-duo-angle-l.webp" data-w="832" data-h="1248" data-t="Sweet tin · Lilac & orange" aria-label="Open photo: Sweet tin · Lilac & orange"><span class="frame"><img src="../photos/dessert-duo-angle-s.webp" width="560" height="840" alt="Black tin candle topped with lilac and orange wax treats" decoding="async" loading="lazy"></span><b>Sweet tin · Lilac & orange</b></button>
+        <button class="card rv" type="button" data-cat="sweet" data-l="../photos/dessert-choco-l.webp" data-w="832" data-h="1248" data-t="Sweet tin · Chocolate" aria-label="Open photo: Sweet tin · Chocolate"><span class="frame"><img src="../photos/dessert-choco-s.webp" width="560" height="840" alt="Black tin candle topped with chocolate-coloured wax treats" decoding="async" loading="lazy"></span><b>Sweet tin · Chocolate</b></button>
+        <button class="card rv" type="button" data-cat="winter" data-l="../photos/bell-lilac-l.webp" data-w="832" data-h="1248" data-t="Merry Christmas bell" aria-label="Open photo: Merry Christmas bell"><span class="frame"><img src="../photos/bell-lilac-s.webp" width="560" height="840" alt="Lilac and cream bell-shaped candle" decoding="async" loading="lazy"></span><b>Merry Christmas bell</b></button>
+        <button class="card rv" type="button" data-cat="winter" data-l="../photos/snowman-lilac-l.webp" data-w="832" data-h="1248" data-t="Knit snowman" aria-label="Open photo: Knit snowman"><span class="frame"><img src="../photos/snowman-lilac-s.webp" width="560" height="840" alt="Lilac knitted snowman candle" decoding="async" loading="lazy"></span><b>Knit snowman</b></button>
+        <button class="card rv" type="button" data-cat="winter" data-l="../photos/mittens-pair-l.webp" data-w="832" data-h="1248" data-t="Knit mittens" aria-label="Open photo: Knit mittens"><span class="frame"><img src="../photos/mittens-pair-s.webp" width="560" height="840" alt="Lilac and white knitted mitten candles" decoding="async" loading="lazy"></span><b>Knit mittens</b></button>
+        <button class="card rv" type="button" data-cat="winter" data-l="../photos/snowflake-lilac-l.webp" data-w="832" data-h="1248" data-t="Snowflake" aria-label="Open photo: Snowflake"><span class="frame"><img src="../photos/snowflake-lilac-s.webp" width="560" height="840" alt="Lilac snowflake candle" decoding="async" loading="lazy"></span><b>Snowflake</b></button>
+        <button class="card rv" type="button" data-cat="winter" data-l="../photos/tree-white-l.webp" data-w="832" data-h="1248" data-t="Bubble tree" aria-label="Open photo: Bubble tree"><span class="frame"><img src="../photos/tree-white-s.webp" width="560" height="840" alt="White Christmas tree candle made of bubbles" decoding="async" loading="lazy"></span><b>Bubble tree</b></button>
+        <button class="card rv" type="button" data-cat="winter" data-l="../photos/gingerbread-l.webp" data-w="832" data-h="1248" data-t="Gingerbread" aria-label="Open photo: Gingerbread"><span class="frame"><img src="../photos/gingerbread-s.webp" width="560" height="840" alt="Gingerbread man candle" decoding="async" loading="lazy"></span><b>Gingerbread</b></button>
+        <button class="card rv" type="button" data-cat="winter" data-l="../photos/mandarins-l.webp" data-w="832" data-h="1248" data-t="Mandarins" aria-label="Open photo: Mandarins"><span class="frame"><img src="../photos/mandarins-s.webp" width="560" height="840" alt="Two mandarin-shaped candles with pine and berries" decoding="async" loading="lazy"></span><b>Mandarins</b></button>
+        <button class="card rv" type="button" data-cat="winter" data-l="../photos/snowman-melting-l.webp" data-w="832" data-h="1248" data-t="Melting snowman" aria-label="Open photo: Melting snowman"><span class="frame"><img src="../photos/snowman-melting-s.webp" width="560" height="840" alt="Melting snowman candle on marble" decoding="async" loading="lazy"></span><b>Melting snowman</b></button>
+        <button class="card rv" type="button" data-cat="shapes" data-l="../photos/pillar-tray-l.webp" data-w="832" data-h="1248" data-t="Bubble pillar" aria-label="Open photo: Bubble pillar"><span class="frame"><img src="../photos/pillar-tray-s.webp" width="560" height="840" alt="White bubble pillar candle on a tray" decoding="async" loading="lazy"></span><b>Bubble pillar</b></button>
+        <button class="card rv" type="button" data-cat="shapes" data-l="../photos/cubes-pastel-l.webp" data-w="832" data-h="1248" data-t="Bubble cubes" aria-label="Open photo: Bubble cubes"><span class="frame"><img src="../photos/cubes-pastel-s.webp" width="560" height="840" alt="Teal and lilac bubble cube candles" decoding="async" loading="lazy"></span><b>Bubble cubes</b></button>
+        <button class="card rv" type="button" data-cat="shapes" data-l="../photos/origami-sphere-l.webp" data-w="832" data-h="1248" data-t="Origami sphere" aria-label="Open photo: Origami sphere"><span class="frame"><img src="../photos/origami-sphere-s.webp" width="560" height="840" alt="Purple origami-style sphere candle" decoding="async" loading="lazy"></span><b>Origami sphere</b></button>
+        <button class="card rv" type="button" data-cat="shapes" data-l="../photos/basketball-l.webp" data-w="1000" data-h="1778" data-t="Basketball" aria-label="Open photo: Basketball"><span class="frame"><img src="../photos/basketball-s.webp" width="560" height="996" alt="Orange basketball candle" decoding="async" loading="lazy"></span><b>Basketball</b></button>
+        <button class="card rv" type="button" data-cat="vessels" data-l="../photos/bowl-lit-2-l.webp" data-w="864" data-h="1152" data-t="Stone bowl" aria-label="Open photo: Stone bowl"><span class="frame"><img src="../photos/bowl-lit-2-s.webp" width="560" height="747" alt="Lit candle in a black and white stone-effect bowl" decoding="async" loading="lazy"></span><b>Stone bowl</b></button>
+        <button class="card rv" type="button" data-cat="vessels" data-l="../photos/sphere-closed-l.webp" data-w="864" data-h="1152" data-t="Stone sphere" aria-label="Open photo: Stone sphere"><span class="frame"><img src="../photos/sphere-closed-s.webp" width="560" height="747" alt="Black and white stone-effect sphere with lid" decoding="async" loading="lazy"></span><b>Stone sphere</b></button>
+        <button class="card rv" type="button" data-cat="vessels" data-l="../photos/shell-lit-l.webp" data-w="864" data-h="1152" data-t="Sea shell" aria-label="Open photo: Sea shell"><span class="frame"><img src="../photos/shell-lit-s.webp" width="560" height="747" alt="Lit candle in a white shell with blue wax and mini shells" decoding="async" loading="lazy"></span><b>Sea shell</b></button>
+        <button class="card rv" type="button" data-cat="vessels" data-l="../photos/hearts-boat-l.webp" data-w="864" data-h="1152" data-t="Hearts in a boat" aria-label="Open photo: Hearts in a boat"><span class="frame"><img src="../photos/hearts-boat-s.webp" width="560" height="747" alt="Three red heart candles in a marble boat" decoding="async" loading="lazy"></span><b>Hearts in a boat</b></button>
+      </div>
+      <p class="note">Tap a candle to see it bigger. Names are working titles until we pick the real ones.</p>
+    </div>
+  </section>
+
+  <section class="band spot">
+    <div class="wrap">
+      <div class="pair rv">
+        <div class="a" data-s=".05"><img src="../photos/dessert-duo-sun-l.webp" width="832" height="1248" alt="Top view of a candle tin with lilac and orange wax treats" decoding="async" loading="lazy"></div>
+        <div class="b" data-s="-.07"><img src="../photos/dessert-lilac-top-s.webp" width="560" height="840" alt="Top view of a candle tin with lilac wax treats" decoding="async" loading="lazy"></div>
+      </div>
+      <div class="rv">
+        <div class="caps label">The sweet ones</div>
+        <h2 style="margin-top:.8rem">Sweet to look at, <em class="glow-text">fun to light.</em></h2>
+        <p class="lead">Our dessert tins are topped with tiny wax treats — hearts, swirls, waffles and sweets — like a bakery window you can set aglow.</p>
+        <div class="btns"><a class="btn line caps" href="#collection" data-go="sweet">See the sweet ones</a></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="band" id="story">
+    <div class="wrap about">
+      <div class="pic rv"><img src="../photos/bowl-lit-2-l.webp" width="864" height="1152" alt="Lit candle in a stone-effect bowl" decoding="async" loading="lazy"></div>
+      <div class="rv">
+        <div class="caps label">Our story</div>
+        <h2 style="margin-top:.8rem">Made by hand, <em class="glow-text">made to glow.</em></h2>
+        <p class="lead">Every Funky Holder is shaped, coloured and finished by hand in Romania. No two are exactly alike — and that is the whole point.</p>
+        <div class="points">
+          <div class="point"><b>Handmade</b><span>Every candle made by hand</span></div>
+          <div class="point"><b>Made in Romania</b><span>Local craft, funky attitude</span></div>
+          <div class="point"><b>Full of shape</b><span>Sweets, snowmen, stones and more</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="band ig-band" id="contact">
+    <div class="wrap rv">
+      <div class="caps label">Say hi</div>
+      <h2 style="margin-top:.8rem">Found your <em class="glow-text">favourite?</em></h2>
+      <p class="lead" style="margin-inline:auto">Send us a message on Instagram — we answer every one, in English, Romanian or Italian.</p>
+      <div class="btns"><a class="btn neon caps" href="https://www.instagram.com/thefunkyholders/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.3" cy="6.7" r="1" fill="currentColor" stroke="none"/></svg>Message us</a></div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap foot">
+    <img src="../assets/logo.webp" width="800" height="727" alt="The Funky Holders">
+    <div style="text-align:right"><a class="caps" href="https://www.instagram.com/thefunkyholders/" target="_blank" rel="noopener">Instagram</a><small>© 2026 The Funky Holders · Handmade in Romania</small></div>
+  </div>
+</footer>
+
+<dialog id="lb" aria-label="Candle photo">
+  <figure><img id="lb-img" alt=""><figcaption id="lb-cap"></figcaption></figure>
+  <button class="close" type="button" aria-label="Close">×</button>
+</dialog>
+
+<script>{
+  const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
+  const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  // menu
+  const burger = $('.burger');
+  burger.addEventListener('click', () => { const o = document.body.classList.toggle('menu-open'); burger.setAttribute('aria-expanded', o); });
+  $$('nav a').forEach(a => a.addEventListener('click', () => { document.body.classList.remove('menu-open'); burger.setAttribute('aria-expanded', false); }));
+
+  // bokeh lights
+  const bk = $('#bokeh');
+  if (!calm) for (let i = 0; i < 16; i++) {
+    const s = document.createElement('i'), z = 18 + Math.random() * 70;
+    s.style.cssText = `width:${z}px;height:${z}px;left:${Math.random() * 100}%;top:${Math.random() * 100}%;--d:${12 + Math.random() * 14}s;--dx:${(Math.random() - .5) * 60}px;--dy:${(Math.random() - .5) * 60}px;animation-delay:${-Math.random() * 12}s`;
+    bk.appendChild(s);
+  }
+
+  // reveal on scroll
+  const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { threshold: .12 });
+  $$('.rv').forEach(el => io.observe(el));
+
+  // parallax
+  const px = $$('[data-s]');
+  let tick = false;
+  const move = () => {
+    tick = false;
+    px.forEach(el => {
+      const r = el.getBoundingClientRect();
+      if (r.bottom < -200 || r.top > innerHeight + 200) return;
+      el.style.transform = `translate3d(0,${-(r.top + r.height / 2 - innerHeight / 2) * parseFloat(el.dataset.s)}px,0)`;
+    });
+  };
+  if (!calm) { addEventListener('scroll', () => { if (!tick) { tick = true; requestAnimationFrame(move); } }, { passive: true }); move(); }
+
+  // filter
+  const chips = $$('.chip'), cards = $$('.card');
+  const filter = f => {
+    chips.forEach(c => c.setAttribute('aria-pressed', c.dataset.f === f));
+    cards.forEach(c => { c.hidden = !(f === 'all' || c.dataset.cat === f); c.classList.add('in'); });
+  };
+  chips.forEach(c => c.addEventListener('click', () => filter(c.dataset.f)));
+  $$('[data-go]').forEach(a => a.addEventListener('click', () => filter(a.dataset.go)));
+
+  // lightbox
+  const lb = $('#lb'), li = $('#lb-img'), lc = $('#lb-cap');
+  cards.forEach(c => c.addEventListener('click', () => {
+    li.src = c.dataset.l; li.width = c.dataset.w; li.height = c.dataset.h; li.alt = c.dataset.t; lc.textContent = c.dataset.t; lb.showModal();
+  }));
+  $('.close').addEventListener('click', () => lb.close());
+  lb.addEventListener('click', e => { if (e.target === lb || e.target.tagName === 'FIGURE') lb.close(); });
+}</script>
+</body>
+</html>
