@@ -6,8 +6,8 @@
   --bg: #0b0810; --bg2: #130e1a; --ink: #f4eee8; --muted: #a99db4; --line: rgba(244,238,232,.13);
   --cyan: #35d0ff; --violet: #8b5cff; --lilac: #c7a5ff; --pink: #ff4fb3; --peach: #ffa25e;
   --neon: linear-gradient(90deg, var(--cyan), var(--violet) 35%, var(--pink) 70%, var(--peach));
-  --serif: "Cormorant Garamond", "Iowan Old Style", Georgia, serif;
-  --sans: ui-rounded, "SF Pro Rounded", "Nunito", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --serif: "Fredoka", ui-rounded, system-ui, sans-serif;
+  --sans: "Fredoka", ui-rounded, "SF Pro Rounded", system-ui, -apple-system, "Segoe UI", sans-serif;
   --ease: cubic-bezier(.2, .7, .2, 1); --pad: clamp(20px, 5vw, 64px); --hd: 76px;
 }
 *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; min-width: 0; }
@@ -183,6 +183,28 @@ footer { border-top: 1px solid var(--line); padding: clamp(56px, 8vw, 96px) 0 28
 .foot li a { display: inline-block; padding: 6px 0; transition: color .3s, translate .4s var(--ease); } .foot li a:hover { color: var(--lilac); translate: 4px 0; }
 .foot-bottom { display: flex; justify-content: space-between; gap: 8px 24px; flex-wrap: wrap; margin-top: clamp(40px, 6vw, 64px); padding-top: 20px; border-top: 1px solid var(--line); color: var(--muted); font-size: .85rem; }
 @media (max-width: 760px) { .foot { grid-template-columns: 1fr; justify-items: center; text-align: center; } .foot p { margin-inline: auto; } .foot-bottom { justify-content: center; text-align: center; } }
+
+
+/* ---- type system (Fredoka): 600 headings with a soft offset shadow · 500 names & UI · 400 reading · 300 statements ---- */
+body { font-weight: 400; font-size: 16.5px; line-height: 1.7; }
+h1, h2 { font-weight: 600; color: #fff1d6; letter-spacing: -.012em; line-height: 1.04; filter: drop-shadow(.045em .05em 0 rgba(139, 92, 255, .85)); }
+h1 { font-size: clamp(2.6rem, 7.4vw, 6rem); }
+h2 { font-size: clamp(1.9rem, 4.4vw, 3.3rem); }
+h3 { font-weight: 500; letter-spacing: 0; }
+em { font-style: normal; }
+.eyebrow, .nav a, .lang a, .link-arrow, .btn, .f-type a, .crumbs a, .foot h4, .cap, .rows .c { font-weight: 500; }
+.lead { font-size: 1.06rem; line-height: 1.75; font-weight: 400; }
+.hero .sub { font-weight: 400; font-size: 1.12rem; }
+.words { font-weight: 300; font-size: clamp(1.35rem, 3.3vw, 2.25rem); line-height: 1.42; max-width: 23em; letter-spacing: -.005em; }
+.words span.lit { color: #fff1d6; }
+.card h3 { font-size: 1.08rem; margin-top: 16px; }
+.rows .t { font-weight: 500; font-size: clamp(1.8rem, 4.6vw, 3.4rem); }
+.pdp-info h1 { font-size: clamp(2.3rem, 5vw, 4.2rem); }
+.tag { font-style: normal; font-weight: 400; font-size: 1.25rem; }
+.values b { font-weight: 500; font-size: 1.3rem; }
+.menu a.big { font-weight: 500; font-size: clamp(2.4rem, 10vw, 3.6rem); }
+.ig-big { font-weight: 500; font-size: clamp(1.6rem, 6.4vw, 5.4rem); }
+.pn a { font-weight: 500; font-size: 1.05rem; }
 
 /* living background: calm neon wax, candlelight cursor, burning-candle scroll line */
 #wax { position: fixed; inset: 0; width: 100%; height: 100%; z-index: 0; pointer-events: none; }

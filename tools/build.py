@@ -46,7 +46,7 @@ def page(title, desc, body, depth, active):
 <link rel="icon" type="image/png" href="{P}favicon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@300;400;500;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="{R}assets/site.css">
 <script>document.documentElement.classList.add('js')</script>
 <script src="{R}assets/site.js" defer></script>
