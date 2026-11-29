@@ -148,7 +148,7 @@
       cap.textContent = slides[i].dataset.t; cap.href = slides[i].dataset.href; num.textContent = String(i + 1).padStart(2, '0') + ' / ' + String(slides.length).padStart(2, '0');
     };
     show(0);
-    if (!calm) setInterval(() => document.hidden || show(i + 1), 5200);
+    if (!calm) setInterval(() => document.hidden || show(i + 1), 6200);
   }
 
   // statements: words light up as you scroll
