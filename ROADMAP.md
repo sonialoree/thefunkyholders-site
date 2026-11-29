@@ -10,7 +10,28 @@ Lucrăm pe ramura `site-nou`. Nimic nu se publică pe `main` până nu zice Soni
 - Limbi: engleză mai întâi, apoi română și italiană
 - Fără prețuri și fără comandă pe site, până există PFA/SRL
 
+## Site-ul nou (folderul nou/, generat de tools/build.py)
+- Pagini: Acasă, Candles (filtre colecție + culoare), About, Contact, o pagină per lumânare, 404
+- Font: Fredoka (titluri groase cu umbră mov, texte subțiri); poze ca printuri cu chenar crem
+- Lumânarea din dreapta e singurul indicator de derulare
+
+## SEO (gata în cod, ascuns până la lansare)
+- Titluri și descrieri unice, canonical, Open Graph, date structurate (Organization, WebSite, Product, Breadcrumb, CollectionPage)
+- sitemap.xml, robots.txt, 404.html
+- Acum: LAUNCH = False în tools/build.py (noindex + robots blochează tot)
+
+## Pași la lansare
+1. LAUNCH = True în tools/build.py, rebuild
+2. Pozele (photos/) și assets (logo, og.jpg, favicon) puse lângă paginile din nou/, nou/ devine rădăcina site-ului
+3. Imagini OG în JPG pentru fiecare lumânare (WhatsApp/Facebook)
+4. Google Search Console: verificare domeniu cu un TXT în Cloudflare, trimis sitemap.xml
+5. Ștergere fonts.html
+
 ## De făcut mai târziu (de reamintit Soniei)
+- **Intro cu video-ul bradului** (8 s, din Higgsfield) + logo strălucitor centrat, click intră pe site, Skip
+- **Quiz „Găsește-ți lumânarea”** (4-5 întrebări → recomandare), bun pentru marketing și distribuire
+- Traduceri RO + IT, cu hreflang
+- Pagini-ghid pentru SEO: îngrijirea lumânării, idei de cadouri handmade, cum alegi o lumânare
 - **Pagină interactivă care te învață despre lumânări** (idee a Soniei, o facem „altădată").
   Direcții posibile: piramida parfumului interactivă, cum se alege o lumânare,
   îngrijirea lumânării (primul foc, fitil, ardere), cum se face o lumânare pas cu pas.

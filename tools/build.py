@@ -15,6 +15,18 @@ FAM = {'Lilac': 'lilac', 'Mauve': 'lilac', 'Purple': 'lilac', 'White': 'white', 
 CAT = dict(TYPES)
 BY = {r[0]: r for r in C}
 
+# ---------- SEO
+# LAUNCH stays False while the site is a private draft: every page says noindex and the robots.txt blocks crawlers.
+# On launch day: set LAUNCH = True, rebuild, publish nou/ as the site root.
+LAUNCH = False
+SITE = 'https://www.thefunkyholders.com/'
+BRAND = 'The Funky Holders'
+ORG = {"@type": "Organization", "@id": SITE + "#org", "name": BRAND, "url": SITE, "logo": SITE + "assets/logo.webp",
+       "description": "Handmade sculpted candles from Romania.", "sameAs": [IG]}
+def ld(*items): return '<script type="application/ld+json">' + json.dumps({"@context": "https://schema.org", "@graph": list(items)}, ensure_ascii=False).replace('</', '<\\/') + '</script>'
+def crumbs(*pairs): return {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": k + 1, "name": n, "item": SITE + u} for k, (n, u) in enumerate(pairs)]}
+def clip(t, n=158): return t if len(t) <= n else t[:n - 1].rsplit(' ', 1)[0].rstrip(',.;:—–- ') + '…'
+
 def im(slug, alt, P, sizes, eager=False, extra=''):
     ws, hs = dims[slug + '-s']; wl, _ = dims[slug + '-l']
     load = 'fetchpriority="high"' if eager else 'loading="lazy"'
@@ -27,9 +39,9 @@ def card(r, P, href, d=0):
     i, t, cat, ty, tag, desc, cols, ph = r
     fams = ' '.join(sorted({FAM[n] for n in cols}))
     return (f'<a class="card rv" href="{href}{i}.html" data-t="{cat}" data-c="{fams}" style="--d:{d}"><figure style="view-transition-name:img-{i}">'
-            f'{im(ph[0], t, P, "(max-width:560px) 50vw, (max-width:900px) 33vw, 290px")}</figure><h3>{esc(t)}</h3><div class="dots" aria-hidden="true">{dots(cols)}</div></a>')
+            f'{im(ph[0], f'{t} — handmade candle by The Funky Holders', P, "(max-width:560px) 50vw, (max-width:900px) 33vw, 290px")}</figure><h3>{esc(t)}</h3><div class="dots" aria-hidden="true">{dots(cols)}</div></a>')
 
-def page(title, desc, body, depth, active):
+def page(title, desc, body, depth, active, path=None, image='assets/og.jpg', graph=None, index=True):
     R = '../' * depth; P = '../' * (depth + 1)
     def nav(cls=''):
         return ''.join(f'<a href="{R}{h}"{" aria-current=page" if k == active else ""}>{n}</a>' for k, h, n in
@@ -40,8 +52,18 @@ def page(title, desc, body, depth, active):
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{esc(title)}</title>
-<meta name="description" content="{esc(desc)}">
-<meta name="robots" content="noindex">
+<meta name="description" content="{esc(clip(desc))}">
+<meta name="robots" content="{'index, follow, max-image-preview:large' if (LAUNCH and index) else 'noindex, nofollow'}">
+{f'<link rel="canonical" href="{SITE}{path}">' if path is not None else ''}
+<meta property="og:site_name" content="{BRAND}">
+<meta property="og:type" content="{'product' if depth else 'website'}">
+<meta property="og:title" content="{esc(title)}">
+<meta property="og:description" content="{esc(clip(desc))}">
+{f'<meta property="og:url" content="{SITE}{path}">' if path is not None else ''}
+<meta property="og:image" content="{SITE}{image}">
+<meta property="og:locale" content="en_GB">
+<meta name="twitter:card" content="summary_large_image">
+{ld(*graph) if graph else ''}
 <meta name="theme-color" content="#0b0810">
 <link rel="icon" type="image/png" href="{P}favicon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -113,7 +135,7 @@ home = f'''<section class="hero"><div class="wrap hero-grid">
   <p class="lead rv" style="margin:1.6rem auto 0">Send us a message on Instagram — we answer every one.</p>
   <div class="btns rv" style="justify-content:center"><a class="btn solid" href="{IG}" target="_blank" rel="noopener">{IGSVG}Message us</a></div></div></section>
 <img class="peek" alt="" src="../photos/bell-lilac-s.webp">'''
-write('index.html', page('The Funky Holders — Handmade candles', 'Sculpted, sweet and a little bit extra. Handmade candles from Romania.', home, 0, 'home'))
+write('index.html', page('The Funky Holders — Handmade Sculpted Candles from Romania', 'Handmade candles with a funky soul: sweet tins topped with wax treats, knitted snowmen, bubble trees and stone vessels. Made by hand in Romania.', home, 0, 'home', path='', graph=[ORG, {"@type": "WebSite", "@id": SITE + "#site", "url": SITE, "name": BRAND, "publisher": {"@id": SITE + "#org"}, "inLanguage": "en"}]))
 
 # ---------- candles
 filt = ('<div class="f-type" role="group" aria-label="Collection"><a href="#all">All</a>' + ''.join(f'<a href="#{k}">{n}</a>' for k, n in TYPES) + '</div>'
@@ -122,7 +144,7 @@ cards = ''.join(card(r, '../', 'candle/', k % 4) for k, r in enumerate(C))
 candles = f'''<section class="page-hd" style="padding-bottom:0"><div class="wrap"><p class="eyebrow">The collection</p><h1 class="mask"><span><i>Candles</i></span></h1>
   <p class="count rv"><span id="count">{len(C)}</span> candles · arranged by colour, from violet to black</p></div></section>
 <section style="padding-top:clamp(32px,5vw,56px)"><div class="wrap"><div class="filters rv">{filt}</div><div class="grid" id="grid">{cards}</div></div></section>'''
-write('candles.html', page('Candles — The Funky Holders', 'The Funky Holders collection: sweet tins, winter figures, shapes and vessels.', candles, 0, 'candles'))
+write('candles.html', page('Handmade Candles — The Collection | The Funky Holders', f'All {len(C)} handmade candles by The Funky Holders: sweet tins, winter figures, bubble shapes and stone vessels, arranged by colour. Made by hand in Romania.', candles, 0, 'candles', path='candles.html', graph=[{"@type": "CollectionPage", "name": "Candles", "url": SITE + "candles.html", "isPartOf": {"@id": SITE + "#site"}, "mainEntity": {"@type": "ItemList", "numberOfItems": len(C), "itemListElement": [{"@type": "ListItem", "position": k + 1, "url": f"{SITE}candle/{r[0]}.html", "name": r[1]} for k, r in enumerate(C)]}}, crumbs(('Home', ''), ('Candles', 'candles.html'))]))
 
 # ---------- about
 about = f'''<section class="page-hd"><div class="wrap"><p class="eyebrow">Our story</p><h1 class="mask"><span><i>Made by hand,</i></span><span style="--d:1"><i><em class="grad">made to glow.</em></i></span></h1></div></section>
@@ -138,7 +160,7 @@ about = f'''<section class="page-hd"><div class="wrap"><p class="eyebrow">Our st
     <div class="btns rv"><a class="btn solid" href="candles.html">See the candles</a></div>
   </div>
 </div></section>'''
-write('about.html', page('About — The Funky Holders', 'Handmade candles from Romania with a funky soul.', about, 0, 'about'))
+write('about.html', page('Our Story — Handmade in Romania | The Funky Holders', 'Every Funky Holder is shaped, coloured and finished by hand in Romania. No two are exactly alike — and that is the whole point.', about, 0, 'about', path='about.html', graph=[{"@type": "AboutPage", "name": "Our story", "url": SITE + "about.html", "about": {"@id": SITE + "#org"}}, crumbs(('Home', ''), ('About', 'about.html'))]))
 
 # ---------- contact
 contact = f'''<section class="page-hd"><div class="wrap"><p class="eyebrow">Contact</p><h1 class="mask"><span><i>Say hi.</i></span></h1></div></section>
@@ -146,7 +168,7 @@ contact = f'''<section class="page-hd"><div class="wrap"><p class="eyebrow">Cont
   <a class="ig-big rv" href="{IG}" target="_blank" rel="noopener">{IGSVG}<span>@thefunkyholders</span><span class="ar">↗</span></a>
   <p class="lead rv" style="margin-top:2.4rem">Questions about a candle, collaborations, or just to say hello — send us a message on Instagram. We answer every one, in English, Romanian or Italian.</p>
 </div></section>'''
-write('contact.html', page('Contact — The Funky Holders', 'Message The Funky Holders on Instagram.', contact, 0, 'contact'))
+write('contact.html', page('Contact — The Funky Holders', 'Questions about a candle or a collaboration? Message The Funky Holders on Instagram — we answer in English, Romanian and Italian.', contact, 0, 'contact', path='contact.html', graph=[{"@type": "ContactPage", "name": "Contact", "url": SITE + "contact.html", "about": {"@id": SITE + "#org"}}, crumbs(('Home', ''), ('Contact', 'contact.html'))]))
 
 # ---------- one page per candle
 for n, r in enumerate(C):
@@ -178,7 +200,11 @@ for n, r in enumerate(C):
   </div>
 </div>
 <section><div class="wrap"><div class="sec-hd rv"><div><p class="eyebrow">Keep exploring</p><h2 style="margin-top:1rem">Next in the colour flow</h2></div><a class="link-arrow" href="../candles.html">All candles <span>→</span></a></div><div class="grid four">{more}</div></div></section>'''
-    write(f'candle/{i}.html', page(f'{t} — The Funky Holders', desc, body, 1, 'candles'))
+    prod = {"@type": "Product", "name": t, "description": desc, "image": [f"{SITE}photos/{x}-l.webp" for x in ph], "url": f"{SITE}candle/{i}.html",
+            "brand": {"@type": "Brand", "name": BRAND}, "manufacturer": {"@id": SITE + "#org"}, "category": f"Candles > {CAT[cat]}", "color": ", ".join(cols),
+            "material": "Wax", "countryOfOrigin": "RO"}
+    write(f'candle/{i}.html', page(f'{t} Candle — Handmade | The Funky Holders', f'{tag} {desc}', body, 1, 'candles', path=f'candle/{i}.html', image=f'photos/{ph[0]}-l.webp',
+          graph=[prod, crumbs(('Home', ''), ('Candles', 'candles.html'), (CAT[cat], f'candles.html#{cat}'), (t, f'candle/{i}.html'))]))
 # ---------- font comparison (not linked from the menu): chunky hand-lettered display, offset shadow like the reference
 FONTS = [
   ('1', 'Lilita One', 'closest to your reference: chunky, slightly condensed', "'Lilita One', system-ui, sans-serif", 'font-weight:400', '#ff4fb3'),
@@ -198,5 +224,14 @@ for n, name, note, fam, var, sh in FONTS:
 fonts = (FL + '<section class="page-hd" style="padding-bottom:clamp(40px,6vw,72px)"><div class="wrap"><p class="eyebrow">Choose a font</p>'
          '<h1 style="font-family:system-ui,sans-serif;font-weight:600;font-size:clamp(2.2rem,7vw,4.4rem);margin-top:1.2rem">Like your reference: chunky, hand-lettered, with a coloured shadow</h1>'
          '<p class="lead" style="margin-top:1.4rem">Four fonts close to the one you liked. The shadow colour is different on each, so you can pick that too. Scroll slowly — the words fade in.</p></div></section>' + blocks)
-write('fonts.html', page('Fonts — The Funky Holders', 'Font comparison', fonts, 0, ''))
+write('fonts.html', page('Fonts — The Funky Holders', 'Font comparison', fonts, 0, '', index=False))
+# ---------- sitemap, robots, 404 (SEO)
+urls = [('', '1.0'), ('candles.html', '0.9'), ('about.html', '0.6'), ('contact.html', '0.5')] + [(f'candle/{r[0]}.html', '0.8') for r in C]
+write('sitemap.xml', '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
+      + ''.join(f'  <url><loc>{SITE}{u}</loc><priority>{pr}</priority></url>\n' for u, pr in urls) + '</urlset>\n')
+write('robots.txt', ('User-agent: *\nAllow: /\nDisallow: /fonts.html\n' if LAUNCH else 'User-agent: *\nDisallow: /\n') + f'\nSitemap: {SITE}sitemap.xml\n')
+nf = ('<section class="page-hd"><div class="wrap"><p class="eyebrow">404</p><h1 class="mask"><span><i>This candle burned out.</i></span></h1>'
+      '<p class="lead rv" style="margin-top:1.6rem">The page you were looking for is not here — but the candles are.</p>'
+      '<div class="btns rv"><a class="btn solid" href="/candles.html">See the candles</a><a class="link-arrow" href="/">Home <span>→</span></a></div></div></section>')
+write('404.html', page('Page not found — The Funky Holders', 'This page does not exist.', nf, 0, '', index=False).replace('<head>', '<head>\n<base href="/">', 1))
 print('built', 4 + len(C), 'pages')
