@@ -17,19 +17,29 @@
     if (seen) intro.remove();
     else {
       document.body.appendChild(intro); // above the header and the candle
-      const v = $('#intro-v'), lp = $('#intro-loop'), amb = $('#intro-amb'), D = intro.dataset;
+      const v = $('#intro-v'), lp = $('#intro-loop'), amb = $('#intro-amb'), mus = $('#intro-music'), D = intro.dataset;
       const hi = Math.max(screen.width, screen.height) * (devicePixelRatio || 1) > 2900; // 4K-class screens get the 2160p file
       v.src = hi ? D.srcHi : D.src;
       SC.style.overflow = 'hidden';
       let done = false, lit = false, looping = false;
-      const ready = () => intro.classList.add('ready');
-      const fade = (m, to, ms) => { const from = m.volume, t0 = performance.now(); const step = t => { const k = Math.min(1, (t - t0) / ms); m.volume = from + (to - from) * k; if (k < 1) raf(step); else if (!to) m.pause(); }; raf(step); };
+      const fade = (m, to, ms) => { const from = m.volume, t0 = performance.now(); const step = t => { const k = Math.min(1, (t - t0) / ms); m.volume = Math.min(1, Math.max(0, from + (to - from) * k)); if (k < 1) raf(step); else if (!to) m.pause(); }; raf(step); };
+      let musicOn = false;
+      const ready = () => {
+        if (intro.classList.contains('ready')) return;
+        intro.classList.add('ready');
+        // the logo arrives with music: the piece fades in, the candle crackle stays softly underneath
+        if (lit && !v.muted && mus.src && !musicOn) {
+          musicOn = true; mus.volume = 0;
+          const pm = mus.play(); if (pm && pm.then) pm.then(() => fade(mus, .75, 1800)).catch(() => {});
+          if (!v.paused) fade(v, .45, 1500);
+        }
+      };
       const leave = () => {
         if (done) return; done = true;
         try { sessionStorage.setItem('tfh-intro', '1'); } catch (e) {}
         intro.classList.add('out'); SC.style.overflow = '';
-        [v, amb].forEach(m => { if (!m.paused && !m.muted) fade(m, 0, 900); });
-        setTimeout(() => { v.pause(); lp.pause(); amb.pause(); intro.remove(); }, 1100);
+        [v, amb, mus].forEach(m => { if (!m.paused && !m.muted) fade(m, 0, 1200); });
+        setTimeout(() => { v.pause(); lp.pause(); amb.pause(); mus.pause(); intro.remove(); }, 1300);
       };
       const startLoop = () => {
         if (looping) return; looping = true; ready();
@@ -37,12 +47,13 @@
         const swap = () => { lp.classList.add('on'); v.pause(); };
         const pl = lp.play();
         pl && pl.then ? pl.then(() => lp.requestVideoFrameCallback ? lp.requestVideoFrameCallback(swap) : swap()).catch(() => {}) : swap();
-        if (!v.muted) { amb.volume = 0; const pa = amb.play(); pa && pa.then && pa.then(() => fade(amb, .8, 1200)).catch(() => {}); }
+        if (!v.muted) { amb.volume = 0; const pa = amb.play(); pa && pa.then && pa.then(() => fade(amb, musicOn ? .3 : .8, 1200)).catch(() => {}); }
       };
       const light = () => {
         if (lit) return; lit = true; intro.classList.add('lit');
         lp.src = hi ? D.loopHi : D.loop; lp.load();
         // unlock the ambient sound inside the tap, so it may start later when the loop begins
+        if (mus.dataset.src) { mus.src = mus.dataset.src; mus.volume = 0; const um = mus.play(); if (um && um.then) um.then(() => { if (!musicOn) { mus.pause(); mus.currentTime = 0; } }).catch(() => {}); }
         amb.volume = 0; const ua = amb.play(); if (ua && ua.then) ua.then(() => { amb.pause(); amb.currentTime = 0; }).catch(() => {});
         v.muted = false; v.volume = 1;
         const p = v.play();

@@ -119,6 +119,7 @@ home = f'''<div class="intro" id="intro" role="dialog" aria-modal="true" aria-la
   <video id="intro-v" playsinline preload="auto" aria-hidden="true"></video>
   <video id="intro-loop" muted playsinline loop preload="none" aria-hidden="true"></video>
   <audio id="intro-amb" loop preload="none" src="../media/intro-ambient.mp3"></audio>
+  <audio id="intro-music" loop preload="none" data-src="../media/intro-music.mp3"></audio>
   <button class="intro-light" type="button"><i class="flame" aria-hidden="true"></i><span>Tap to light the candle</span><small>sound on</small></button>
   <button class="intro-skip" type="button">Skip</button>
   <button class="intro-enter" type="button" aria-label="Enter the site">
