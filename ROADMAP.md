@@ -157,7 +157,7 @@ Se folosește identic în fiecare prompt cu casa. Fără nume/logo de pe pozele 
 - **Schița animată (animatic, fără credite):** `schita-poveste.html` în scratchpad, 53 de cadre, capitole cu tap între ele; încă fără muzică și fără mișcare AI.
 
 ## Personajele poveștii (30 nov)
-- **Sonia** — fondatoarea; în film apare DOAR din spate sau ca mâini (păr foarte lung auriu-miere, pulover albastru intens). Fața ei nu se arată.
+- **Sonia** — fondatoarea; **regula ei (30 nov): fața nu apare NICIODATĂ, deocamdată — vrea să lase mister.** În film și pe site apare DOAR din spate, în umbră sau ca mâini (păr foarte lung auriu-miere, pulover albastru intens). Fața ei nu se arată.
 - **Snow** — câinele ei: mare, solid, păr scurt, cap lat; cap și urechi lungi castanii cu dungă albă pe frunte (jumătate de față albă cu pistrui), corp alb plin de pistrui castanii, bot pistruiat gri-negru, nas negru, ochi căprui. Stătea mereu lângă ea cât lucra.
 - **Yoko** — motanul ei: tabby maro-gri cu dungi pe cap, spate și coadă; piept, burtă, labe și bot albe, o dungă albă între ochi, nas roz, ochi galben-verzui, privire calmă, ușor „bosumflată”, corp suplu. El și Snow sunt prieteni (stau lipiți unul de altul).
 - Referințe decupate fără fața Soniei: `snow-yoko-referinte.zip` (scratchpad/pets): yoko-snow-impreuna, yoko-portret, snow-yoko-in-picioare, yoko-in-brate, snow-asezat, snow-intins. De urcat în Higgsfield de Sonia.
