@@ -175,3 +175,5 @@ Se folosește identic în fiecare prompt cu casa. Fără nume/logo de pe pozele 
 09 201f6674-0787-4dfa-b9e7-75c4077a387e Balconul podului: voi trei din spate
 10 f417c54c-aebb-48ce-9b19-dbc2e4f78d32 Iarna: Snow în zăpadă, Yoko la geam, tu în ușă
 ```
+- **Folderul Soniei în Higgsfield: proiectul „Brasov schei 1”** (project `876bcf72-42cb-460d-a6e2-59f263496e01`, workspace `ab0acf75-…`) = cadrele alese pentru film (47, Brașov + intro + final). Sursa de adevăr pentru ce intră în poveste. Include și casa regenerată de ea cu pozele casei reale (`9bc18485…`).
+- **Schița „Brașov, Schei 1”** (`schita-brasov-schei-1.html`, scratchpad): 47 de cadre din folder, 5 capitole (intro, 01 Brașov, 02 The first one, 03 Something alive, 04 Beautifully imperfect). București și Italia nu sunt în folder → lipsesc deocamdată.
