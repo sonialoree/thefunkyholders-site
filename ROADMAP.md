@@ -161,3 +161,17 @@ Se folosește identic în fiecare prompt cu casa. Fără nume/logo de pe pozele 
 - **Snow** — câinele ei: mare, solid, păr scurt, cap lat; cap și urechi lungi castanii cu dungă albă pe frunte (jumătate de față albă cu pistrui), corp alb plin de pistrui castanii, bot pistruiat gri-negru, nas negru, ochi căprui. Stătea mereu lângă ea cât lucra.
 - **Yoko** — motanul ei: tabby maro-gri cu dungi pe cap, spate și coadă; piept, burtă, labe și bot albe, o dungă albă între ochi, nas roz, ochi galben-verzui, privire calmă, ușor „bosumflată”, corp suplu. El și Snow sunt prieteni (stau lipiți unul de altul).
 - Referințe decupate fără fața Soniei: `snow-yoko-referinte.zip` (scratchpad/pets): yoko-snow-impreuna, yoko-portret, snow-yoko-in-picioare, yoko-in-brate, snow-asezat, snow-intins. De urcat în Higgsfield de Sonia.
+
+- **10 cadre cu Sonia, Snow și Yoko (30 nov, aprobate cu „da”, ~20 credite).** Referințe: Snow `98e80044…`, `955432f8…`, `85ceca54…`; Yoko `cd63116c…` (portret), `313e5900…` (cu Snow), `ee56743b…` (în brațe); stil `1545f0a0…`. Cadrele 04 și 06 au fost blocate de filtrul de siguranță cu poza „Yoko în brațe” (are o bucată din Sonia) → refăcute fără ea; de evitat poza asta ca referință.
+```
+01 9d4bcec2-33aa-4b2a-a115-264f40833f51 Terasa în zori: tu, Snow și Yoko pe balustradă
+02 008613d6-28bd-437a-acec-a0042d894927 Turnatul: Snow urmărește jetul, Yoko pe banca vișinie
+03 b9d9a7d8-3f80-4c08-ab1d-910ec01dc58c Pictatul: Yoko cu bulina roz pe lăbuță, Snow sub masă
+04 9feba99e-3e4e-4610-9314-e8d532d62fcd Aburul cerii: Snow adulmecă, Yoko bosumflat
+05 26d804db-386a-418e-95e5-55fe9e267018 Lumânările la răcit: Snow le păzește, Yoko doarme
+06 f77917a1-df3b-4e72-8a01-a2e38a1e03e6 Prima flacără: Snow cu bărbia pe masă, Yoko cu ochii mari
+07 b39b6671-c2a5-4b48-b029-1dec9b29b9f0 Snow și Yoko lipiți pe gresie, în soare
+08 304b8cf9-c1ed-42f4-be3f-80df2e794b00 Podul: Snow în poala ta, Yoko pe umăr
+09 201f6674-0787-4dfa-b9e7-75c4077a387e Balconul podului: voi trei din spate
+10 f417c54c-aebb-48ce-9b19-dbc2e4f78d32 Iarna: Snow în zăpadă, Yoko la geam, tu în ușă
+```
