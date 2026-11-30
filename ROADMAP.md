@@ -183,3 +183,4 @@ Se folosește identic în fiecare prompt cu casa. Fără nume/logo de pe pozele 
 2. **Centrul Brașovului, lângă Piața Sfatului** — a trebuit să se mute din Șchei aici (de aflat de la Sonia: când, ce s-a schimbat, ce a lucrat acolo).
 3. **București** — acum, de ~2 ani; sezonul acesta hobby-ul devine business.
 - **Prioritate acum: doar partea din Șchei** (folderul „Brasov schei 1”). Restul mai târziu. Textele cu „Bucharest” din pagina About trebuie revizuite când ajungem acolo (lipsește etapa Piața Sfatului).
+- **Generările nelimitate (Ultra) NU funcționează din Claude Code** (Higgsfield le blochează explicit; merg în site-ul Higgsfield, Claude chat, Cowork, ChatGPT). Ciornele video gratuite le face Sonia în site, cu prompturile din `schei-10-clipuri.html` (scratchpad). Prețuri reale prin mine: Seedance 2.5 ciornă 480p 6 s = 18 credite; 1080p 6 s = 96 credite.
