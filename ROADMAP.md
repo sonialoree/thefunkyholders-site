@@ -177,3 +177,9 @@ Se folosește identic în fiecare prompt cu casa. Fără nume/logo de pe pozele 
 ```
 - **Folderul Soniei în Higgsfield: proiectul „Brasov schei 1”** (project `876bcf72-42cb-460d-a6e2-59f263496e01`, workspace `ab0acf75-…`) = cadrele alese pentru film (47, Brașov + intro + final). Sursa de adevăr pentru ce intră în poveste. Include și casa regenerată de ea cu pozele casei reale (`9bc18485…`).
 - **Schița „Brașov, Schei 1”** (`schita-brasov-schei-1.html`, scratchpad): 47 de cadre din folder, 5 capitole (intro, 01 Brașov, 02 The first one, 03 Something alive, 04 Beautifully imperfect). București și Italia nu sunt în folder → lipsesc deocamdată.
+
+## Firul real al poveștii (30 nov, de la Sonia)
+1. **Șchei, Brașov** — casa galbenă cu terasa roșie din pădure: aici au început lumânările (oct. 2021), cu Snow și Yoko.
+2. **Centrul Brașovului, lângă Piața Sfatului** — a trebuit să se mute din Șchei aici (de aflat de la Sonia: când, ce s-a schimbat, ce a lucrat acolo).
+3. **București** — acum, de ~2 ani; sezonul acesta hobby-ul devine business.
+- **Prioritate acum: doar partea din Șchei** (folderul „Brasov schei 1”). Restul mai târziu. Textele cu „Bucharest” din pagina About trebuie revizuite când ajungem acolo (lipsește etapa Piața Sfatului).
