@@ -113,6 +113,7 @@ Se folosește identic în fiecare prompt cu casa. Fără nume/logo de pe pozele 
 - Referințe pregătite: `casa-referinte.zip` (12 imagini: exterior toamnă/iarnă, terasă, intrare, hol, bucătărie, dormitor, pod, balcon, vale). Se urcă prin fereastra Higgsfield.
 - **De refăcut după casa reală:** cadrele 1.2, 1.3, 1.5, 2.1–2.5 (bucătăria era imaginată greșit, din lemn) și 5.5 (cabana din amintirea clientei = o cabană de lemn oarecare, NU casa Soniei).
 
+- **Câinele Soniei se numește Snow** și stătea mereu lângă ea cât lucra → apare des în capitolele 1–2 și în finalul cu „greșelile”.
 - **Câinele Soniei (din poza ei, 29 nov):** mare, solid, păr scurt, cap lat; capul și urechile lungi, moi, castanii, cu o dungă albă pe frunte; corpul alb plin de pistrui/picățele castanii mărunte; bot lat pistruiat, nas negru, ochi căprui calzi, privire blândă. (Fără zgarda cu țepi din poză.)
 - **20 de cadre ale casei (29 nov), Nano Banana 2.1, 2K, 16:9, stil din cadrul 1.4 (`1545f0a0`), casa descrisă în text (pozele/video-ul nu se pot urca din container):**
 ```
@@ -139,3 +140,18 @@ Se folosește identic în fiecare prompt cu casa. Fără nume/logo de pe pozele 
 ```
   Cadrele 05, 15, 17 refăcute cu pozele reale ale câinelui ca referință (Higgsfield media `98e80044…`, `955432f8…`): 05 `60ebdecb-8b2a-40b0-ba2d-f1c2bb305fc3`, 15 `85ceca54-28ca-4779-a9e7-45e4b5e60922`, 17 `c3e2ba15-0097-4887-9b13-76c651f42344`.
   **Atenție:** video-ul casei (media `5346eac8…`, 72 s) ca referință face ca Nano Banana 2.1 să eșueze („Something went wrong”). De încercat cu clipuri scurte (≤10 s) sau cu poze.
+
+- **10 cadre noi cu Snow (30 nov), Nano Banana 2.1, 2K, 16:9; referințe: pozele cu Snow `98e80044…`, `955432f8…`, cadrul 15 `85ceca54…` și stilul `1545f0a0…`:**
+```
+01 dc207612-bfdc-4378-9bcf-ba236a9bdce9 Snow urmărește turnarea
+02 5278c9d8-2f01-465d-aabc-d872a6e3a3f5 Snow miroase aburul cerii
+03 c9be0076-9b61-41dd-9343-d50f444be0b9 Snow sub masă, cât pictezi
+04 ecf27709-f1f0-4e3b-abf2-970c1de9a4cf Tu și Snow, în zori, la balustradă
+05 8ffb360d-212a-4958-8f1d-71c11fcb7974 Snow aleargă după o frunză
+06 c55a9401-7708-4306-ab21-40916ba71be2 Snow păzește lumânările la răcit
+07 1dafe9c2-d45a-46b2-bf77-2443be9ffa38 Snow și lumânarea „greșită”
+08 a9be31a9-b7df-4ac5-a11b-072eb746b004 Tu și Snow în pod, la lumina lumânării
+09 0e4565f4-f7df-4f72-81d4-48e416fc5231 Tu și Snow pe balconul podului
+10 d59d3551-e25f-44eb-b9a9-29c51127f855 Snow în zăpadă, iarna
+```
+- **Schița animată (animatic, fără credite):** `schita-poveste.html` în scratchpad, 54 de cadre, capitole cu tap între ele; încă fără muzică și fără mișcare AI.
