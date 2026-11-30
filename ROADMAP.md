@@ -154,4 +154,4 @@ Se folosește identic în fiecare prompt cu casa. Fără nume/logo de pe pozele 
 09 0e4565f4-f7df-4f72-81d4-48e416fc5231 Tu și Snow pe balconul podului
 10 d59d3551-e25f-44eb-b9a9-29c51127f855 Snow în zăpadă, iarna
 ```
-- **Schița animată (animatic, fără credite):** `schita-poveste.html` în scratchpad, 54 de cadre, capitole cu tap între ele; încă fără muzică și fără mișcare AI.
+- **Schița animată (animatic, fără credite):** `schita-poveste.html` în scratchpad, 53 de cadre, capitole cu tap între ele; încă fără muzică și fără mișcare AI.
