@@ -19,6 +19,10 @@ sh.show_shadows = True; sh.shadow_intensity = 0.55
 sh.show_cavity = True; sh.cavity_type = 'WORLD'
 sh.background_type = 'WORLD'
 sc.display.render_aa = '5'
+try:
+    sh.use_dof = True
+except Exception:
+    pass
 world = bpy.data.worlds.new("World"); sc.world = world
 
 # ---------------------------------------------------------------- helpers
@@ -357,24 +361,27 @@ def move(c, t, f0, f1, p0, p1, t0, t1, mid=None):
 
 # ---------------------------------------------------------------- shot list (seconds) — see scenariu-schei.html
 SHOTS = [
-    ("01 Intuneric, chibritul", 4), ("02 Soarele peste Carpati", 5), ("03 Casa ascunsa", 6),
-    ("04 Pe terasa, din spate", 7), ("05 Frunza", 6), ("06 Aburul", 6), ("07 Bulina roz", 5),
-    ("08 Turnarea", 7), ("09 Timpul", 5), ("10 Prima flacara", 7), ("11 Lumina urca", 8),
-    ("12 Balconul, noaptea", 6), ("13 Iarna", 6),
+    ("01", "Intuneric, chibritul", 4), ("02", "Soarele peste Carpati", 5), ("03", "Casa ascunsa", 6),
+    ("04", "Pe terasa, din spate", 7), ("05", "Frunza", 6), ("06", "Aburul", 6), ("07", "Bulina roz", 5),
+    ("07b", "Fitilul, rack focus", 4), ("08", "Turnarea", 7), ("08b", "Arc 180, turnarea", 7),
+    ("08c", "De sus, ceara umple ghivecele", 5), ("09", "Timpul", 5), ("09b", "Randul de lumanari, travling", 5),
+    ("10", "Prima flacara", 7), ("10b", "Dolly zoom pe flacara", 4), ("10c", "Arderea, arc 180", 8),
+    ("10d", "In flacara", 3), ("11", "Lumina urca", 8), ("12", "Balconul, noaptea", 6), ("13", "Iarna", 6),
 ]
-START = {}; f = 1
-for name, secs in SHOTS:
-    START[name[:2]] = (f, f + secs * FPS - 1); f += secs * FPS
+START = {}; NAMES = {}; f = 1
+for code, name, secs in SHOTS:
+    START[code] = (f, f + secs * FPS - 1); NAMES[code] = f"{code} {name}"; f += secs * FPS
 sc.frame_start, sc.frame_end = 1, f - 1
 
 def marker(code, cam):
-    m = sc.timeline_markers.new(SHOTS[int(code) - 1][0], frame=START[code][0]); m.camera = cam
+    m = sc.timeline_markers.new(NAMES[code], frame=START[code][0]); m.camera = cam
 
 # world colour per shot (Block's colour script: violet dawn outside, warm inside, blue evening, night)
 WORLD = {"01": (0.0, 0.0, 0.0), "02": (0.62, 0.50, 0.72), "03": (0.56, 0.60, 0.66), "04": (0.66, 0.55, 0.74),
          "05": (0.62, 0.62, 0.66), "06": (0.20, 0.15, 0.10), "07": (0.20, 0.15, 0.10), "08": (0.20, 0.15, 0.10),
          "09": (0.10, 0.14, 0.30), "10": (0.03, 0.02, 0.05), "11": (0.02, 0.02, 0.04), "12": (0.08, 0.06, 0.20),
-         "13": (0.45, 0.50, 0.62)}
+         "13": (0.45, 0.50, 0.62), "07b": (0.20, 0.15, 0.10), "08b": (0.20, 0.15, 0.10), "08c": (0.20, 0.15, 0.10),
+         "09b": (0.14, 0.12, 0.16), "10b": (0.03, 0.02, 0.05), "10c": (0.01, 0.01, 0.03), "10d": (0.01, 0.01, 0.03)}
 for code, rgb in WORLD.items():
     a, b = START[code]
     world.color = rgb; world.keyframe_insert("color", frame=a)
@@ -458,7 +465,7 @@ pour = cyl("K_pouring_pot", K + Vector((-0.12, 0.35, 0.85)), 0.11, 0.14, M["stee
 key(pour, "rotation_euler", a, (0, 0, 0)); key(pour, "rotation_euler", a + 40, (0, math.radians(55), 0)); key(pour, "rotation_euler", b - 30, (0, math.radians(70), 0)); key(pour, "rotation_euler", b, (0, math.radians(20), 0))
 stream = cyl("K_wax_stream", K + Vector((-0.18, 0.35, 0.7)), 0.008, 0.18, M["wax"], v=6)
 key(stream, "scale", a, (1, 1, 0.01)); key(stream, "scale", a + 40, (1, 1, 1)); key(stream, "scale", b - 30, (1, 1, 1)); key(stream, "scale", b - 10, (1, 1, 0.01))
-make_snow("Snow_watching", tuple(K + Vector((0.75, 1.05, 0.0))), sitting=True).rotation_euler.z = math.radians(-125)
+make_snow("Snow_watching", tuple(K + Vector((0.15, 1.6, 0.0))), sitting=True).rotation_euler.z = math.radians(-95)
 make_yoko("Yoko_on_seat", tuple(K + Vector((0.6, 0.35, 0.47))))
 move(c, t, a, b, K + Vector((-1.05, 1.35, 0.98)), K + Vector((-0.98, 1.28, 0.95)), K + Vector((-0.05, 0.35, 0.58)), K + Vector((-0.05, 0.35, 0.58)))
 marker("08", c)
@@ -522,6 +529,123 @@ for ch in [snow_w] + list(snow_w.children):
 make_yoko("Yoko_window", (-3.2, -0.25, 1.05)).rotation_euler.z = math.radians(-90)
 move(c, t, a, b, (1.5, -8.5, 2.6), (14, -48, 26), (-1, -1, 1.5), (0, 8, 6))
 marker("13", c)
+
+
+# ================================================================ NEW CANDLE SHOTS (cinematic additions)
+def flicker(o, a, b, base=(1, 1, 1.5), amt=0.25, step=3):
+    rnd = random.Random(a)
+    for fr in range(a, b + 1, step):
+        k = 1 + rnd.uniform(-amt, amt)
+        key(o, "scale", fr, (base[0] * (2 - k) ** 0.5, base[1] * (2 - k) ** 0.5, base[2] * k))
+
+def camera_free(name, lens=35):
+    cd = bpy.data.cameras.new(name); cd.lens = lens; cd.clip_start = 0.01; cd.clip_end = 2000
+    c = bpy.data.objects.new(name, cd); sc.collection.objects.link(c); CAMS.append(c); return c
+
+def orbit_rig(name, centre, radius, height, lens, a, b, ang0, ang1, look=(0, 0, 0)):
+    """Arc shot: camera on a pivot that rotates ang0 -> ang1 (degrees) around centre, always looking at centre+look."""
+    pv = empty(name + "_pivot", centre)
+    c, t = camera(name, lens=lens)
+    c.parent = pv; c.location = (radius, 0, height)
+    t.location = Vector(centre) + Vector(look)
+    key(pv, "rotation_euler", a, (0, 0, math.radians(ang0))); key(pv, "rotation_euler", b, (0, 0, math.radians(ang1)))
+    return c
+
+# ---- 07b the wick: extreme close-up, rack focus from the wick to Yoko behind
+a, b = START["07b"]
+c, t = camera("CAM_07b_wick", lens=85)
+wpot = cyl("K_wick_pot", K + Vector((-0.6, 1.75, 0.83)), 0.06, 0.11, M["potdots"], v=16)
+wick = cyl("K_wick", K + Vector((-0.6, 1.75, 0.92)), 0.003, 0.09, M["white"], v=6)
+hand_w = box("K_hand_wick", K + Vector((-0.6, 1.70, 0.99)), (0.05, 0.05, 0.05), M["skin"])
+key(hand_w, "location", a, K + Vector((-0.6, 1.70, 1.05))); key(hand_w, "location", a + 40, K + Vector((-0.6, 1.73, 0.985))); key(hand_w, "location", b, K + Vector((-0.55, 1.6, 1.1)))
+move(c, t, a, b, K + Vector((-0.75, 1.35, 0.94)), K + Vector((-0.72, 1.38, 0.93)), K + Vector((-0.6, 1.75, 0.92)), K + Vector((-0.6, 1.75, 0.92)))
+c.data.dof.use_dof = True; c.data.dof.aperture_fstop = 1.4
+c.data.dof.focus_distance = 0.42; c.data.dof.keyframe_insert("focus_distance", frame=a + 50)
+c.data.dof.focus_distance = 1.0; c.data.dof.keyframe_insert("focus_distance", frame=b - 10)
+yw = make_yoko("Yoko_behind_wick", tuple(K + Vector((-0.62, 2.45, 0.77)))); yw.rotation_euler.z = math.radians(-100)
+marker("07b", c)
+
+# wax filling the three pots on the board during 08 / 08b / 08c
+fills = []
+for dx in (-0.2, 0.0, 0.2):
+    w = cyl("K_wax_fill", K + Vector((dx, 0.35, 0.503)), 0.052, 0.1, M["wax"], v=16); fills.append(w)
+    key(w, "scale", 1, (1, 1, 0.02)); key(w, "location", 1, K + Vector((dx, 0.35, 0.503)))
+a8 = START["08"][0]; b8c = START["08c"][1]
+for i, w in enumerate(fills):
+    f0 = a8 + 30 + i * 40; f1 = min(b8c - 10, f0 + 150)
+    key(w, "scale", f0, (1, 1, 0.02)); key(w, "location", f0, w.location.copy())
+    key(w, "scale", f1, (1, 1, 0.9)); key(w, "location", f1, K + Vector((w.location.x - K.x, 0.35, 0.548)))
+
+# ---- 08b arc 180°: the camera circles the board during the pour, from the left side through the room to the right side
+a, b = START["08b"]
+c = orbit_rig("CAM_08b_arc180", K + Vector((0, 0.35, 0.5)), 0.85, 0.42, 35, a, b, 180, 0, look=(0, 0, 0.08))
+marker("08b", c)
+
+for o_ in (pour, stream):
+    o_.hide_render = False; o_.keyframe_insert("hide_render", frame=1)
+    o_.hide_render = True; o_.keyframe_insert("hide_render", frame=START["08c"][0])
+    o_.hide_render = False; o_.keyframe_insert("hide_render", frame=START["08c"][1] + 1)
+# ---- 08c straight down: top shot above the three pots, slowly turning 90° and descending
+a, b = START["08c"]
+c = camera_free("CAM_08c_top", lens=40)
+key(c, "location", a, K + Vector((0, 0.35, 1.9))); key(c, "location", b, K + Vector((0, 0.35, 1.35)))
+key(c, "rotation_euler", a, (0, 0, math.radians(0))); key(c, "rotation_euler", b, (0, 0, math.radians(90)))
+marker("08c", c)
+
+# ---- 09b the row of candles: lateral slider (dolly) along a shelf full of finished candles, foreground parallax
+a, b = START["09b"]
+c, t = camera("CAM_09b_slider", lens=50)
+box("K_shelf", K + Vector((-2.3, 2.0, 1.15)), (0.3, 3.6, 0.04), M["wood"])
+cols = ["potdots", "melon", "bluepot", "terracotta", "potdots", "bluepot", "melon", "terracotta", "potdots", "melon", "bluepot", "potdots"]
+for i, cn in enumerate(cols):
+    y = 0.4 + i * 0.28
+    cyl("K_shelf_pot", K + Vector((-2.3, y, 1.23)), 0.06, 0.12, M[cn], v=14)
+    cyl("K_shelf_wax", K + Vector((-2.3, y, 1.29)), 0.052, 0.005, M["potdots"], v=14)
+for y in (0.9, 1.7, 2.5):  # out-of-focus foreground pots on the table edge for parallax
+    cyl("K_fg_pot", K + Vector((-1.75, y, 0.83)), 0.06, 0.11, M["terracotta"], v=12)
+move(c, t, a, b, K + Vector((-1.45, 0.3, 1.3)), K + Vector((-1.45, 3.3, 1.3)), K + Vector((-2.3, 0.7, 1.22)), K + Vector((-2.3, 3.7, 1.22)))
+marker("09b", c)
+
+# ---- flame flicker on the first candle (shot 10)
+a10, b10 = START["10"]
+flicker(flame10, a10 + 64, START["10b"][1], base=(1, 1, 1.5))
+
+# ---- 10b dolly zoom (Vertigo): the camera pulls back while zooming in; the flame keeps its size, the kitchen stretches
+a, b = START["10b"]
+c, t = camera("CAM_10b_dollyzoom", lens=24)
+move(c, t, a, b, K + Vector((-1.2, 1.45, 1.0)), K + Vector((-1.2, 0.25, 1.06)), K + Vector((-1.2, 2.0, 0.93)), K + Vector((-1.2, 2.0, 0.93)))
+c.data.lens = 24; c.data.keyframe_insert("lens", frame=a); c.data.lens = 74; c.data.keyframe_insert("lens", frame=b)
+marker("10b", c)
+
+# ---- 10c burning, arc 180°: night, one pillar candle melting down; low camera circles half way round
+B = Vector((0, 0, -2000))
+plane("B_table", B, 4, 4, M["darktable"])
+plane("B_window_night", B + Vector((0, 1.6, 0.8)), 3, 1.6, M["night"], rot=(math.radians(90), 0, 0))
+for x in (-1.0, -0.5, 0.2, 0.8):
+    cone("B_far_fir", B + Vector((x, 1.7, 0.6)), 0.18, 0.9, M["fir"])
+base = empty("B_candle_base", B)
+pillar = cyl("B_pillar", B + Vector((0, 0, 0.125)), 0.08, 0.25, M["potdots"], v=24)
+pool = cyl("B_wax_pool", B + Vector((0, 0, 0.252)), 0.065, 0.006, M["wax"], v=24)
+parent([pillar, pool], base)
+top = empty("B_flame_anchor", B + Vector((0, 0, 0.25)))
+flameB = ball("B_flame", B + Vector((0, 0, 0.29)), 0.02, M["flame"]); parent([flameB], top)
+a, b = START["10c"]; e = START["10d"][1]
+key(base, "scale", a, (1, 1, 1)); key(base, "scale", e, (1, 1, 0.72))
+key(top, "location", a, B + Vector((0, 0, 0.25))); key(top, "location", e, B + Vector((0, 0, 0.18)))
+flicker(flameB, a, e, base=(1, 1, 1.6), amt=0.3, step=2)
+for i, (dx, dy) in enumerate(((0.08, 0.0), (-0.05, 0.065), (0.02, -0.08))):  # wax drips appearing
+    d = ball("B_drip", B + Vector((dx, dy, 0.2)), 0.012, M["potdots"], seg=6)
+    fr = a + 40 + i * 50
+    key(d, "scale", 1, (0.01, 0.01, 0.01)); key(d, "scale", fr, (0.01, 0.01, 0.01)); key(d, "scale", fr + 30, (1, 1, 3))
+    key(d, "location", fr, B + Vector((dx, dy, 0.2))); key(d, "location", fr + 30, B + Vector((dx, dy, 0.14)))
+c = orbit_rig("CAM_10c_burn_arc180", B, 0.55, 0.12, 50, a, b, -90, 90, look=(0, 0, 0.2))
+marker("10c", c)
+
+# ---- 10d into the flame: push in until the flame fills the frame (light carries us to the stairs)
+a, b = START["10d"]
+c, t = camera("CAM_10d_into_flame", lens=50)
+move(c, t, a, b, B + Vector((0, -0.45, 0.24)), B + Vector((0, -0.035, 0.205)), B + Vector((0, 0, 0.21)), B + Vector((0, 0, 0.215)))
+marker("10d", c)
 
 # constant interpolation for everything that should jump between shots (visibility, colours)
 def make_constant(idblock, paths):
