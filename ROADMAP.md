@@ -194,3 +194,10 @@ Unde am rămas: previz Blender v2 gata (20 scene, 114 s, `tools/previz/schei_pre
 
 ## Conturi pe site (idee nouă, 1 dec)
 - Clienți: conturi pe site-ul principal. Makeri: aplicația „Atelier Funky" (membri care fac lumânări). Întrebare deschisă: cum se face diferența la sign-in. Vezi discuția cu Sonia.
+
+## Atelier Funky — produs cu abonament (decizii 2 dec, de la Sonia)
+- Aplicație pe **abonament** pentru oameni care fac lumânări. Conținut: **blog intern + tutoriale**, texte pe **nivele de experiență** (generate/editate cu Sonia), cu **teasere** care stârnesc curiozitatea ca omul să se aboneze. Abonații văd doar blogul intern și tutorialele din app.
+- Stack propus: **Supabase** (Auth + Postgres cu Row Level Security + Storage, regiune UE) + **Stripe** (abonamente, webhook → Edge Function) + video pe Cloudflare Stream/Mux. Rol decisiv = **starea abonamentului** (nu ce bifează omul). Roluri: client, membru (abonament activ), admin (Sonia).
+- **Regulă:** conținutul plătit NU stă în repo/site static (ar fi public și indexabil); doar în baza de date, protejat cu RLS. Teaserul (titlu + excerpt) e public, corpul complet doar pentru abonați.
+- **Blocaj legal:** abonamentele necesită PFA/SRL + Stripe; TVA servicii digitale (clienți UE/Italia), drept de retragere 14 zile la conținut digital, GDPR. De discutat cu un contabil înainte de lansare. Textele despre siguranță (fitil, parfum, temperaturi) să fie verificate de Sonia — răspundere.
+- Nimic nu se publică pe site-ul live; totul pe `site-nou`.
